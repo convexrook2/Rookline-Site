@@ -96,6 +96,9 @@
 .road-speedos-grid img{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
 .road-speedos-grid figcaption{padding:10px 16px 14px;border-top:1px solid #ffffff21;font-weight:600}
 .road-speedos>small{display:block;margin-top:12px;color:#54605a}
+.road-speedos-release{margin-top:clamp(22px,3vw,40px);padding-top:10px;border-top:1px solid #c4c9c2;scroll-margin-top:15px}
+.road-speedos-release p{max-width:68ch;margin:8px 0 12px;color:#39423d}
+.road-speedos-release a{text-underline-offset:4px}
 @media(max-width:720px){.road-speedos-grid{grid-template-columns:minmax(0,1fr)}}
 .drive-section h3,.product-photo+h3{font-size:clamp(22px,1.75vw,31px);line-height:1.15;letter-spacing:-.035em;margin:16px 0 5px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}.drive-trio,.study-links,.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px)}
