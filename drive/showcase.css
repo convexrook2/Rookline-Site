@@ -96,9 +96,133 @@
 .road-speedos-grid img{display:block;width:100%;height:auto;max-width:520px;margin-inline:auto}
 .road-speedos-grid figcaption{padding:10px 16px 14px;border-top:1px solid #ffffff21;font-weight:600}
 .road-speedos>small{display:block;margin-top:12px;color:#54605a}
-.road-speedos-release{margin-top:clamp(22px,3vw,40px);padding-top:10px;border-top:1px solid #c4c9c2;scroll-margin-top:15px}
-.road-speedos-release p{max-width:68ch;margin:8px 0 12px;color:#39423d}
-.road-speedos-release a{text-underline-offset:4px}
+
+.cockpit-release {
+  background: linear-gradient(var(--ivory), #efeee6);
+}
+
+.cockpit-release-lead {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.cockpit-release-version {
+  margin: 0 0 12px;
+  color: #a31424;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.cockpit-release-copy h2 {
+  text-wrap: balance;
+}
+
+.cockpit-release-copy > p:not(.cockpit-release-version) {
+  max-width: 37ch;
+  margin-block: 15px 18px;
+  color: #39423d;
+}
+
+.cockpit-release a {
+  text-underline-offset: 4px;
+}
+
+.cockpit-release figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.cockpit-angle-images {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #131a24;
+}
+
+.cockpit-angle-images img {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.cockpit-angle:has([value="front"]:checked) [data-view="front"],
+.cockpit-angle:has([value="left"]:checked) [data-view="left"],
+.cockpit-angle:has([value="right"]:checked) [data-view="right"] {
+  display: block;
+}
+
+.cockpit-angle fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-inline-size: 0;
+  margin: 12px 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.cockpit-angle label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 4px 10px;
+  border: 1px solid #a7aba5;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cockpit-angle label:has(input:checked) {
+  border-color: #a31424;
+  background: #fff;
+}
+
+.cockpit-angle input {
+  margin: 0;
+  accent-color: #b71c2c;
+}
+
+.cockpit-angle figcaption {
+  color: #54605a;
+  font-size: .85rem;
+}
+
+.cockpit-release-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 36px);
+  margin-top: clamp(24px, 4vw, 60px);
+}
+
+.cockpit-release-visual {
+  display: grid;
+  place-items: center;
+  min-height: 210px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #121925;
+}
+
+.cockpit-release-visual img {
+  display: block;
+  max-width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.cockpit-release-grid figcaption p {
+  margin: 6px 0 0;
+  color: #39423d;
+}
+
+@media (max-width: 740px) {
+  .cockpit-release-lead,
+  .cockpit-release-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media(max-width:720px){.road-speedos-grid{grid-template-columns:minmax(0,1fr)}}
 .drive-section h3,.product-photo+h3{font-size:clamp(22px,1.75vw,31px);line-height:1.15;letter-spacing:-.035em;margin:16px 0 5px}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}.drive-trio,.study-links,.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,40px)}
