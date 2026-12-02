@@ -64,36 +64,49 @@
 <section class="drive-section cockpit-release" id="drive-release" aria-labelledby="cockpit-release-title">
   <div class="cockpit-release-lead">
     <div class="cockpit-release-copy">
-      <p class="cockpit-release-version">New in Drive 0.6.62</p>
+      <p class="cockpit-release-version">New in Drive 0.6.63</p>
       <h2 id="cockpit-release-title">3D Speedo for SteamVR</h2>
-      <p>The optional 3D Speedo gives the In Car Dash raised gear and speed readouts, with illuminated fuel and energy meters. Set the panel flat or curved.</p>
-      <a class="underlink" href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/tag/v0.6.62">Read the release notes ↗</a>
+      <p>Set the 3D Speedo panel flat or curved. Lean sideways to see the raised numerals, the depth of the fuel and energy gauges, and the cutouts around the force-feedback arrows.</p>
+      <a class="underlink" href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/tag/v0.6.63">Read the release notes ↗</a>
     </div>
     <figure class="cockpit-angle">
       <div class="cockpit-angle-images">
-        <img data-view="front" src="assets/drive-0662/curved-front.png" width="1400" height="720" loading="lazy" alt="Front view of the 3D Speedo on a curved panel, with raised gear and speed readouts">
-        <img data-view="left" src="assets/drive-0662/curved-left.png" width="1400" height="720" loading="lazy" alt="The 3D Speedo on a curved panel viewed from 34 degrees to the left">
-        <img data-view="right" src="assets/drive-0662/curved-right.png" width="1400" height="720" loading="lazy" alt="The 3D Speedo on a curved panel viewed from 34 degrees to the right">
+        <img data-view="left" src="assets/drive-0663/curved-left.png" width="1400" height="720" loading="lazy" alt="Left view of the curved 3D Speedo with raised gear and speed numerals and illuminated fuel and energy gauges">
+        <img data-view="right" src="assets/drive-0663/curved-right.png" width="1400" height="720" loading="lazy" alt="Right view of the curved 3D Speedo showing the plate edge and raised readouts">
       </div>
       <fieldset>
         <legend class="sr-only">3D Speedo viewing angle</legend>
-        <label><input type="radio" name="cockpit-angle" value="front" checked> Front</label>
-        <label><input type="radio" name="cockpit-angle" value="left"> Left 34°</label>
-        <label><input type="radio" name="cockpit-angle" value="right"> Right 34°</label>
+        <label><input type="radio" name="cockpit-angle" value="left" checked> Left view</label>
+        <label><input type="radio" name="cockpit-angle" value="right"> Right view</label>
       </fieldset>
-      <figcaption>Curved panel shown · Drive 0.6.62 render with sample telemetry</figcaption>
+      <figcaption>Curved panel shown · Drive 0.6.63 render with sample telemetry</figcaption>
     </figure>
   </div>
-  <div class="cockpit-release-grid">
-    <figure>
-      <div class="cockpit-release-visual"><img src="assets/drive-0662/damage-model.png" width="238" height="289" loading="lazy" alt="Enlarged car-status model with coloured tyre surfaces and visible brake and suspension components"></div>
-      <figcaption><h3>Car condition at a glance</h3><p>Read tyre temperatures, brake discs and suspension on the larger car model.</p></figcaption>
-    </figure>
-    <figure>
-      <div class="cockpit-release-visual"><img src="assets/drive-0662/silverstone-yellow-section.png" width="960" height="720" loading="lazy" alt="Silverstone map with a bright yellow warning following one stretch above the track edges"></div>
-      <figcaption><h3>Yellow flags stand out</h3><p>At Silverstone, the brighter warning sits above the track edges.</p></figcaption>
-    </figure>
-  </div>
+  <section class="cockpit-damage" aria-labelledby="cockpit-damage-title">
+    <h3 id="cockpit-damage-title">See what took the hit</h3>
+    <div class="cockpit-release-grid">
+      <figure>
+        <div class="cockpit-release-visual"><img src="assets/drive-0663/suspension.png" width="256" height="306" loading="lazy" alt="The 3D damage model showing colour-coded tyres, brake discs and suspension arms"></div>
+        <figcaption><h4>Suspension</h4><p>See the tyre, brake disc and suspension arm at each corner.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="cockpit-release-visual"><img src="assets/drive-0663/flat-tyre.png" width="256" height="306" loading="lazy" alt="The front-left tyre deforms as it goes flat"></div>
+        <figcaption><h4>Flat tyre</h4><p>The tyre changes shape when it goes flat.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="cockpit-release-visual"><img src="assets/drive-0663/detached-wheel.png" width="256" height="306" loading="lazy" alt="The front-right wheel is displaced from its suspension upright"></div>
+        <figcaption><h4>Detached wheel</h4><p>The wheel separates from its upright.</p></figcaption>
+      </figure>
+      <figure>
+        <div class="cockpit-release-visual"><img src="assets/drive-0663/hanging-wing.png" width="256" height="306" loading="lazy" alt="The rear wing hangs at an angle from a single support"></div>
+        <figcaption><h4>Hanging wing</h4><p>The damaged rear wing hangs from its remaining support.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+  <figure class="cockpit-shift-light">
+    <img src="assets/drive-0663/bright-rectangular.png" width="712" height="94" loading="lazy" alt="The bright blue rectangular lenses on Drive’s RPM light bar">
+    <figcaption><h3>3D shift lights</h3><p>The RPM LEDs have stereo depth. Shown here with Bright mesh, the default rectangular lens.</p></figcaption>
+  </figure>
 </section>
 <details class="drive-replay-browser" id="historical-weather-replays"><summary>Historical weather replays</summary><div class="wetness-story">
 <div class="wetness-layout">
