@@ -1,14 +1,69 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131716"><title>Cockpit HUD for Le Mans Ultimate · Rookline</title>
-<meta name="description" content="Free cockpit HUD for Le Mans Ultimate with tyre readings, timing, flags and track wetness. SteamVR and desktop."><meta property="og:type" content="website"><meta property="og:site_name" content="Rookline"><meta property="og:title" content="Rookline Drive | Free LMU cockpit HUD"><meta property="og:description" content="Free cockpit HUD for Le Mans Ultimate with tyre readings, timing, flags and track wetness. SteamVR and desktop."><meta property="og:url" content="https://rookline.ca/drive/"><meta property="og:image" content="https://rookline.ca/drive/assets/one-sector-cover.jpg"><meta property="og:image:alt" content="Drive HUD in a BMW cockpit"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://rookline.ca/drive/"><link rel="icon" href="assets/drive-icon.png"><link rel="stylesheet" href="../suite-v2.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="imola-replay.css"><link rel="stylesheet" href="race-replays.css"><script defer src="imola-replay.js"></script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131716">
+<title>Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive</title>
+<link rel="canonical" href="https://rookline.ca/drive/">
+<meta name="description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, flags and track maps.">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rookline">
+<meta property="og:url" content="https://rookline.ca/drive/">
+<meta property="og:title" content="Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive">
+<meta property="og:description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, flags and track maps.">
+<meta property="og:image" content="https://rookline.ca/drive/assets/one-sector-cover.jpg">
+<meta property="og:image:alt" content="Rookline Drive HUD in a BMW cockpit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive">
+<meta name="twitter:description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, flags and track maps.">
+<meta name="twitter:image" content="https://rookline.ca/drive/assets/one-sector-cover.jpg">
+<meta name="twitter:image:alt" content="Rookline Drive HUD in a BMW cockpit">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rookline Drive",
+  "url": "https://rookline.ca/drive/",
+  "description": "Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, flags and track maps.",
+  "image": "https://rookline.ca/drive/assets/one-sector-cover.jpg",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD",
+    "url": "https://rookline.ca/drive/"
+  },
+  "downloadUrl": "https://github.com/convexrook2/Rookline-Drive-Releases/releases/latest/download/Rookline-Drive-Setup.exe",
+  "subjectOf": {
+    "@type": "VideoObject",
+    "@id": "https://rookline.ca/drive/3d-speedo.html#video",
+    "name": "Le Mans Ultimate in VR | Rookline Drive 3D Speedo",
+    "description": "Watch the Corvette C8.R signal wheelspin and front lockup, then compare the Peugeot and Aston Martin pit limiters in this 33-second SteamVR dashboard showcase.",
+    "thumbnailUrl": [
+      "https://i.ytimg.com/vi/jhCEikpnr4o/maxresdefault.jpg"
+    ],
+    "uploadDate": "2026-12-05T18:30:42-08:00",
+    "duration": "PT33S",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/jhCEikpnr4o",
+    "url": "https://rookline.ca/drive/3d-speedo.html",
+    "sameAs": "https://youtu.be/jhCEikpnr4o",
+    "creator": {
+      "@type": "Person",
+      "name": "ConvexRook",
+      "url": "https://www.youtube.com/@ConvexRook"
+    },
+    "isAccessibleForFree": true
+  }
+}</script>
+
+<link rel="icon" href="assets/drive-icon.png"><link rel="stylesheet" href="../suite-v2.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="imola-replay.css"><link rel="stylesheet" href="race-replays.css"><script defer src="imola-replay.js"></script>
 <script type="module" src="../suite.js"></script><script defer src="showcase.js"></script></head>
 <body class="edition" data-suite-page="drive"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="../index.html" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"><span>DRIVING SUITE / BY CONVEXROOK</span></a><nav aria-label="Rookline products"><a href="../index.html">Home</a><a href="../drive/" aria-current="page">Drive</a><a href="../rookforce/">RookForce</a><a href="../planner/">Schedules</a></nav><a class="rs-community" href="../index.html#community">Help &amp; support ↗</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="../planner/"><i aria-hidden="true"></i><span>LMU<small>NEXT ON THE GRID</small></span></a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading the published race schedule…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="../planner/">Full forecast ↗</a></aside>
 <main id="main" class="drive-launch">
 <section id="overview" class="campaign drive-hero" aria-labelledby="drive-name">
-<h1 id="drive-name" class="sr-only">Rookline Drive</h1>
+<h1 id="drive-name" class="sr-only">Rookline Drive HUD and VR overlay for Le Mans Ultimate</h1>
 <div class="marquee" id="cockpit-demo"><div class="marquee-screen"><video id="campaign-film" width="1920" height="816" controls playsinline muted data-autoplay-muted loop preload="none" poster="assets/one-sector-cover.jpg" aria-label="Rookline Drive HUD showcase, recorded in Le Mans Ultimate"><source media="(max-width:700px)" data-src="assets/drive-hud-continuous-phone.mp4" type="video/mp4"><source data-src="assets/drive-hud-continuous.mp4" type="video/mp4"></video><div class="film-cover-title"><img src="assets/drive-wordmark.png" alt=""></div><button id="start-campaign" type="button" hidden><span aria-hidden="true">▶</span> Watch the cockpit demo <time>1:03</time></button></div></div>
 <div class="drive-download" id="download-drive">
-  <p>Le Mans Ultimate HUD for SteamVR and desktop. <a href="#drive-release">Explore the 3D Speedo ↓</a></p>
+  <p>See Le Mans Ultimate telemetry in a free HUD for SteamVR and desktop. <a href="#drive-release">Explore the 3D Speedo ↓</a></p>
   <a class="cta" href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/latest/download/Rookline-Drive-Setup.exe">Download free</a>
 </div>
 </section>
@@ -35,6 +90,15 @@
       <figcaption>Isotta Fraschini Tipo 6 · Two views of the curved 3D Speedo rendered with sample telemetry</figcaption>
     </figure>
   </div>
+  <section class="speedo-film" aria-labelledby="speedo-film-title">
+    <div>
+      <p class="cockpit-release-version">On board · 33 seconds</p>
+      <h3 id="speedo-film-title"><a href="3d-speedo.html">Watch the 3D Speedo</a></h3>
+      <p>Turquoise for wheelspin. Purple for a locked front wheel. Watch the Corvette C8.R, then compare the pit limiter in the Peugeot and Aston Martin.</p>
+      <p class="speedo-links"><a href="3d-speedo.html">Open the showcase ↗</a> <a href="https://youtu.be/jhCEikpnr4o">Watch on YouTube ↗</a></p>
+    </div>
+    <iframe class="speedo-player" width="1280" height="720" loading="lazy" src="https://www.youtube-nocookie.com/embed/jhCEikpnr4o" title="Le Mans Ultimate in VR | Rookline Drive 3D Speedo" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </section>
   <section class="cockpit-damage" id="cockpit-lamps" aria-labelledby="cockpit-lamps-title">
     <h3 id="cockpit-lamps-title">Read the lights in your car</h3>
     <p>Open any example for a closer look. Each view uses the 3D Speedo with sample telemetry.</p>
@@ -160,6 +224,7 @@
 <section class="first-invite" id="first-lap" aria-labelledby="first-lap-title">
   <h2 id="first-lap-title">Set up your cockpit</h2>
   <nav class="drive-guide-links" id="help" aria-label="Drive guides and support">
+    <a href="3d-speedo.html">3D Speedo video ↗</a>
     <a href="tour.html">Setup guide ↗</a>
     <a id="instruments" href="features.html">Instrument guide ↗</a>
     <a href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/latest">Release notes ↗</a>

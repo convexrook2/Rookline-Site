@@ -1,8 +1,42 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151615"><meta name="description" content="Upcoming Le Mans Ultimate races, local start times and session forecasts."><title>Schedules · Rookline</title><link rel="canonical" href="https://rookline.ca/planner/"><link rel="icon" href="../brand/icon-rookline.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../race-ticker.css"><script type="module" src="app.js"></script><script type="module" src="../suite.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#151615">
+<title>Le Mans Ultimate Race Schedule and Weather Forecast – Rookline</title>
+<link rel="canonical" href="https://rookline.ca/planner/">
+<meta name="description" content="Check the LMU online race calendar in your local time. Filter by circuit, race type or car class and compare practice, qualifying and race weather forecasts.">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rookline">
+<meta property="og:url" content="https://rookline.ca/planner/">
+<meta property="og:title" content="Le Mans Ultimate Race Schedule and Weather Forecast – Rookline">
+<meta property="og:description" content="Check the LMU online race calendar in your local time. Filter by circuit, race type or car class and compare practice, qualifying and race weather forecasts.">
+<meta property="og:image" content="https://rookline.ca/brand/lmu-race-schedule-preview.jpg">
+<meta property="og:image:alt" content="Example LMU race briefing with local start time and session forecast">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le Mans Ultimate Race Schedule and Weather Forecast – Rookline">
+<meta name="twitter:description" content="Check the LMU online race calendar in your local time. Filter by circuit, race type or car class and compare practice, qualifying and race weather forecasts.">
+<meta name="twitter:image" content="https://rookline.ca/brand/lmu-race-schedule-preview.jpg">
+<meta name="twitter:image:alt" content="Example LMU race briefing with local start time and session forecast">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Rookline Schedules",
+  "url": "https://rookline.ca/planner/",
+  "description": "Check the LMU online race calendar in your local time. Filter by circuit, race type or car class and compare practice, qualifying and race weather forecasts.",
+  "image": "https://rookline.ca/brand/lmu-race-schedule-preview.jpg",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD",
+    "url": "https://rookline.ca/planner/"
+  }
+}</script>
+<link rel="icon" href="../brand/icon-rookline.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../race-ticker.css"><script type="module" src="app.js"></script><script type="module" src="../suite.js"></script></head>
  <body class="edition planner-edition" data-suite-page="planner"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a href="../index.html" aria-label="Rookline home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Main navigation"><a href="../index.html">Home</a><a href="../drive/">Drive</a><a href="../rookforce/">RookForce</a><a href="../planner/" aria-current="page">Schedules</a></nav></header>
  <aside id="rs-race-ticker" class="rl-ticker" aria-label="Upcoming LMU races"><a class="ticker-label" href="../planner/">Next in LMU</a><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading race starts…</p></div></aside>
  <main class="race-desk" id="main">
- <header class="race-mast"><h1>Schedules</h1><a class="filter-jump" href="#race-filters">Race filters ↓</a></header>
+ <header class="race-mast"><h1>LMU race schedules</h1><a class="filter-jump" href="#race-filters">Race filters ↓</a></header>
  <section id="race-lead" aria-label="Race briefing"><p class="empty-stage">Loading the next race…</p></section>
  <p id="warning" class="warning" role="status" hidden></p>
  <section class="toolbar" id="race-filters" aria-label="Find a race">
@@ -13,5 +47,5 @@
  <div class="planner-layout"><aside class="lineup" aria-labelledby="lineup-title"><div class="lineup-heading"><h2 id="lineup-title">Upcoming events</h2><span id="count"></span></div>
  <label class="mobile-picker">Choose an event<select id="mobile-race"></select></label><div id="race-list" class="race-list"><p>Loading starts…</p></div></aside>
  <section id="outlook" class="outlook" tabindex="-1" aria-label="Selected event and forecast"><p>Loading race details…</p></section></div>
- <div class="race-tools"><div class="desk-date"><strong id="edition-date"></strong><span id="status" role="status">Loading the schedule…</span><button id="refresh" type="button">Refresh</button></div><div class="desk-controls"><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div><div class="clock-block"><time id="clock"></time><label class="sr-only" for="timezone">Display timezone</label><select id="timezone"><option value="America/Toronto">Toronto</option><option value="UTC">UTC</option></select></div></div></div><details class="source-details"><summary>Sources &amp; forecast notes</summary><p>Schedule and weather configuration from <a href="https://lmuportal.com/" target="_blank" rel="noreferrer">LMU Portal</a>, a community schedule. This page works with LMU closed and checks the source every 30 seconds while running. Race starts less than 30 minutes away count down in minutes and seconds.</p><p>Forecast timing divides the published session length into five equal parts, using temperature targets. These are planning points, not exact rain-onset times or live in-session measurements. Configured wind is displayed in km/h; compass letters describe the published direction. Missing weather stays unavailable.</p><p>Weather artwork: Meteocons, with the existing Drive presentation refinements. <a href="./assets/weather/NOTICE.md" target="_blank" rel="noreferrer">Attribution</a> · <a href="https://www.racecontrol.gg/" target="_blank" rel="noreferrer">Official RaceControl</a></p><ul id="notices"></ul></details></main>
+ <div class="race-tools"><div class="desk-date"><strong id="edition-date"></strong><span id="status" role="status">Loading the schedule…</span><button id="refresh" type="button">Refresh</button></div><div class="desk-controls"><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div><div class="clock-block"><time id="clock"></time><label class="sr-only" for="timezone">Display timezone</label><select id="timezone"><option value="America/Toronto">Toronto</option><option value="UTC">UTC</option></select></div></div></div><details class="source-details"><summary>Sources &amp; forecast notes</summary><p>The Le Mans Ultimate online race calendar shows starts in your selected time zone. Race weather forecasts use the event settings from <a href="https://lmuportal.com/" target="_blank" rel="noreferrer">LMU Portal</a>, a community schedule. This page works with LMU closed and checks the source every 30 seconds while running. Race starts less than 30 minutes away count down in minutes and seconds.</p><p>Forecast timing divides the published session length into five equal parts, using temperature targets. These are planning points, not exact rain-onset times or live in-session measurements. Configured wind is displayed in km/h; compass letters describe the published direction. Missing weather stays unavailable.</p><p>Weather artwork: Meteocons, with the existing Drive presentation refinements. <a href="./assets/weather/NOTICE.md" target="_blank" rel="noreferrer">Attribution</a> · <a href="https://www.racecontrol.gg/" target="_blank" rel="noreferrer">Official RaceControl</a></p><ul id="notices"></ul></details></main>
  <footer class="rl-footer"><span>Rookline <span class="foot-separator">/</span> by ConvexRook</span><div><a href="../privacy.html">Privacy</a><a href="../index.html#community">Help &amp; support</a></div></footer></body></html>

@@ -135,6 +135,45 @@
   margin: 0;
 }
 
+.speedo-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #101516;
+}
+.speedo-film {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.7fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(36px, 5vw, 80px);
+  padding-top: clamp(28px, 4vw, 60px);
+  border-top: 1px solid #ccd0c9;
+}
+.speedo-film h3 a { text-decoration: none; }
+.speedo-film h3 a:hover { text-decoration: underline; }
+.speedo-film p { max-width: 40ch; }
+.speedo-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.speedo-watch {
+  width: min(calc(100% - 2 * var(--gutter)), 1080px, max(760px, 108vh));
+  margin: clamp(18px, 3vw, 38px) auto 64px;
+  text-underline-offset: 4px;
+}
+.speedo-watch h1 {
+  margin: 0 0 20px;
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+}
+.speedo-watch h2 { margin: 36px 0 8px; letter-spacing: -.035em; }
+.speedo-watch p { max-width: 70ch; }
+.speedo-credit { color: #48524b; font-size: .9rem; }
+@media (max-width: 850px) {
+  .speedo-film { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
 .cockpit-angle-images {
   overflow: hidden;
   border-radius: 8px;
