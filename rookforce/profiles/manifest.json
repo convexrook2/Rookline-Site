@@ -1,6 +1,6 @@
 {
-  "snapshot": "2026-09-30",
-  "count": 59,
+  "snapshot": "2026-12-08",
+  "count": 60,
   "groupBasis": "Game labels follow supplied names and owner-confirmed LMU class presets; car/class display labels use retained catalog context. Device labels describe XML metadata, not compatibility proof.",
   "allArchive": "profiles/RookForce-Wheelbase-Profiles.zip",
   "profiles": [
@@ -418,6 +418,24 @@
       "category": "Hypercar",
       "kind": "Car preset",
       "labelSource": "Supplied file/name with retained car catalog context"
+    },
+    {
+      "file": "Wheelbase Preset - LMU - Garage 59 ZL1.xml",
+      "originalName": "LMU - Garage 59 ZL1",
+      "bytes": 3644,
+      "sha384": "517ffb64ebf2db5c8eb8d6610a35bf1219c8d5dda31cc1f7d786aca79484c10ddc96de2d5b40dc6967a39a86aa6df5ab",
+      "deviceManufacturer": "Asetek",
+      "deviceClass": "Forte",
+      "raceHubVersion": "4.5.1.20260928-151417",
+      "firmwareVersion": "1.21.233",
+      "id": "profile-60",
+      "url": "profiles/xml/Wheelbase%20Preset%20-%20LMU%20-%20Garage%2059%20ZL1.xml",
+      "game": "Le Mans Ultimate",
+      "displayName": "Chevrolet Camaro ZL1 (Garage 56)",
+      "category": "Innovative",
+      "kind": "Car preset",
+      "labelSource": "Supplied display name",
+      "note": "Forte wheelbase preset. In RaceHub, look for LMU - Garage 59 ZL1."
     },
     {
       "file": "Wheelbase Preset - Forte_LMU_Corvette_C8_R_GTE.xml",

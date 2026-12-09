@@ -1,4 +1,4 @@
-import { createStoredZip } from './profiles-zip.mjs';
+import { createStoredZip, hasProfileDigest, verifiedProfileBytes } from './profiles-zip.mjs?v=60';
 
 // Supplied profile-name presentation only; this does not identify a live car.
 const profileManufacturers = ['ADESS', 'Alpine', 'Aston Martin', 'BMW', 'Cadillac', 'Chevrolet',
@@ -130,10 +130,7 @@ download.addEventListener('click', async () => {
     for (const profile of collection) {
       const response = await fetch(profile.url);
       if (!response.ok) throw new Error('A profile could not be fetched.');
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.length !== profile.bytes) throw new Error('Incomplete profile file.');
-      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), byte => byte.toString(16).padStart(2, '0')).join('');
-      if (hash !== profile.sha256) throw new Error('Profile integrity mismatch.');
+      const bytes = await verifiedProfileBytes(profile, new Uint8Array(await response.arrayBuffer()));
       files.push({ name: profile.file, bytes });
     }
     const blob = new Blob([createStoredZip(files)], { type: 'application/zip' });
@@ -150,7 +147,7 @@ download.addEventListener('click', async () => {
   }
 });
 
-fetch('profiles/manifest.json').then(response => {
+fetch('profiles/manifest.json?v=60').then(response => {
   if (!response.ok) throw new Error('Profile list unavailable.');
   return response.json();
 }).then(manifest => {
@@ -159,7 +156,7 @@ fetch('profiles/manifest.json').then(response => {
   for (const profile of manifest.profiles) {
     if (typeof profile.file !== 'string' || /[\\/\x00-\x1f<>:"|?*]/.test(profile.file) || !profile.file.endsWith('.xml')
       || profile.url !== `profiles/xml/${encodeURIComponent(profile.file)}` || !Number.isInteger(profile.bytes) || profile.bytes <= 0
-      || !/^[a-f0-9]{64}$/.test(profile.sha256) || seen.has(profile.file.toLowerCase())) throw new Error('Invalid profile entry.');
+      || !hasProfileDigest(profile) || seen.has(profile.file.toLowerCase())) throw new Error('Invalid profile entry.');
     seen.add(profile.file.toLowerCase());
   }
   profiles = manifest.profiles; render();

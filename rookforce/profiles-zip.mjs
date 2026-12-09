@@ -1,5 +1,23 @@
 // Dependency-free classic ZIP, stored entries, UTF-8 flat filenames.
 const encoder = new TextEncoder();
+export function hasProfileDigest(profile) {
+  return profile.sha384 !== undefined
+    ? profile.sha256 === undefined && /^[a-f0-9]{96}$/.test(profile.sha384)
+    : /^[a-f0-9]{64}$/.test(profile.sha256);
+}
+export async function verifiedProfileBytes(profile, bytes) {
+  // Some older exports were served with LF. Restore CRLF only if the original
+  // byte count and digest both match before including the file in a selection.
+  if (profile.sha256 && bytes.length < profile.bytes) {
+    const xml = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+    bytes = encoder.encode(xml.replace(/\r?\n/g, '\r\n'));
+  }
+  if (bytes.length !== profile.bytes || !hasProfileDigest(profile)) throw new Error('Invalid profile file.');
+  const digest = await crypto.subtle.digest(profile.sha384 ? 'SHA-384' : 'SHA-256', bytes);
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  if (hash !== (profile.sha384 ?? profile.sha256)) throw new Error('Profile integrity mismatch.');
+  return bytes;
+}
 const table = Uint32Array.from({ length: 256 }, (_, value) => {
   for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
   return value >>> 0;
