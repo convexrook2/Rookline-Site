@@ -1,16 +1,17 @@
 (() => {
   'use strict';
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const video = document.querySelector('.hero-video');
   const filmToggle = document.querySelector('.film-toggle');
   const motionToggle = document.querySelector('.motion-toggle');
   const rail = document.querySelector('.screenshot-rail');
-  const railButtons = [...document.querySelectorAll('.rail-button')];
+  const railControls = document.querySelector('.rail-controls');
 
   const updateFilmButton = () => {
     if (!video || !filmToggle) return;
     const playing = !video.paused;
+    filmToggle.dataset.playing = String(playing);
+    filmToggle.title = playing ? 'Pause wheel video' : 'Play wheel video';
     filmToggle.textContent = playing ? 'Pause video' : 'Play video';
     filmToggle.setAttribute('aria-label', playing ? 'Pause wheel video' : 'Play wheel video');
   };
@@ -68,34 +69,44 @@
     }
   }
 
-  if (rail && railButtons.length === 2) {
-    const updateRailButtons = () => {
-      const end = Math.max(0, rail.scrollWidth - rail.clientWidth);
-      railButtons[0].disabled = rail.scrollLeft <= 2;
-      railButtons[1].disabled = rail.scrollLeft >= end - 2;
-    };
-
-    const moveRail = direction => {
-      const card = rail.querySelector('.shot-card');
+  if (rail && railControls) {
+    const cards = [...rail.querySelectorAll('.shot-card')];
+    function show(index) {
+      const card = cards[index];
       if (!card) return;
-      const gap = parseFloat(window.getComputedStyle(rail).gap) || 0;
-      rail.scrollBy({
-        left: direction * (card.getBoundingClientRect().width + gap),
-        behavior: reducedMotion.matches ? 'auto' : 'smooth'
+      rail.scrollTo({
+        left: card.offsetLeft - cards[0].offsetLeft,
+        behavior: reducedMotion.matches || document.documentElement.classList.contains('motion-off') ? 'instant' : 'smooth'
+      });
+    }
+    const buttons = cards.map((card,index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = card.querySelector('h3').textContent;
+      button.addEventListener('click', () => show(index));
+      railControls.append(button);
+      return button;
+    });
+    const selected = () => cards.findIndex(card =>
+      Math.abs(card.offsetLeft - cards[0].offsetLeft - rail.scrollLeft) < rail.clientWidth / 2);
+    const sync = () => {
+      const index = selected();
+      if (index < 0) return;
+      buttons.forEach((button,i) => {
+        button.setAttribute('aria-pressed',String(i === index));
+        for (const control of cards[i].querySelectorAll('button, a')) control.tabIndex = i === index ? 0 : -1;
       });
     };
-
-    railButtons.forEach(button => {
-      button.addEventListener('click', () => moveRail(Number(button.dataset.direction)));
-    });
+    railControls.hidden = false;
     rail.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
-      moveRail(event.key === 'ArrowRight' ? 1 : -1);
+      rail.focus({preventScroll:true});
+      show(selected() + (event.key === 'ArrowRight' ? 1 : -1));
     });
-    rail.addEventListener('scroll', updateRailButtons, { passive: true });
-    window.addEventListener('resize', updateRailButtons);
-    updateRailButtons();
+    rail.addEventListener('scroll', sync, {passive:true});
+    window.addEventListener('resize', sync);
+    sync();
   }
 
   const imageModal = document.querySelector('.image-modal');

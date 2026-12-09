@@ -73,10 +73,10 @@
       "targets": {
         "ffbStrength": "42",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "0",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Architecture documented",
       "fact": "Alpine identifies electric steering assistance.",
@@ -107,10 +107,10 @@
       "targets": {
         "ffbStrength": "44",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "10",
+        "additionalFfbEffects": "5",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -139,10 +139,10 @@
       "targets": {
         "ffbStrength": "44",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "11",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -171,10 +171,10 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -203,7 +203,7 @@
       "targets": {
         "ffbStrength": "45",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "10",
+        "additionalFfbEffects": "5",
         "engineFfbEffects": "2",
         "collisionStrength": "58",
         "steeringTorqueSensitivity": "100"
@@ -235,10 +235,10 @@
       "targets": {
         "ffbStrength": "42",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "10",
+        "additionalFfbEffects": "5",
         "engineFfbEffects": "0",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -267,10 +267,10 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "1",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -299,10 +299,10 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "13",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -331,10 +331,10 @@
       "targets": {
         "ffbStrength": "42",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "0",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -363,10 +363,10 @@
       "targets": {
         "ffbStrength": "44",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -395,10 +395,10 @@
       "targets": {
         "ffbStrength": "42",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "0",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -430,10 +430,10 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "0",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -462,10 +462,10 @@
       "targets": {
         "ffbStrength": "44",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "12",
+        "additionalFfbEffects": "6",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Architecture documented",
       "fact": "Multimatic identifies hydraulic steering assistance.",
@@ -496,10 +496,10 @@
       "targets": {
         "ffbStrength": "44",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "9",
+        "additionalFfbEffects": "5",
         "engineFfbEffects": "0",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -528,10 +528,10 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "10",
+        "additionalFfbEffects": "5",
         "engineFfbEffects": "0",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -560,7 +560,7 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "2",
         "collisionStrength": "58",
         "steeringTorqueSensitivity": "100"
@@ -592,10 +592,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "17",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "2",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -624,7 +624,7 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "15",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "1",
         "collisionStrength": "56",
         "steeringTorqueSensitivity": "100"
@@ -658,7 +658,7 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "15",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "1",
         "collisionStrength": "56",
         "steeringTorqueSensitivity": "100"
@@ -692,10 +692,10 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "16",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "2",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -724,10 +724,10 @@
       "targets": {
         "ffbStrength": "36",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "19",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "54",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Related data interface",
       "fact": "AiM publishes steering-angle and operating-state channels for the 296 GT3.",
@@ -758,10 +758,10 @@
       "targets": {
         "ffbStrength": "37",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "19",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "54",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Limited primary excerpt",
       "fact": "Ferrari's indexed announcement describes steering-pump cooling.",
@@ -794,7 +794,7 @@
       "targets": {
         "ffbStrength": "40",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "17",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "3",
         "collisionStrength": "56",
         "steeringTorqueSensitivity": "100"
@@ -826,10 +826,10 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "17",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "3",
         "collisionStrength": "56",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -860,10 +860,10 @@
       "targets": {
         "ffbStrength": "37",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "18",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "2",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -892,7 +892,7 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "2",
         "collisionStrength": "56",
         "steeringTorqueSensitivity": "100"
@@ -926,10 +926,10 @@
       "targets": {
         "ffbStrength": "36",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "19",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "54",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -958,7 +958,7 @@
       "targets": {
         "ffbStrength": "40",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "3",
         "collisionStrength": "56",
         "steeringTorqueSensitivity": "100"
@@ -992,10 +992,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "16",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "2",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Variant documented",
       "fact": "Porsche identifies the predecessor and its MY2026 evolution.",
@@ -1026,10 +1026,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "16",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "2",
         "collisionStrength": "55",
-        "steeringTorqueSensitivity": "102"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Variant documented",
       "fact": "Porsche describes additional steering-fluid cooling for its MY2026 evolution.",
@@ -1062,7 +1062,7 @@
       "targets": {
         "ffbStrength": "43",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "14",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
         "steeringTorqueSensitivity": "100"
@@ -1094,10 +1094,10 @@
       "targets": {
         "ffbStrength": "46",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "13",
+        "additionalFfbEffects": "7",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -1130,10 +1130,10 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "20",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -1162,10 +1162,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "19",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Architecture documented",
       "fact": "Ligier specifies cooled hydraulic steering assistance.",
@@ -1196,10 +1196,10 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "20",
+        "additionalFfbEffects": "10",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Related data interface",
       "fact": "AiM publishes an operating-state interface for the D09 V35A/V51.",
@@ -1230,10 +1230,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "21",
+        "additionalFfbEffects": "11",
         "engineFfbEffects": "1",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "104"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Architecture documented",
       "fact": "ADESS specifies adjustable electrical steering assistance.",
@@ -1264,10 +1264,10 @@
       "targets": {
         "ffbStrength": "40",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "16",
+        "additionalFfbEffects": "8",
         "engineFfbEffects": "2",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -1296,10 +1296,10 @@
       "targets": {
         "ffbStrength": "41",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "17",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "2",
         "collisionStrength": "58",
-        "steeringTorqueSensitivity": "101"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -1328,10 +1328,10 @@
       "targets": {
         "ffbStrength": "38",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "18",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "1",
         "collisionStrength": "57",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Evidence gap",
       "fact": "An exact-car steering-force or vibration reference remains unresolved in this review.",
@@ -1360,10 +1360,10 @@
       "targets": {
         "ffbStrength": "39",
         "ffbSmoothing": "1",
-        "additionalFfbEffects": "17",
+        "additionalFfbEffects": "9",
         "engineFfbEffects": "2",
         "collisionStrength": "57",
-        "steeringTorqueSensitivity": "103"
+        "steeringTorqueSensitivity": "100"
       },
       "evidence": "Architecture documented",
       "fact": "Porsche's MY2019 technical record specifies electrohydraulic steering assistance.",

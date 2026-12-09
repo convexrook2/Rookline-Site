@@ -1,0 +1,374 @@
+/* Landing pages share the same masthead. Guides and Schedules keep their own layout. */
+.landing {
+  --edge: clamp(22px, 4.4vw, 96px);
+  --night: #080c12;
+  --paper: #f8f7f3;
+  --signal-red: #ff1408;
+  --display: Inter, Arial, sans-serif;
+  --title: clamp(4rem, min(10.2vw, 17svh), 12.5rem);
+  --label: 650 .74rem/1.45 var(--display);
+}
+
+/* Keep the window framing out of the VR footage and the Speedo clear of the copy. */
+.landing .product-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(500px, calc(100svh - 170px), 950px);
+  padding: 64px var(--edge);
+  color: white;
+  font-family: var(--display);
+}
+.landing .banner-copy { position: relative; width: min(46vw, 780px); }
+.landing .banner-copy h1 { margin: 0; line-height: 1; }
+.landing .banner-copy h1 img { display: block; width: 100%; height: auto; margin-left: -2.45%; }
+.landing .banner-copy p {
+  margin: clamp(12px,1.45vw,24px) 0 0;
+  font: 490 clamp(1.05rem,1.5vw,1.7rem)/1.38 var(--display);
+  letter-spacing: -.023em;
+  color: white;
+  text-shadow: 0 1px 10px #000;
+  text-wrap: pretty;
+}
+.landing .drive-opening { position: relative; isolation: isolate; background: var(--night); overflow: hidden; }
+.landing .drive-film, .landing .lap-film {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: auto;
+  max-width: 82%;
+  height: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: 94% 48%;
+  z-index: -2;
+  mask-image: linear-gradient(90deg,transparent,#000 29%);
+}
+.landing .drive-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,var(--night) 12%,#06090eda 30%,#070a105c 49%,transparent 66%),
+              linear-gradient(0deg,var(--night),transparent 12%);
+}
+/* Static grain softens stair steps in enlarged VR footage. Ease it off over
+   the instruments and keep the page lettering above the glass. */
+.vr-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('brand/film-grain.svg') repeat;
+  backdrop-filter: blur(.65px);
+  mask-image: linear-gradient(90deg, transparent 23%, #000 58%),
+              linear-gradient(#000 30%, #0007 67%, #0007 86%, transparent);
+  mask-composite: intersect;
+}
+.demo-screen { position: relative; }
+.demo-screen::after {
+  z-index: 1;
+  mask-image: linear-gradient(#000a, #0005 65%, transparent calc(100% - 44px));
+}
+.landing .film-control {
+  position: absolute;
+  z-index: 2;
+  bottom: 24px;
+  right: var(--edge);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff8c;
+  border-radius: 50%;
+  background: #080c1280;
+  color: white;
+  font-size: 0;
+  cursor: pointer;
+}
+.landing .film-control[hidden] { display: none; }
+.landing .film-control:hover { background: #080c12; border-color: white; }
+.landing .film-control::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  border-right: 0;
+}
+.landing .film-control[data-playing="true"]::before {
+  box-sizing: border-box;
+  width: 11px;
+  height: 13px;
+  border: 0;
+  border-inline: 4px solid currentColor;
+  margin: 0;
+}
+.product-actions, .product-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(16px,1.6vw,28px);
+  margin-top: 24px;
+  font: 560 .92rem/1.5 var(--display);
+}
+.landing :is(.product-actions,.product-links) a:not(.cta,.button-primary) {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: #ffffff75;
+  text-underline-offset: .34em;
+  padding-block: .55rem;
+}
+.landing :is(.product-actions,.product-links) a:hover { text-decoration-color: white; }
+.landing .product-actions a.watch-link:not(.cta,.button-primary) {
+  display: inline-flex;
+  gap: .7em;
+  align-items: center;
+  text-decoration: none;
+}
+.watch-link::before {
+  content: "";
+  display: block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  clip-path: polygon(17% 3%, 95% 50%, 17% 97%);
+}
+.landing .product-actions .watch-link:hover { text-decoration: underline; }
+.landing #download-drive { scroll-margin-top: 120px; }
+.landing .drive-launch { background: var(--night); --gutter: var(--edge); }
+.drive-chapters, .dash-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(18px,3vw,54px);
+}
+.drive-chapters { padding: 6px var(--edge) 10px; }
+.drive-chapters a, .dash-choices button {
+  color: #e7edf3;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  text-decoration: none;
+  font: 590 .96rem/1.45 var(--display);
+  padding: 13px 0;
+  cursor: pointer;
+}
+.drive-chapters a:hover, .dash-choices button:hover { color: white; border-color: #fff; }
+.dash-choices button[aria-pressed="true"] { color: white; border-color: var(--signal-red); }
+.dash-choices[hidden], .dash-example[hidden] { display: none; }
+.dash-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: 24px;
+  align-items: center;
+  padding-block: clamp(24px,4vw,72px);
+}
+.landing .drive-launch :is(.dash-example h3,.track-story h2,.road-speedos h2,#cockpit-damage-title) {
+  font: 610 clamp(2.5rem,5vw,6rem)/1.02 var(--display);
+  letter-spacing: -.047em;
+  margin: 0;
+}
+.dash-example figure { text-align: center; }
+.dash-example figure img {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),
+              linear-gradient(0deg,transparent,#000 8%,#000 94%,transparent);
+  mask-composite: intersect;
+}
+.dash-example figure > a img { display: block; }
+.dash-example .cockpit-angle-images { background: transparent; }
+.dash-example .cockpit-angle fieldset { justify-content: center; }
+.dash-example .cockpit-angle label { border: 0; font-size: .92rem; }
+.dash-example figure figcaption, .landing .cockpit-damage > p, .landing .track-evidence figcaption { color: var(--caption); font-size: .82rem; }
+.dash-example figure figcaption { margin-top: 10px; }
+.dash-example .cockpit-release-copy > p:not(.cockpit-release-version) { font-size: clamp(1rem,1.4vw,1.38rem); max-width: 32ch; }
+.landing .speedo-film { display: block; margin: 0; }
+.landing .cockpit-release summary { cursor: pointer; width: fit-content; padding-block: 12px; font-weight: 580; }
+.landing .speedo-player { max-width: 960px; }
+.landing .dash-details { margin-top: 28px; }
+.landing .dash-details img { max-width: 100%; height: auto; }
+.landing .dash-details p { max-width: 62ch; }
+.landing .cockpit-release { padding-top: 24px; }
+.landing .cockpit-release-visual, .landing .road-speedos-grid figure { background: transparent; }
+.landing .cockpit-release-grid h4, .landing .road-speedos-grid figcaption { text-align: center; }
+.landing .track-story {
+  background-size: cover;
+  background-position: center;
+  padding-block: clamp(48px,7vw,120px);
+}
+.landing .imola-story {
+  background-image: linear-gradient(90deg,#040a12df,#040a12bd),url('planner/assets/race-art/imola-circuit.webp');
+}
+.landing .yellow-story {
+  background-image: linear-gradient(90deg,#040a12b8,#040a12e0),url('planner/assets/race-art/interlagos-circuit.webp');
+}
+.landing .track-evidence { mix-blend-mode: screen; }
+.landing .track-visual img { filter: contrast(1.22); }
+.landing .imola-story { background-position: center 79%; }
+.landing .road-crop, .landing .incident-crop { background: transparent; border: 0; }
+.landing .road-speedos { text-align: center; }
+.landing .road-speedos > p { margin-inline: auto; }
+#cockpit-demo dialog {
+  padding: 0;
+  border: 0;
+  color: white;
+  background: #06090d;
+  max-width: 96vw;
+  max-height: 95svh;
+}
+#cockpit-demo dialog::backdrop { background: #020405ee; }
+html:has(#cockpit-demo dialog[open]) { overflow: hidden; }
+.demo-player { max-width: 1152px; margin: auto; }
+.demo-player video { width: 100%; display: block; height: auto; max-height: 82svh; }
+.close-demo { margin-left: auto; padding: 12px 20px; background: none; color: white; border: 0; cursor: pointer; }
+.close-demo:not([hidden]) { display: block; }
+.close-demo:hover { text-decoration: underline; }
+.landing[data-suite-page="rookforce"] {
+  --canvas: var(--night);
+  --surface: #101720;
+  --signal: #7ce8fa;
+  background: var(--night);
+  font-family: var(--display);
+}
+.landing .hero .product-scene { pointer-events: none; }
+.landing .hero .product-actions { pointer-events: auto; }
+.landing .hero-film { inset: 0; background: var(--night); }
+.landing .hero-video { width: 78%; margin-left: auto; object-position: 70% 50%; opacity: 1; }
+.landing .hero-film::after {
+  background: linear-gradient(90deg,var(--night) 22%, #080c12c9 42%, transparent 82%),
+              linear-gradient(0deg,#080c12ad,transparent 40%);
+}
+.landing .hero .banner-copy h1 img { margin-left: -1%; }
+.landing .hero .banner-copy { pointer-events: auto; }
+.landing .hero-video { mask-image: linear-gradient(90deg,transparent,#000 28%); }
+.landing .product-links { margin-block: 0; padding-block: 24px; }
+.landing :is(.switcher-section,.workspace-section,.download-section) { background: var(--night); }
+.landing .switcher-section { padding-block: clamp(28px,4vw,72px); }
+.landing :is(.switcher-inner,.workspace-heading,.rf-compatibility,.download-inner) h2 {
+  font: 530 clamp(2.2rem,4.6vw,5.4rem)/1.04 var(--display);
+  text-transform: none;
+  letter-spacing: -.048em;
+}
+.landing .switcher-inner h2 em { color: var(--paper); }
+.landing .rail-controls[hidden] { display: none; }
+.landing .rail-controls { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.landing .rail-controls button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 11px 0;
+  color: #ccd4dd;
+  font: 560 .92rem/1.5 var(--display);
+  cursor: pointer;
+}
+.landing .rail-controls button[aria-pressed="true"] { color: white; border-color: var(--signal-red); }
+.landing .rail-controls button:hover { color: white; }
+.landing .workspace-heading { flex-wrap: wrap; }
+.landing .screenshot-rail { scrollbar-width: thin; }
+.landing .shot-card { flex-basis: 100%; display: grid; grid-template-columns: minmax(0,3fr) minmax(0,1fr); align-items: center; gap: 4%; }
+.landing .shot-card h3 { font: 550 clamp(1.75rem,2.5vw,3rem)/1.1 var(--display); text-transform: none; letter-spacing: -.04em; }
+.landing .image-modal { border: 0; border-radius: 10px; background: #101720; }
+.landing #modal-title { font: 550 clamp(1.45rem,2vw,2.25rem)/1.1 var(--display); letter-spacing: -.035em; text-transform: none; }
+.landing .shot-card figcaption { padding-inline: 0; }
+.landing .shot-card p { max-width: 30ch; font-size: 1rem; }
+@media (max-width: 860px) {
+  .landing .product-scene { min-height: clamp(510px, calc(100svh - 165px), 820px); align-items: end; padding: 48px var(--edge) 54px; }
+  .landing .banner-copy { width: min(100%, 530px); }
+  .landing .banner-copy p { max-width: 30ch; }
+  .landing .drive-film, .landing .lap-film, .landing .hero-video {
+    width: 100%;
+    max-width: none;
+    height: 74%;
+    object-position: 82% 35%;
+    mask-image: linear-gradient(#000 54%,transparent 99%);
+  }
+  .landing .hero-film::after { background: linear-gradient(0deg,var(--night) 18%,transparent 42%); }
+  .landing .drive-film, .landing .lap-film { object-position: 94% center; mask-image: linear-gradient(#000 75%,transparent 99%); }
+  .landing .drive-opening::before { display: none; }
+  .landing .drive-opening { --film-height: clamp(max(295px,60vw),min(118vw,55svh),570px); }
+  .landing .drive-film {
+    position: relative;
+    display: block;
+    height: var(--film-height);
+  }
+  .landing .vr-glass:not(.demo-screen)::after {
+    height: var(--film-height, 70%);
+    mask-image: linear-gradient(#000a, #0005 56%, transparent);
+  }
+  .landing .drive-opening .product-scene {
+    min-height: 0;
+    margin-top: -20px;
+    padding: 0 var(--edge) 42px;
+  }
+  .landing .drive-opening .product-actions { gap: 10px 16px; }
+  .landing .film-control { top: 16px; right: 16px; bottom: auto; }
+  .landing .dash-example { grid-template-columns: 1fr; }
+  .landing .dash-example figure { min-width: 0; }
+  .landing .dash-example .cockpit-angle-images img { width: 132%; margin-inline: -16%; }
+  .drive-chapters a, .dash-choices button { font-size: .86rem; padding: 10px 0; }
+  .landing .shot-card { display: block; }
+}
+.landing #rooksuite-header {
+  min-height: 72px;
+  padding: 10px var(--edge);
+  background: var(--night);
+  border: 0;
+  font-family: var(--display);
+}
+.landing #rooksuite-header .rs-brand { width: 181px; }
+.landing #rooksuite-header .rs-brand > span { display: none; }
+.landing #rooksuite-header nav a {
+  padding: 11px clamp(10px, 1.4vw, 27px);
+  color: #eee;
+  font-weight: 550;
+}
+.landing #rooksuite-header nav a[aria-current] { border-color: var(--signal-red); }
+.landing #rooksuite-header nav a:hover { background: none; color: white; text-decoration: underline; text-underline-offset: 6px; }
+.landing #rooksuite-header .rs-community { border: none; padding-inline: 0; font-size: .82rem; }
+.landing #rooksuite-header .rs-community:hover { text-decoration: underline; }
+.landing #rs-race-ticker { min-height: 38px; border: none; background: #111822; }
+.landing #rs-race-ticker .rs-ticker-label {
+  padding-inline: var(--edge) 22px;
+  font: 720 .73rem/1.3 var(--display);
+  letter-spacing: .065em;
+  background: #dc1008;
+}
+.landing #rs-race-ticker .rs-race strong { font: 660 .9rem/1.3 var(--display); }
+.landing #rs-race-ticker :is(.rs-ticker-pause,.rs-ticker-all) { background: #111822; }
+.landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 23px;
+  background: #e51008;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  font: 670 .95rem/1.35 var(--display);
+  letter-spacing: -.015em;
+  text-decoration: none;
+  text-transform: none;
+  box-shadow: none;
+}
+.landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary):hover { background: #c91004; color: white; }
+.landing :focus-visible { outline: 3px solid #58caff; outline-offset: 4px; }
+@media (max-width: 720px) {
+  .landing #rooksuite-header { padding: 10px 16px 0; }
+  .landing #rooksuite-header .rs-brand { width: 146px; }
+  .landing #rooksuite-header nav { justify-content: space-between; width: 100%; }
+  .landing #rooksuite-header nav a { padding: 9px 2px; font-size: .83rem; }
+  .landing #rooksuite-header .rs-community { top: 6px; font-size: .75rem; }
+  .landing #rs-race-ticker .rs-ticker-label { padding-inline: 13px; font-size: .66rem; }
+}
+@media (max-width: 370px) {
+  .landing .drive-launch .product-actions a.cta { padding-inline: 13px; }
+  .landing .drive-opening .product-actions { font-size: .84rem; gap: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) { scroll-behavior: smooth; }
+}

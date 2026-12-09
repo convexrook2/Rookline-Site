@@ -128,7 +128,7 @@ for(const note of RESEARCH){
   article.classList.add('visual-note--chart');image.width=1540;image.height=1050;
   const link=node('a','research-chart-open');link.href=note.image;link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label','View the full Imola comparison (opens in a new tab)');
-  link.append(image,node('span','research-chart-action','View full comparison ↗'));
+  link.append(image,node('span','research-chart-action','View full comparison'));
   const caption=node('div','research-chart-copy');caption.append(node('span','micro','IMOLA / 7 NOVEMBER 2026 / EARLIER MODEL'),node('h3','',note.title),node('p','',note.copy));
   article.append(link,caption);
  }else article.append(image,node('h3','',note.title),node('p','',note.copy));

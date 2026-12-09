@@ -53,7 +53,7 @@
     detail.append(element('p', car.interpretation));
     const disclosure = element('details', null, 'car-disclosure');
     disclosure.open = !car.history;
-    disclosure.append(element('summary', car.history ? 'Targets, history & evidence limits' : 'Forte settings in LMU'));
+    disclosure.append(element('summary', 'Forte settings in LMU · RookForce 2.0.14'));
     const controls = element('dl');
     data.controls.forEach(control => {
       const item = element('div');
@@ -61,21 +61,23 @@
       controls.append(item);
     });
     disclosure.append(controls);
+    const notes = element('details', null, 'car-disclosure');
+    notes.append(element('summary', 'Research notes'));
     if (car.history) {
-      labeledParagraph(disclosure, 'Historical lineage · Strength', `Original ${car.history.original}% → corrected workbook ${car.history.workbook}% → stored exact-car base ${car.history.stored}%.`, 'history-line');
-      labeledParagraph(disclosure, 'Historical architecture note', `${car.historicalArchitecture}. Scope recorded in the workbook: ${car.historicalScope}. This is historical source interpretation, not a fresh force measurement.`);
+      labeledParagraph(notes, 'Historical lineage · Strength', `Original ${car.history.original}% → corrected workbook ${car.history.workbook}% → stored exact-car base ${car.history.stored}%.`, 'history-line');
+      labeledParagraph(notes, 'Historical architecture note', `${car.historicalArchitecture}. Scope recorded in the workbook: ${car.historicalScope}. This is historical source interpretation, not a fresh force measurement.`);
     }
-    labeledParagraph(disclosure, 'In RookForce', car.adoption);
-    labeledParagraph(disclosure, 'Which car?', car.identityNote);
+    labeledParagraph(notes, 'In RookForce', car.adoption);
+    labeledParagraph(notes, 'Which car?', car.identityNote);
     if (car.differences.length) {
       const labels = Object.fromEntries(data.controls.map(control => [control.key, control.label]));
-      labeledParagraph(disclosure, 'Workbook differences · retained for review', car.differences.map(value => value.replace(/^[^:]+/, key => labels[key])).join('; ') + '. Production values were not changed by this audit.', 'car-differences');
+      labeledParagraph(notes, 'Earlier workbook comparison', car.differences.map(value => value.replace(/^[^:]+/, key => labels[key])).join('. '), 'car-differences');
     }
-    if (car.nextQuestion) labeledParagraph(disclosure, 'Next evidence question', car.nextQuestion);
+    if (car.nextQuestion) labeledParagraph(notes, 'Next evidence question', car.nextQuestion);
     const limitsLink = element('a', 'Read the full method & limits');
     limitsLink.href = '#method';
-    disclosure.append(limitsLink);
-    detail.append(disclosure);
+    notes.append(limitsLink);
+    detail.append(disclosure, notes);
   }
 
   function render() {
@@ -139,7 +141,7 @@
   [search, classFilter, evidenceFilter].forEach(control => control.addEventListener(control === search ? 'input' : 'change', () => {
     if (data) render();
   }));
-  fetch('research-data.json?v=41').then(response => {
+  fetch('research-data.json?v=42').then(response => {
     if (!response.ok) throw new Error('Research snapshot could not be loaded.');
     return response.json();
   }).then(snapshot => {
@@ -149,6 +151,11 @@
     selectedId = data.cars.some(car => car.id === linkedId) ? linkedId : data.cars[0].id;
     renderSources();
     render();
+    if (linkedId === selectedId) {
+      detail.querySelector('.car-disclosure').open = true;
+      rows.querySelector('.is-selected').scrollIntoView({ block: 'center', behavior: 'instant' });
+      detail.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }).catch(() => {
     status.textContent = 'The car snapshot could not be loaded. Reload this page to retry; the methodology and official references below remain available.';
     detail.replaceChildren(element('p', 'Car research is unavailable until the snapshot loads.'));
