@@ -1,0 +1,50 @@
+.sources-edition {
+  display:flex;
+  min-height:100vh;
+  flex-direction:column;
+  background:var(--coal);
+  color:#edf1f5;
+}
+
+.sources-page {
+  width:100%;
+  max-width:1240px;
+  margin-inline:auto;
+  padding:clamp(28px,5vw,76px) var(--gutter);
+  flex:1;
+}
+
+.sources-page h1 {
+  margin:0 0 32px;
+  font-size:clamp(36px,6vw,68px);
+  line-height:1.08;
+  letter-spacing:-.055em;
+}
+
+.sources-page section {padding-block:24px;border-top:1px solid #394350}
+.sources-page h2 {margin:0 0 14px;font-size:clamp(20px,3vw,28px);letter-spacing:-.035em}
+.sources-page p {max-width:72ch;margin:0 0 10px;color:#bec9d3}
+.sources-page a {color:#edf1f5;text-underline-offset:4px}
+.sources-page a:hover {color:white}
+
+.reference-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px 28px;
+  margin:0 0 18px;
+  padding:0;
+  list-style:none;
+}
+
+.reference-links span {display:block;color:#bec9d3;font-size:.875rem;margin-top:3px}
+.photo-credits {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:18px 0 0}
+.photo-credits > div {padding:12px 0;border-top:1px solid #394350}
+.photo-credits dt {font-weight:650}
+.photo-credits dd {margin:4px 0 0;font-size:.875rem}
+.photo-credits ul {margin:0;padding:0;list-style:none}
+.photo-credits li + li {margin-top:3px}
+.photo-credits li span {color:#bec9d3}
+
+@media (max-width:730px) {
+  .reference-links,.photo-credits {grid-template-columns:1fr}
+}

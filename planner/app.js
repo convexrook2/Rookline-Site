@@ -1,7 +1,22 @@
-import { number, sky, wind, periods, timing, offset, outlookSummary, futureStarts, nextStart, startLabel } from './weather.mjs';
+import { number, sky, wind, periods, timing, offset, outlookSummary, futureStarts, nextStart, startLabel, forecastPhoto } from './weather.mjs?v=9';
 import { loadSchedule } from './hosted-client.mjs';
+import { racePhoto } from './race-art.mjs?v=16';
+import { displayClasses } from './race-classes.mjs?v=13';
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+function icon(name) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  const glyph = document.createElementNS(namespace, 'use');
+  svg.setAttribute('class', 'planner-icon');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  glyph.setAttribute('href', `./assets/planner-icons.svg#${name}`);
+  svg.append(glyph);
+  return svg;
+}
+
 // Presentation-only mappings. Preserve the exact schedule identities in source.mjs.
 // Rating colours follow Portal; class colours follow LMU's existing Broadcast palette.
 function ratingFamily(raw) {
@@ -9,13 +24,20 @@ function ratingFamily(raw) {
   for(const [family,pattern] of [['bronze',/^(?:Bronze|B\d+)$/i],['silver',/^(?:Silver|S\d+)$/i],['gold',/^(?:Gold|G\d+)$/i],['platinum',/^(?:Platinum|P\d+)$/i],['alien',/^(?:Alien|A\d+)$/i]])if(pattern.test(raw))return family;
   return '';
 }
+const RACE_GROUPS = [
+  ['daily', 'Daily races'],
+  ['weekly', 'Weekly races'],
+  ['special', 'Special events'],
+  ['championship', 'Championships']
+];
 const CLASS_PRESENTATION = Object.freeze({
   Hypercar:['hypercar','Hypercar'], Hyper:['hypercar','Hypercar'],
   LMP2:['lmp2','LMP2'], LMP2_ELMS:['lmp2-elms','LMP2 (ELMS)'], 'LMP2 (ELMS)':['lmp2-elms','LMP2 (ELMS)'],
-  LMP3:['lmp3','LMP3'], LMGT3:['lmgt3','LMGT3'], GT3:['lmgt3','LMGT3'], GTE:['gte','GTE']
+  LMP3:['lmp3','LMP3'], LMGT3:['lmgt3','LMGT3'], GT3:['lmgt3','LMGT3'], GTE:['gte','GTE'],
+  Innovative:['innovative','Innovative']
 });
 function classBadges(classes) {
-  const group=el('div',null,'class-badges');group.setAttribute('aria-label','Allowed car classes');
+  const group=el('span',null,'class-badges');group.setAttribute('aria-label','Allowed car classes');
   for(const raw of classes){const presentation=CLASS_PRESENTATION[raw];const badge=el('span',presentation?.[1]??raw,'class-badge');if(presentation)badge.dataset.carClass=presentation[0];badge.dataset.classRaw=raw;group.append(badge);}
   if(!classes.length)group.append(el('span','Not published','quiet-label'));
   return group;
@@ -29,14 +51,17 @@ function eventTypeBadge(raw) {
 function applyTheme(theme) {
   document.documentElement.dataset.theme=theme;
   document.querySelectorAll('[data-theme-choice]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme)));
-  document.querySelector('meta[name="theme-color"]').content=theme==='dark'?'#0b1420':'#101f32';
 }
 let savedTheme;try{savedTheme=localStorage.getItem('lmu-theme');}catch{}
-applyTheme(['light','dark'].includes(savedTheme)?savedTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+applyTheme(['light','dark'].includes(savedTheme)?savedTheme:'dark');
 document.querySelectorAll('[data-theme-choice]').forEach(button=>button.addEventListener('click',()=>{const theme=button.dataset.themeChoice;applyTheme(theme);try{localStorage.setItem('lmu-theme',theme);}catch{}}));
-let snapshot, selectedId = new URLSearchParams(location.search).get('race') || undefined, activeSession = 'practice', showAllStarts = false;
-const fmt = (t, opts) => new Intl.DateTimeFormat('en-CA', { timeZone: zone, ...opts }).format(new Date(t));
-const date = t => fmt(t, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+let snapshot, selectedId = new URLSearchParams(location.search).get('race') || undefined, activeSession = 'practice';
+const timezoneSelect = $('timezone');
+try { if (localStorage.getItem('lmu-timezone') === 'UTC') timezoneSelect.value = 'UTC'; } catch {}
+const isUtc = () => timezoneSelect.value === 'UTC';
+const fmt = (t, opts) => new Intl.DateTimeFormat('en-CA', {
+  ...opts, timeZone: isUtc() ? 'UTC' : undefined
+}).format(new Date(t));
 const time = t => fmt(t, { hour: 'numeric', minute: '2-digit' });
 const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : '';
 const duration = n => number(n) == null ? 'Length not published' : n >= 60 ? `${Math.floor(n/60)} hr${n%60 ? ` ${n%60} min` : ''}` : `${n} min`;
@@ -54,25 +79,6 @@ function windText(row) {
 }
 const percent = v => { const n=number(v); return n != null && n>=0 && n<=100 ? `${n}%` : '—'; };
 const temp = v => {const n=number(v);return n==null?'—':`${n}°`;};
-const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
-let zone = localZone;
-try {
-  const savedZone = localStorage.getItem('lmu-timezone');
-  if (savedZone) {
-    new Intl.DateTimeFormat('en',{timeZone:savedZone});
-    zone = savedZone;
-  }
-} catch {}
-
-const timezoneSelect = $('timezone');
-for (const choice of new Set([localZone,zone])) {
-  if (![...timezoneSelect.options].some(option=>option.value===choice)) {
-    const label = choice.split('/').at(-1).replaceAll('_',' ');
-    timezoneSelect.add(new Option(label,choice));
-  }
-}
-timezoneSelect.value = zone;
-
 function className(raw) {
   return CLASS_PRESENTATION[raw]?.[1] ?? raw;
 }
@@ -84,24 +90,31 @@ function entryRatingFamily(raw) {
 
 function entryRating(raw) {
   const badge = ratingBadge(raw);
-  badge.dataset.rating = entryRatingFamily(raw);
+  const family = entryRatingFamily(raw);
+  badge.dataset.rating = family;
+  const abbreviated = typeof raw === 'string' && /^[BSGPA](\d+)$/i.exec(raw);
+  if (family && abbreviated) {
+    badge.textContent = `SR ${cap(family)} ${abbreviated[1]}`;
+    badge.setAttribute('aria-label',`Safety rating requirement: ${cap(family)} ${abbreviated[1]}`);
+  }
   if (typeof raw === 'string' && /\bSR\b/i.test(raw)) badge.textContent = raw;
+  if (family) badge.prepend(icon('shield'));
   return badge;
 }
 
 let followNextRace = !selectedId;
 let showForecastTimings = true;
-document.querySelector('.filter-jump').href = location.pathname + location.search + '#race-filters';
+document.querySelector('.filter-jump').href = location.pathname + location.search + '#events';
 
 function filteredRaces() {
   const query = $('search').value.trim().toLowerCase();
   const type = $('type').value, tier = $('tier').value, car = $('car-class').value;
   const now = Date.now();
   return (snapshot?.races || [])
-    .map(race => ({ race, start: nextStart(race.starts, now) }))
-    .filter(({race, start}) => start && (type === 'all' || race.type === type)
-      && (tier === 'all' || race.tier === tier) && (!car || race.classes.some(raw => className(raw) === car))
-      && [race.track, race.name, race.layout, ...race.classes, ...race.classes.map(className)].join(' ').toLowerCase().includes(query))
+    .map(race => ({ race, start: nextStart(race.starts, now), classes: displayClasses(race) }))
+    .filter(({race, start, classes}) => start && (type === 'all' || race.type === type)
+      && (tier === 'all' || race.tier === tier) && (!car || classes.some(raw => className(raw) === car))
+      && [race.track, race.name, race.layout, ...classes, ...classes.map(className)].join(' ').toLowerCase().includes(query))
     .sort((a,b) => Date.parse(a.start) - Date.parse(b.start) || a.race.name.localeCompare(b.race.name))
     .map(entry => entry.race);
 }
@@ -110,15 +123,14 @@ function chooseRace(id) {
   followNextRace = false;
   selectedId = id;
   activeSession = 'practice';
-  showAllStarts = false;
   render();
+  $('race-lead').querySelector('h2')?.focus();
 }
-$('mobile-race').addEventListener('change', e => chooseRace(e.target.value));
 $('car-class').addEventListener('input', render);
 
 function syncClasses() {
   const select = $('car-class'), selected = select.value;
-  const names = new Set((snapshot?.races ?? []).flatMap(r => r.classes.map(className)));
+  const names = new Set((snapshot?.races ?? []).flatMap(race => displayClasses(race).map(className)));
   if (selected) names.add(selected);
   const list = [...names].sort((a,b) => a.localeCompare(b));
   if (list.length === select.options.length - 1 && list.every((name,i) => name === select.options[i+1].value)) return;
@@ -126,41 +138,82 @@ function syncClasses() {
   select.value = selected;
 }
 
+function raceCard(race, classes, photo) {
+  const next = nextStart(race.starts);
+  const card = el('button',null,'race-option');
+  card.type = 'button';
+  card.dataset.raceId = race.id;
+  card.dataset.rating = entryRatingFamily(race.sr);
+  card.dataset.nextStart = next || '';
+  card.setAttribute('aria-pressed',String(race.id === selectedId));
+  card.setAttribute('aria-controls','race-lead outlook');
+
+  const identity = el('span',null,'entry-identity');
+  const circuit = el('span',race.track || 'Circuit to be announced','icon-label');
+  circuit.prepend(icon('circuit'));
+  identity.append(el('strong',race.name),circuit);
+  const main = el('span',null,'entry-main');
+  main.append(identity);
+  if (photo) {
+    const image = el('img',null,'race-photo');
+    image.src = `assets/${photo}`;
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    card.classList.add('has-photo');
+    card.append(image);
+  }
+  const entry = el('span',null,'entry-bottom');
+  if (classes.length) entry.append(classBadges(classes));
+  const details = el('span',null,'entry-details');
+  if (race.sr != null) details.append(entryRating(race.sr));
+  if (number(race.duration) != null) {
+    const stint = el('span',duration(race.duration),'entry-duration icon-label');
+    stint.prepend(icon('stint'));
+    details.append(stint);
+  }
+  if (details.childElementCount) entry.append(details);
+  const clock = el('span',null,'entry-clock');
+  const start = el('time',fmt(next,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),'entry-start icon-label');
+  start.dateTime = next;
+  start.prepend(icon('calendar'));
+  const timing = el('span',null,'entry-timing');
+  timing.append(el('span',relative(next),'option-relative'),icon('details'));
+  clock.append(start,timing);
+  card.append(main,entry,clock);
+  card.addEventListener('click',()=>chooseRace(race.id));
+  const slot = el('div',null,'race-slot');
+  slot.append(card);
+  return slot;
+}
+
 function renderLineup(items) {
   syncClasses();
-  $('count').textContent = items.length;
-  const cards = document.createDocumentFragment(), options = document.createDocumentFragment();
-  for (const race of items) {
-    const next = nextStart(race.starts), circuit = race.track || 'Circuit to be announced';
-    const day = fmt(next,{month:'short',day:'numeric'});
-    const option = new Option(`${day} · ${time(next)} · ${circuit} · ${race.name}`,race.id);
-    option.selected = race.id === selectedId;
-    options.append(option);
-    const card = el('button',null,'race-option');
-    card.type = 'button';
-    card.dataset.raceId = race.id;
-    card.dataset.rating = entryRatingFamily(race.sr);
-    card.dataset.nextStart = next || '';
-    card.setAttribute('aria-pressed',String(option.selected));
-    const meta = el('span',null,'entry-meta');
-    meta.append(eventTypeBadge(race.type),entryRating(race.sr));
-    const identity = el('span',null,'entry-identity');
-    identity.append(el('strong',circuit),el('span',race.name));
-    const clock = el('span',null,'entry-clock');
-    clock.append(el('strong',time(next)),el('span',relative(next),'option-relative'));
-    const entry = el('span',null,'entry-bottom');
-    entry.append(classBadges(race.classes),el('span',duration(race.duration),'entry-duration'));
-    card.append(meta,identity,clock,entry);
-    card.addEventListener('click',()=>chooseRace(race.id));
-    cards.append(card);
-  }
+  $('count').textContent = items.length ? `${items.length} events` : '';
+  const list = $('race-list');
+  list.replaceChildren();
   if (!items.length) {
-    cards.append(el('p','No events match these filters.','empty'));
-    options.append(new Option('No matching events',''));
+    list.append(el('p','No events match these filters.','empty'));
+    return;
   }
-  $('race-list').replaceChildren(cards);
-  $('mobile-race').replaceChildren(options);
-  $('mobile-race').disabled = !items.length;
+  const groups = new Map(RACE_GROUPS.map(([type]) => [type, []]));
+  const other = [];
+  for (const race of items) (groups.get(race.type) ?? other).push(race);
+  const usedImages = new Set();
+  for (const [type, title] of [...RACE_GROUPS, ['other', 'Other events']]) {
+    const races = groups.get(type) ?? other;
+    if (!races.length) continue;
+    const section = el('section',null,'race-group');
+    const grid = el('div',null,'race-grid');
+    grid.append(...races.map(race => {
+      const classes = displayClasses(race);
+      return raceCard(race,classes,racePhoto(race.track,classes.map(className),usedImages));
+    }));
+    const heading = el('h3',title,'icon-label');
+    heading.prepend(icon('grid'));
+    section.append(heading,grid);
+    list.append(section);
+  }
 }
 
 function fact(label, value) {
@@ -168,6 +221,16 @@ function fact(label, value) {
   field.append(el('dt',label),el('dd'));
   field.lastElementChild.append(value);
   return field;
+}
+
+function panelBackdrop(panel, photo) {
+  if (!photo) return;
+  const image = el('img',null,'panel-backdrop');
+  image.src = `assets/${photo}`;
+  image.alt = '';
+  image.decoding = 'async';
+  panel.classList.add('has-backdrop');
+  panel.prepend(image);
 }
 
 function raceBrief(race, next, firstRaceId) {
@@ -200,11 +263,15 @@ function raceBrief(race, next, firstRaceId) {
     el('span',fmt(next,{weekday:'short',month:'short',day:'numeric',timeZoneName:'short'}),'brief-date'));
   header.append(identity,clock);
   const facts = el('dl',null,'entry-facts');
-  facts.append(fact('Allowed classes',classBadges(race.classes)),fact('Safety rating',entryRating(race.sr)),
+  const classes = displayClasses(race);
+  facts.append(fact('Allowed classes',classBadges(classes)),fact('Safety rating',entryRating(race.sr)),
     fact('Race length',duration(race.duration)),fact('Setup',race.setup ? cap(race.setup) : 'Not published'));
   const brief = el('article',null,'race-brief');
   brief.dataset.rating = entryRatingFamily(race.sr);
-  brief.append(header,facts,weatherOverview('Race start forecast',periods(race.sessions.race)[0]));
+  const details = el('div',null,'brief-details');
+  details.append(facts,weatherOverview('Race start forecast',periods(race.sessions.race)[0]));
+  brief.append(header,details);
+  panelBackdrop(brief,racePhoto(race.track,classes.map(className)));
   return brief;
 }
 
@@ -276,6 +343,7 @@ function forecast(race) {
   const session = race.sessions[activeSession] ?? {}, rows = periods(session);
   const area = el('section',null,'weather-panel'), heading = el('div',null,'forecast-heading');
   heading.append(el('h3','Session forecast'),sessionTabs(race));
+  panelBackdrop(area,forecastPhoto(rows));
   const panel = el('div',null); panel.id = 'session-forecast';
   panel.setAttribute('role','tabpanel'); panel.setAttribute('aria-labelledby',`tab-${activeSession}`);
   area.append(heading,panel);
@@ -325,7 +393,7 @@ function forecast(race) {
     details.append(summary);
   }
   const notes = [];
-  if (session.config?.time_of_day) notes.push(`In-game start ${session.config.time_of_day}`);
+  if (!isUtc() && session.config?.time_of_day) notes.push(`In-game start ${session.config.time_of_day}`);
   if (session.config?.real_road === 'natural') notes.push('Natural track evolution');
   notes.push('Forecast times are relative to session start.');
   details.append(el('p',notes.join(' · '),'session-facts'));
@@ -359,44 +427,34 @@ function renderOutlook(race) {
   const section = el('section',null,'starts-panel');
   section.append(el('h3','Upcoming starts'));
   const grid = el('div',null,'start-grid');
-  for (const start of starts.slice(0,showAllStarts?160:6)) {
+  for (const start of starts.slice(0,6)) {
     const item = el('div',null,'start-time');
-    item.append(el('span',fmt(start,{weekday:'short',month:'short',day:'numeric'})),el('strong',time(start)));
+    const startTime = el('time',time(start));
+    startTime.dateTime = start;
+    item.append(el('span',fmt(start,{weekday:'short',month:'short',day:'numeric'})),startTime);
     grid.append(item);
   }
   section.append(grid);
-  if (starts.length>6) {
-    const button = el('button',showAllStarts?'Show fewer starts':`Show more starts (${starts.length} published)`,'more-starts');
-    button.type = 'button'; button.setAttribute('aria-expanded',String(showAllStarts));
-    button.addEventListener('click',()=>{showAllStarts=!showAllStarts;renderOutlook(race);$('outlook').querySelector('.more-starts')?.focus();});
-    section.append(button);
-    if (showAllStarts && starts.length>160) section.append(el('p','Showing the next 160 published starts.','provenance'));
-  }
   content.append(section);
-  const updated = race.sourceUpdatedAt ? ` · Source updated ${date(race.sourceUpdatedAt)}` : '';
-  const old = !race.sourceUpdatedAt || Date.now()-Date.parse(race.sourceUpdatedAt)>86400000;
-  content.append(el('p',`LMU Portal${updated}${old?' · Source details may be out of date.':''}`,'provenance'));
+  if (!race.sourceUpdatedAt || Date.now()-Date.parse(race.sourceUpdatedAt)>86400000) {
+    content.append(el('p','Event details may be out of date.','provenance'));
+  }
   $('outlook').replaceChildren(content);
 }
 
 function render() {
   const focused = document.activeElement, focusId = focused?.id, focusRace = focused?.dataset?.raceId;
-  const list = $('race-list'), {scrollTop,scrollLeft} = list;
+  const list = $('race-list');
   const items = filteredRaces();
   const first = items[0];
   const previous = selectedId;
   if (!items.some(race=>race.id===selectedId)) followNextRace = true;
   if (followNextRace) selectedId = first?.id;
-  if (previous !== selectedId) {
-    activeSession = 'practice';
-    showAllStarts = false;
-  }
+  if (previous !== selectedId) activeSession = 'practice';
   const selected = items.find(race=>race.id===selectedId);
   renderLead(selected,first?.id);
   renderLineup(items);
   renderOutlook(selected);
-  list.scrollTop = scrollTop;
-  list.scrollLeft = scrollLeft;
   if (focusId && $(focusId) && $(focusId)!==focused) $(focusId).focus({preventScroll:true});
   else if (focusRace) {
     const cards = [...list.querySelectorAll('button')];
@@ -405,17 +463,23 @@ function render() {
 }
 
 
+let loadFailed = false;
+function renderScheduleStatus() {
+  if (loadFailed || !snapshot) return;
+  $('status').textContent = `${snapshot.cached ? 'Saved' : 'Checked'} ${fmt(snapshot.fetchedAt, {hour:'numeric',minute:'2-digit',second:'2-digit'})}`;
+}
+
 async function load(manual=false){
   $('refresh').disabled=true;$('refresh').setAttribute('aria-busy','true');
   try{
     const data=await loadSchedule();
     if(!Array.isArray(data.races))throw new Error('The schedule is unavailable. Please try again shortly.');
-    const changed=snapshot?.fetchedAt!==data.fetchedAt;snapshot=data;
-    $('status').textContent=`${data.cached?'Saved schedule from':'Checked'} ${fmt(data.fetchedAt,{hour:'numeric',minute:'2-digit',second:'2-digit'})} · updates every 30 sec`;
-    $('warning').hidden=!data.error;$('warning').textContent=data.error?`${data.error} Showing the last saved schedule.`:'';
-    $('notices').replaceChildren(...(data.notices||[]).filter(n=>!n.includes('Sky, wind-direction')).map(n=>el('li',n)));
+    const changed=snapshot?.fetchedAt!==data.fetchedAt;snapshot=data;loadFailed=false;
+    renderScheduleStatus();
+    const warning = data.error ? `${data.error} Showing the last saved schedule.` : data.championshipError;
+    $('warning').hidden=!warning;$('warning').textContent=warning ?? '';
     if(changed||manual)render();
-  }catch(error){$('warning').hidden=false;$('warning').textContent=error.message;$('status').textContent=snapshot?'Using the last loaded schedule':'Schedule unavailable';if(!snapshot){renderLead();$('race-list').replaceChildren(el('p','Couldn’t load the schedule. Use Refresh schedule to try again.','empty'));$('outlook').replaceChildren(el('div','Your outlook will appear when the schedule is available.','empty-stage'));}}
+  }catch(error){loadFailed=true;$('warning').hidden=false;$('warning').textContent=error.message;$('status').textContent=snapshot?'Using the last loaded schedule':'Schedule unavailable';if(!snapshot){renderLead();$('race-list').replaceChildren(el('p','Couldn’t load the schedule. Use Refresh schedule to try again.','empty'));$('outlook').replaceChildren(el('div','Your outlook will appear when the schedule is available.','empty-stage'));}}
   finally{$('refresh').disabled=false;$('refresh').removeAttribute('aria-busy');}
 }
 let clockMinute;
@@ -434,7 +498,12 @@ function refreshTime(){
   if(badge&&next){const label=startLabel(next,now);if(badge.textContent!==label)badge.textContent=label;}
 }
 for(const id of ['search','type','tier'])$(id).addEventListener('input',render);
-$('timezone').addEventListener('change',()=>{zone=$('timezone').value;localStorage.setItem('lmu-timezone',zone);tick(true);if(snapshot)render();});
+timezoneSelect.addEventListener('change',()=>{
+  try { localStorage.setItem('lmu-timezone',timezoneSelect.value); } catch {}
+  tick(true);
+  renderScheduleStatus();
+  if(snapshot)render();
+});
 $('refresh').addEventListener('click',()=>void load(true));
 tick();void load();setInterval(refreshTime,1000);setInterval(()=>void load(),30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshTime();});

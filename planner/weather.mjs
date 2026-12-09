@@ -20,6 +20,22 @@ export function sky(value) {
   const code = number(value);
   return Number.isInteger(code) && SKY[code] ? { label: SKY[code][0], asset: `./assets/weather/${SKY[code][1]}.svg` } : { label: 'Weather not published', asset: null };
 }
+export function forecastPhoto(rows) {
+  const counts = new Map();
+  for (const row of rows) {
+    const code = number(row?.sky);
+    if (Number.isInteger(code) && SKY[code]) counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
+  let dominant, highest = 0;
+  // Map order makes the earliest published condition win a tie.
+  for (const [code, count] of counts) {
+    if (count > highest) {
+      dominant = code;
+      highest = count;
+    }
+  }
+  return dominant === undefined ? null : `sky/${SKY[dominant][1]}.webp`;
+}
 export function wind(direction, speed) {
   const code = number(direction), raw = number(speed);
   const known = Number.isInteger(code) && code >= 0 && code < COMPASS.length;

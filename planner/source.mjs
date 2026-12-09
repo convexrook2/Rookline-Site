@@ -105,10 +105,7 @@ export function buildSnapshot({ weeks, series, events, seasons = [], championshi
     }
   }
   return { version: 1, fetchedAt: now.toISOString(), source: 'LMU Portal public schedule', sourceUrl: PORTAL,
-    nextRefreshAt: new Date(now.getTime() + REFRESH_MS).toISOString(), races,
-    notices: ['Community-published event configuration; not independently verified against the game.',
-      'Starts use dated events and published UTC slots for the live week. Missing start times and weather are left blank.',
-      'Sky, wind-direction and water-depth values retain the source’s raw presets and values.'] };
+    nextRefreshAt: new Date(now.getTime() + REFRESH_MS).toISOString(), races };
 }
 
 export async function fetchSchedule(now = new Date()) {
@@ -139,6 +136,6 @@ export async function fetchSchedule(now = new Date()) {
     } catch { championshipError = 'Championship data could not be refreshed; daily, weekly and special events are shown.'; }
   }
   const snapshot = buildSnapshot({ weeks, series, events, seasons, championshipSeries, rounds, championshipEvents }, now);
-  if (championshipError) snapshot.notices.push(championshipError);
+  if (championshipError) snapshot.championshipError = championshipError;
   return snapshot;
 }
