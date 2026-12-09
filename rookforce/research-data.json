@@ -1,5 +1,5 @@
 {
-  "reviewed": "2026-11-04",
+  "reviewed": "2026-12-09",
   "scope": "Static research snapshot; no connection to a running game or wheelbase.",
   "controls": [
     {
@@ -19,21 +19,51 @@
     },
     {
       "key": "engineFfbEffects",
-      "label": "Engine effects",
+      "label": "Engine FFB",
       "unit": "%"
     },
     {
       "key": "collisionStrength",
-      "label": "Collision",
+      "label": "Collision Strength",
       "unit": "%"
     },
     {
       "key": "steeringTorqueSensitivity",
-      "label": "Sensitivity",
+      "label": "Steering Torque Sensitivity",
       "unit": "%"
     }
   ],
   "cars": [
+    {
+      "id": "garage-56",
+      "name": "Chevrolet Camaro ZL1 (Garage 56)",
+      "class": "Innovative",
+      "series": "WEC 2023",
+      "liveries": [
+        "Le Mans",
+        "Testing",
+        "Goodyear"
+      ],
+      "base": 44,
+      "targets": {
+        "ffbStrength": "44",
+        "ffbSmoothing": "1",
+        "additionalFfbEffects": "5",
+        "engineFfbEffects": "2",
+        "collisionStrength": "55",
+        "steeringTorqueSensitivity": "100"
+      },
+      "evidence": "Development car report",
+      "fact": "Hendrick fitted carbon brakes, endurance tyres and a larger fuel cell for Le Mans. At VIR, Car and Driver found the development Camaro quick to respond to small steering inputs.",
+      "sourceIds": [
+        "G56-HMS",
+        "G56-VIR"
+      ],
+      "interpretation": "44% is RookForce’s Real Feel starting point for the 18 Nm Forte. Neither source gives steering-wheel torque for the race car.",
+      "adoption": "RookForce 2.0.14 selects your saved profile and recommends 2% Engine FFB for the Camaro.",
+      "identityNote": "Le Mans, Testing and Goodyear liveries share these settings.",
+      "differences": []
+    },
     {
       "id": "car-01",
       "name": "Alpine A424",
@@ -1357,6 +1387,26 @@
     }
   ],
   "sources": [
+    {
+      "id": "G56-HMS",
+      "title": "Hendrick Motorsports · Garage 56 specifications",
+      "url": "https://www.hendrickmotorsports.com/news/2023/2/17/nascar-unveils-garage-56-livery-full-details-and-specs-of-car",
+      "date": "February 2023",
+      "claim": "Endurance brakes, tyres and fuel capacity.",
+      "limits": "No steering-wheel torque figures.",
+      "access": "Team specifications",
+      "adoption": "Race car equipment."
+    },
+    {
+      "id": "G56-VIR",
+      "title": "Car and Driver · Garage 56 at VIR",
+      "url": "https://www.caranddriver.com/features/a46594920/garage-56-chevrolet-camaro-zl1-lightning-lap-2024/",
+      "date": "Lightning Lap 2024",
+      "claim": "The driver describes quick steering response at VIR.",
+      "limits": "The development car was driven. Steering effort was not measured in the report.",
+      "access": "Firsthand drive",
+      "adoption": "Handling context for the Camaro."
+    },
     {
       "id": "LMU-01",
       "title": "LMU wheel and pedal setup guide",

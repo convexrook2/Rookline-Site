@@ -28,9 +28,11 @@
     return link;
   };
 
+  const classLabel = car => car.series !== 'Applicable catalog context' ? `${car.series} · ${car.class}` : car.class;
+
   function showCar(car) {
     detail.replaceChildren();
-    detail.append(element('span', `${car.class} · ${car.evidence}`, 'eyebrow'));
+    detail.append(element('span', `${classLabel(car)} · ${car.evidence}`, 'eyebrow'));
     const heading = element('h3', car.name);
     heading.id = 'selected-car-title';
     detail.setAttribute('aria-labelledby', heading.id);
@@ -39,7 +41,7 @@
     const number = element('span', String(car.base), 'base-number');
     number.append(element('small', '%'));
     const explanation = element('p');
-    explanation.append(element('strong', 'Stored Real base'), document.createTextNode('18 Nm reference · 100% profile gain. Your projected LMU target may differ.'));
+    explanation.append(element('strong', 'Real Feel reference'), document.createTextNode('18 Nm reference · 100% profile gain. Your projected LMU target may differ.'));
     base.append(number, explanation);
     detail.append(base, element('p', car.fact, 'car-fact'));
     car.sourceIds.forEach(id => {
@@ -50,24 +52,26 @@
     });
     detail.append(element('p', car.interpretation));
     const disclosure = element('details', null, 'car-disclosure');
-    disclosure.append(element('summary', 'Targets, history & evidence limits'));
+    disclosure.open = !car.history;
+    disclosure.append(element('summary', car.history ? 'Targets, history & evidence limits' : 'Forte settings in LMU'));
     const controls = element('dl');
     data.controls.forEach(control => {
       const item = element('div');
-      item.append(element('dt', control.label), element('dd', `${car.targets[control.key]}${control.unit === '%' ? '%' : ' level'}`));
+      item.append(element('dt', control.key === 'ffbStrength' ? 'Real Feel (Strength)' : control.label), element('dd', `${car.targets[control.key]}${control.unit === '%' ? '%' : ''}`));
       controls.append(item);
     });
     disclosure.append(controls);
-    labeledParagraph(disclosure, 'Historical lineage · Strength', `Original ${car.history.original}% → corrected workbook ${car.history.workbook}% → stored exact-car base ${car.history.stored}%.`, 'history-line');
-    labeledParagraph(disclosure, 'Historical architecture note', `${car.historicalArchitecture}. Scope recorded in the workbook: ${car.historicalScope}. This is historical source interpretation, not a fresh force measurement.`);
-    labeledParagraph(disclosure, 'Implemented behavior', car.adoption);
-    labeledParagraph(disclosure, 'Identity & application', `${car.identityNote} The six values above are stored inputs. Current capability, gain, settings authority and verified readback are separate.`);
+    if (car.history) {
+      labeledParagraph(disclosure, 'Historical lineage · Strength', `Original ${car.history.original}% → corrected workbook ${car.history.workbook}% → stored exact-car base ${car.history.stored}%.`, 'history-line');
+      labeledParagraph(disclosure, 'Historical architecture note', `${car.historicalArchitecture}. Scope recorded in the workbook: ${car.historicalScope}. This is historical source interpretation, not a fresh force measurement.`);
+    }
+    labeledParagraph(disclosure, 'In RookForce', car.adoption);
+    labeledParagraph(disclosure, 'Which car?', car.identityNote);
     if (car.differences.length) {
       const labels = Object.fromEntries(data.controls.map(control => [control.key, control.label]));
       labeledParagraph(disclosure, 'Workbook differences · retained for review', car.differences.map(value => value.replace(/^[^:]+/, key => labels[key])).join('; ') + '. Production values were not changed by this audit.', 'car-differences');
     }
-    labeledParagraph(disclosure, 'Next evidence question', car.nextQuestion);
-    labeledParagraph(disclosure, 'Unresolved physical claim', 'No matched, calibrated real-car handwheel torque or vibration trace was recovered for this review. A published architecture does not validate the numerical sliders.');
+    if (car.nextQuestion) labeledParagraph(disclosure, 'Next evidence question', car.nextQuestion);
     const limitsLink = element('a', 'Read the full method & limits');
     limitsLink.href = '#method';
     disclosure.append(limitsLink);
@@ -76,7 +80,7 @@
 
   function render() {
     const query = search.value.trim().toLocaleLowerCase();
-    const visible = data.cars.filter(car => (!query || `${car.name} ${car.class}`.toLocaleLowerCase().includes(query))
+    const visible = data.cars.filter(car => (!query || `${car.name} ${classLabel(car)} ${(car.liveries || []).join(' ')}`.toLocaleLowerCase().includes(query))
       && (!classFilter.value || car.class === classFilter.value)
       && (!evidenceFilter.value || category(car) === evidenceFilter.value));
     if (!visible.some(car => car.id === selectedId)) selectedId = visible[0]?.id;
@@ -98,7 +102,7 @@
         status.textContent = `${visible.length} of ${data.cars.length} cars · selected ${car.name}. Research appears ${window.matchMedia('(max-width: 1000px)').matches ? 'below the list' : 'beside the list'}.`;
         history.replaceState(null, '', `#${car.id}`);
       });
-      nameCell.append(button, element('span', car.class, 'car-class'));
+      nameCell.append(button, element('span', classLabel(car), 'car-class'));
       const evidenceCell = element('td');
       evidenceCell.append(element('span', car.evidence, `evidence-tag ${category(car)}`));
       row.append(nameCell, element('td', `${car.base}%`), evidenceCell);
@@ -135,14 +139,14 @@
   [search, classFilter, evidenceFilter].forEach(control => control.addEventListener(control === search ? 'input' : 'change', () => {
     if (data) render();
   }));
-  fetch('research-data.json').then(response => {
+  fetch('research-data.json?v=41').then(response => {
     if (!response.ok) throw new Error('Research snapshot could not be loaded.');
     return response.json();
   }).then(snapshot => {
     if (!Array.isArray(snapshot.cars) || snapshot.cars.length === 0 || !Array.isArray(snapshot.sources)) throw new Error('Research snapshot is incomplete.');
     data = snapshot;
     const linkedId = location.hash.slice(1);
-    selectedId = data.cars.some(car => car.id === linkedId) ? linkedId : data.cars.find(car => car.name === 'Porsche 963')?.id;
+    selectedId = data.cars.some(car => car.id === linkedId) ? linkedId : data.cars[0].id;
     renderSources();
     render();
   }).catch(() => {

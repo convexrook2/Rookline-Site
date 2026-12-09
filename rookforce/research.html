@@ -7,24 +7,24 @@
 
 <title>Real Feel and LMU Force Feedback Research – RookForce</title>
 <link rel="canonical" href="https://rookline.ca/rookforce/research.html">
-<meta name="description" content="Explore the measurements behind Real Feel, with per-car tuning targets, worked examples and the limits of the available Le Mans Ultimate data.">
+<meta name="description" content="Find RookForce Real Feel settings for 41 Le Mans Ultimate cars and variants, including the Garage 56 Camaro on the Asetek Forte.">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rookline">
 <meta property="og:url" content="https://rookline.ca/rookforce/research.html">
 <meta property="og:title" content="Real Feel and LMU Force Feedback Research – RookForce">
-<meta property="og:description" content="Explore the measurements behind Real Feel, with per-car tuning targets, worked examples and the limits of the available Le Mans Ultimate data.">
+<meta property="og:description" content="Find RookForce Real Feel settings for 41 Le Mans Ultimate cars and variants, including the Garage 56 Camaro on the Asetek Forte.">
 <meta property="og:image" content="https://rookline.ca/rookforce/assets/wheel-response-poster.jpg">
 <meta property="og:image:alt" content="Asetek wheel and Forte wheelbase on a sim racing rig">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Real Feel and LMU Force Feedback Research – RookForce">
-<meta name="twitter:description" content="Explore the measurements behind Real Feel, with per-car tuning targets, worked examples and the limits of the available Le Mans Ultimate data.">
+<meta name="twitter:description" content="Find RookForce Real Feel settings for 41 Le Mans Ultimate cars and variants, including the Garage 56 Camaro on the Asetek Forte.">
 <meta name="twitter:image" content="https://rookline.ca/rookforce/assets/wheel-response-poster.jpg">
 <meta name="twitter:image:alt" content="Asetek wheel and Forte wheelbase on a sim racing rig">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="research.css">
-  <script src="research.js" defer></script>
+  <script src="research.js?v=41" defer></script>
   <link rel="stylesheet" href="community.css">
 <link rel="stylesheet" href="../suite-v2.css"><script type="module" src="../suite.js"></script></head>
 <body class="research-page" data-suite-page="rookforce"><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"><span>DRIVING SUITE / BY CONVEXROOK</span></a><nav aria-label="Rookline products"><a href="../">Home</a><a href="../drive/">Drive</a><a href="../rookforce/" aria-current="page">RookForce</a><a href="../planner/">Schedules</a></nav><a class="rs-community" href="../#community">Help &amp; support ↗</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="../planner/"><i aria-hidden="true"></i><span>LMU<small>NEXT ON THE GRID</small></span></a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading the published race schedule…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="../planner/">Full forecast ↗</a></aside>
@@ -38,26 +38,25 @@
   <main id="main" class="wrap research-main">
     <section class="research-intro" aria-labelledby="research-title">
       <div>
-        <span class="eyebrow">Le Mans Ultimate · the thinking behind the targets</span>
-        <h1 id="research-title">Feel, with<br><em>evidence.</em></h1>
-        <p class="research-lead">A car's steering system tells us what to investigate. It does not tell us which percentage to use.</p>
-        <p class="research-deck">Real Feel combines published vehicle facts with RookForce's tuning interpretation. Explore the stored car targets, their history and the evidence still needed to test them.</p>
-        <div class="research-jumps"><a href="#cars">Explore the cars</a><a href="#method">Method &amp; limits</a><a href="#sources">Source library</a></div>
+        <span class="eyebrow">Real Feel research · WEC 2023 / Innovative</span>
+        <h1 id="research-title">Garage 56.<br><em>Camaro ZL1.</em></h1>
+        <p class="research-lead">Hendrick gave the Camaro carbon brakes and a bigger fuel cell for Le Mans. At VIR, the development car turned in with just a small movement of the wheel.</p>
+        <p class="research-deck"><a href="https://www.hendrickmotorsports.com/news/2023/2/17/nascar-unveils-garage-56-livery-full-details-and-specs-of-car">Hendrick’s specifications</a> and <a href="https://www.caranddriver.com/features/a46594920/garage-56-chevrolet-camaro-zl1-lightning-lap-2024/">Car and Driver’s development car test</a> give no steering-wheel torque figure for the race car. The 44% starting point comes from RookForce.</p>
+        <div class="research-jumps"><a href="profiles.html?q=Camaro#library-title">Get the Forte preset ↗</a><a href="#cars">Explore all cars ↓</a><a href="#method">Method</a><a href="#sources">Sources</a></div>
       </div>
-      <aside class="research-principle" aria-label="How to read this research">
-        <span class="eyebrow">Three different claims</span>
-        <div><span class="principle-number">01</span><p><strong>Published fact</strong>A constructor identifies hydraulic steering assistance.</p></div>
-        <div><span class="principle-number">02</span><p><strong>Tuning interpretation</strong>RookForce stores a per-car Real base and other slider targets.</p></div>
-        <div><span class="principle-number">03</span><p><strong>Physical validation</strong>A measured real-car force match has not been established here.</p></div>
-        <p class="snapshot-note">Research snapshot · 29 September 2026<br>40 car / variant entries · 6 LMU controls</p>
+      <aside class="research-principle" aria-label="Garage 56 settings">
+        <span class="eyebrow">Asetek Forte · 18 Nm</span>
+        <div><span class="principle-number">44%</span><p><strong>Real Feel</strong>At 100% profile gain</p></div>
+        <div><span class="principle-number">2%</span><p><strong>Engine FFB</strong>Smoothing 1 · Additional FFB 5%<br>Collision Strength 55% · Steering Torque Sensitivity 100%</p></div>
+        <p class="snapshot-note">Le Mans, Testing and Goodyear liveries<br>RookForce 2.0.14 · <a href="./#download">Download ↗</a></p>
       </aside>
     </section>
 
     <section class="research-cars" id="cars" aria-labelledby="cars-title">
-      <div class="research-section-heading"><div><span class="eyebrow">The car comes first</span><h2 id="cars-title">Open the evidence.</h2></div><p>“Real base” is the stored Strength reference for an 18 Nm wheelbase at 100% profile gain. It is a tuning target, not measured real-car torque.</p></div>
+      <div class="research-section-heading"><div><span class="eyebrow">41 cars and variants · 6 LMU controls</span><h2 id="cars-title">Find your car.</h2></div><p>“Real base” is the stored Strength reference for an 18 Nm wheelbase at 100% profile gain. It is a tuning target, not measured real-car torque.</p></div>
       <div class="research-filters">
         <label>Find a car<input id="car-search" type="search" placeholder="Porsche, ORECA, Evo…" autocomplete="off"></label>
-        <label>Class<select id="class-filter"><option value="">All classes</option><option>Hypercar</option><option>LMGT3</option><option>LMP2</option><option>ELMS LMP2</option><option>LMP3</option><option>GTE</option></select></label>
+        <label>Class<select id="class-filter"><option value="">All classes</option><option>Hypercar</option><option>LMGT3</option><option>LMP2</option><option>ELMS LMP2</option><option>LMP3</option><option>GTE</option><option>Innovative</option></select></label>
         <label>Evidence<select id="evidence-filter"><option value="">All evidence</option><option value="documented">Published architecture or variant</option><option value="related">Related or limited evidence</option><option value="gap">Exact-car evidence gap</option></select></label>
       </div>
       <p id="car-status" class="research-status" role="status" aria-live="polite">Loading the research snapshot…</p>
@@ -85,7 +84,7 @@
 
     <section class="research-method" id="method" aria-labelledby="method-title">
       <div class="research-section-heading"><div><span class="eyebrow">The detail stays within reach</span><h2 id="method-title">Method &amp; limits.</h2></div><p>Good provenance improves the explanation. A numerical recommendation still needs its own proof.</p></div>
-      <details open><summary>What “Real Feel” establishes today</summary><div class="disclosure-body"><p>The stored targets originate in a Forte-based tuning workbook and a later power-steering correction. Manufacturer facts establish architecture or model revisions for some cars. Class rules establish permission; they do not prove a fitted assistance system or its force.</p><p><strong>No calibrated real-car handwheel torque or vibration dataset was recovered for this 40-entry review.</strong> The percentages are RookForce interpretations. Their software calculation is explicit; physical equivalence remains unverified.</p><p>Evidence varies by car. An architecture source, a public steering-angle interface and an unresolved physical reference are shown separately in the car browser. Confidence in a source is not confidence that a percentage is physically correct.</p></div></details>
+      <details open><summary>What “Real Feel” establishes today</summary><div class="disclosure-body"><p>The first 40 targets come from a Forte-based tuning workbook and a later power-steering correction. Manufacturer facts establish architecture or model revisions for some cars. Class rules establish permission; they do not prove a fitted assistance system or its force.</p><p><strong>No calibrated real-car handwheel torque or vibration dataset was recovered for the original 40 cars or the Garage 56 Camaro.</strong> The percentages are RookForce interpretations. Their software calculation is explicit; physical equivalence remains unverified.</p><p>Evidence varies by car. An architecture source, a public steering-angle interface and an unresolved physical reference are shown separately in the car browser. Confidence in a source is not confidence that a percentage is physically correct.</p></div></details>
       <details><summary>The six LMU controls</summary><div class="disclosure-body control-grid">
         <div><h3>Strength</h3><p>Adjusts feedback intensity. Only this target receives effort-mode, wheelbase, profile-gain and personal-scale projection.</p><a href="https://guide.lemansultimate.com/hc/en-gb/articles/13152295737359-How-to-set-up-your-wheel-and-pedals">Official wheel guide</a></div>
         <div><h3>Additional FFB</h3><p>LMU can mix physics-triggered vibrotactile cues into ordinary FFB. That supports investigating the cues, without assuming zero or any other amount is automatically realistic.</p><a href="https://lemansultimate.com/le-mans-ultimate-releases-v1-3-update-with-final-elms-content-performance-updates/">Studio 397's explanation</a></div>
@@ -100,7 +99,7 @@
       <details><summary>Known provenance differences</summary><div class="disclosure-body"><p>The recovered corrected workbook and later research table differ on Peugeot wingless and ORECA competition treatment, several Evo Additional FFB values, and two Sensitivity floors. Current stored targets are displayed faithfully; this website changes none of them.</p><p>Retained series/class buckets also have a different Strength normalization from the exact-car table. The current exact automatic plan selects the exact-car table. A series-bucket result must not be presented as that same Real base.</p><p>Current build-review and exact-research metadata describe different checkpoints. They do not establish present compatibility or fresh validation for every car. Manufacturer guides can change too: Asetek's live baseline now differs from the historical workbook starting point.</p></div></details>
     </section>
 
-    <section class="research-sources" id="sources" aria-labelledby="sources-title"><div class="research-section-heading"><div><span class="eyebrow">Follow the primary evidence</span><h2 id="sources-title">Source library.</h2></div><p>Sources establish specific facts. None supplies a calibrated percentage for all 40 cars.</p></div><p class="source-intro">The September brief's external inventory is retained below, alongside Asetek's baseline. Access notes distinguish this audit's checks from inherited references. Expand a source for its claim, date, limits and adoption.</p><div id="source-list" class="source-list"></div><noscript><p>Primary starting points: <a href="https://guide.lemansultimate.com/hc/en-gb/articles/13152295737359-How-to-set-up-your-wheel-and-pedals">LMU wheel guide</a>, <a href="https://lemansultimate.com/le-mans-ultimate-releases-v1-3-update-with-final-elms-content-performance-updates/">Studio 397 haptics explanation</a>, <a href="https://www.asetek.com/simsports/guides/le-mans-ultimate-1-3-settings/">Asetek baseline</a>.</p></noscript></section>
+    <section class="research-sources" id="sources" aria-labelledby="sources-title"><div class="research-section-heading"><div><span class="eyebrow">Follow the primary evidence</span><h2 id="sources-title">Source library.</h2></div><p>Read the team specifications, driving reports and setup guides behind the recommendations.</p></div><p class="source-intro">Open a source to see what it tells us and where the evidence ends.</p><div id="source-list" class="source-list"></div><noscript><p>Primary starting points: <a href="https://guide.lemansultimate.com/hc/en-gb/articles/13152295737359-How-to-set-up-your-wheel-and-pedals">LMU wheel guide</a>, <a href="https://lemansultimate.com/le-mans-ultimate-releases-v1-3-update-with-final-elms-content-performance-updates/">Studio 397 haptics explanation</a>, <a href="https://www.asetek.com/simsports/guides/le-mans-ultimate-1-3-settings/">Asetek baseline</a>.</p></noscript></section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><a class="footer-brand" href="./" aria-label="RookForce overview"><img src="assets/rookforce-logo.png" width="1474" height="248" alt="RookForce"></a><a class="research-footer-link" href="#method">Method &amp; limits</a><a class="research-footer-link" href="./#download">Downloads &amp; release notes</a><a class="discord-link" href="https://discord.gg/UPVYArKnkH" target="_blank" rel="noopener noreferrer" aria-label="Join Rook Driving Suite Community on Discord (opens in a new tab)"><img src="assets/discord-mark.svg" width="22" height="17" alt="" aria-hidden="true">Join Discord<span aria-hidden="true">↗</span></a></div></footer>
 </body>

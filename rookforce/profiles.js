@@ -159,7 +159,9 @@ fetch('profiles/manifest.json?v=60').then(response => {
       || !hasProfileDigest(profile) || seen.has(profile.file.toLowerCase())) throw new Error('Invalid profile entry.');
     seen.add(profile.file.toLowerCase());
   }
-  profiles = manifest.profiles; render();
+  profiles = manifest.profiles;
+  if (!search.value) search.value = new URLSearchParams(location.search).get('q') || '';
+  render();
 }).catch(() => {
   status.textContent = 'The profile list could not be loaded. Reload to retry, or use Download all ZIP above.';
   search.disabled = game.disabled = true;
