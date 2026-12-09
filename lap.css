@@ -118,8 +118,17 @@ h1, h2, p, figure { margin: 0; }
 .is-film .lap-frame { height: 100svh; min-height: 0; transform: translateY(var(--shift, 0px)); opacity: 0; transition: opacity .52s ease; }
 .is-film #start .lap-frame { padding-top: calc(var(--chrome) + clamp(32px, 6vh, 86px)); }
 .is-film .lap-scene:not(.is-current) .lap-frame { pointer-events: none; }
-.is-film .is-current .lap-frame { opacity: 1; }
-.is-film .lap-film { top: var(--chrome); height: calc(100% - var(--chrome)); scale: var(--approach,1); transform-origin: 90% 48%; }
+/* Adjacent frames overlap during the fade. Keep the playing frame above
+   transparent neighbours so they cannot obscure the video on reload. */
+.is-film .is-current .lap-frame { opacity: 1; z-index: 1; }
+.is-film .lap-film {
+  /* Keep the opening crop, then fill the space the header scrolls out of. */
+  --header-visible: max(0px, calc(var(--chrome) - var(--shift, 0px)));
+  top: var(--header-visible);
+  height: calc(100% - var(--header-visible));
+  scale: var(--approach,1);
+  transform-origin: 90% 48%;
+}
 .is-film #start .lap-frame { min-height: 0; }
 .is-film :is(.lap-heading,.lap-note,.lap-board) { opacity: 0; transition: opacity .14s; }
 .is-film .is-current :is(.lap-heading,.lap-note,.lap-board) { opacity: 1; transition: opacity .34s .16s; }
