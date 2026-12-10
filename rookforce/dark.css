@@ -1,0 +1,44 @@
+/* RookForce Dark. Keep the shared header geometry and the library's class colours. */
+:root {
+  color-scheme: dark;
+  --canvas: #161619;
+  --chrome: #0f0f11;
+  --surface: #242428;
+  --field: #212125;
+  --text: #f5f4f6;
+  --secondary: #bdbac1;
+  --muted: #a4a0a9;
+  --line: #36343a;
+  --control: #5e5a63;
+  --red: #e50914;
+  --signal: #ff9197;
+  --selected: #46191d;
+  --hover: #352429;
+  --scrim: #09090bcc;
+}
+
+#rooksuite-header, #rs-race-ticker, #rs-race-ticker .rs-ticker-pause {
+  background: var(--chrome);
+  color: var(--text);
+}
+#rooksuite-header nav a, #rs-race-ticker :is(.rs-race time, .rs-ticker-all) { color: var(--text); }
+#rooksuite-header nav a[aria-current="page"] { border-color: var(--red); }
+#rooksuite-header nav a:hover, #rooksuite-header a:hover, #rs-race-ticker a:not(.rs-ticker-label):hover { color: var(--signal); }
+#rs-race-ticker .rs-ticker-label { background: var(--red); }
+#rs-race-ticker :is(.rs-race, .rs-ticker-pause) { border-color: var(--line); }
+#rs-race-ticker :is(.rs-race small, .rs-ticker-message) { color: var(--secondary); }
+:focus-visible, .landing :focus-visible, #rooksuite-header a:focus-visible,
+#rs-race-ticker :is(a, button):focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+
+.landing :is(.hero .button-primary, .download-primary):hover:not(:focus-visible) { outline: 1px solid var(--red); outline-offset: -1px; }
+.landing .film-control { background: var(--scrim); border-color: var(--control); }
+.landing .film-control:hover { background: var(--hover); border-color: var(--signal); }
+.landing .rail-controls button:hover { background: var(--hover); }
+.landing .rail-controls button[aria-pressed="true"] { background: var(--selected); }
+.landing .rail-controls button { padding-inline: 10px; border-radius: 4px 4px 0 0; }
+
+body.watch { background: var(--canvas); color: var(--text); }
+.watch main p { color: var(--secondary); }
+.watch main .credit, .watch footer { color: var(--muted); }
+.watch :is(main, footer) a:hover { color: var(--signal); text-decoration-color: currentColor; }
+.watch .rl-skip { background: var(--signal); color: var(--chrome); }

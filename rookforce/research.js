@@ -53,7 +53,7 @@
     detail.append(element('p', car.interpretation));
     const disclosure = element('details', null, 'car-disclosure');
     disclosure.open = !car.history;
-    disclosure.append(element('summary', 'Forte settings in LMU · RookForce 2.0.14'));
+    disclosure.append(element('summary', 'Forte settings in LMU'));
     const controls = element('dl');
     data.controls.forEach(control => {
       const item = element('div');

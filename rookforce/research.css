@@ -18,17 +18,18 @@
 .research-filters{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,1fr);gap:14px}
 .research-status,.research-caption{font-size:.87rem;color:var(--muted);margin:16px 0}
 .car-workspace{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:20px;align-items:start}
-.car-library{max-height:525px;overflow:auto;scrollbar-color:#66748a var(--surface);border:1px solid var(--line);border-radius:9px;scroll-padding-top:48px}
+.car-library{max-height:525px;overflow:auto;scrollbar-color:var(--control) var(--surface);border:1px solid var(--line);border-radius:9px;scroll-padding-top:48px}
 .car-table{width:100%;border-collapse:collapse;font-size:.91rem;text-align:left}
-.car-table th{position:sticky;top:0;z-index:1;background:#18212e;color:var(--secondary);font-size:.82rem;padding:13px 14px;font-weight:590}
+.car-table th{position:sticky;top:0;z-index:1;background:var(--chrome);color:var(--secondary);font-size:.82rem;padding:13px 14px;font-weight:590}
 .car-table td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
 .car-table td:nth-child(2){font-weight:700;font-size:.96rem;white-space:nowrap}
-.car-table tr.is-selected{background:#192432;box-shadow:inset 3px 0 var(--red)}
+.car-table tbody tr:hover{background:var(--hover)}
+.car-table tr.is-selected{background:var(--selected);box-shadow:inset 3px 0 var(--red)}
 .car-table tr.is-selected td:nth-child(2){color:var(--signal)}
-.car-select{display:block;text-align:left;font:inherit;font-weight:580;line-height:1.35;color:var(--text);background:transparent;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:#66748a;text-underline-offset:4px}
+.car-select{display:block;text-align:left;font:inherit;font-weight:580;line-height:1.35;color:var(--text);background:transparent;border:0;padding:2px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--control);text-underline-offset:4px}
 .car-select:hover{text-decoration-color:var(--signal);color:var(--signal)}
 .car-class{display:block;margin-top:5px;color:var(--muted);font-size:.79rem}
-.evidence-tag{display:block;font-size:.79rem;line-height:1.4;color:#c8d5db}
+.evidence-tag{display:block;font-size:.79rem;line-height:1.4;color:var(--secondary)}
 .evidence-tag.documented{color:#85e4ef}
 .evidence-tag.related{color:#f4cfa1}
 .car-library>p{padding:20px;font-size:.9rem}

@@ -212,9 +212,11 @@
 .landing .road-speedos { text-align: center; }
 .landing .road-speedos > p { margin-inline: auto; }
 .landing[data-suite-page="rookforce"] {
-  --canvas: var(--night);
-  --surface: #101720;
-  --signal: #7ce8fa;
+  --night: var(--canvas);
+  --paper: var(--text);
+  --signal-red: var(--red);
+  --action: var(--red);
+  --action-hover: var(--hover);
   background: var(--night);
   font-family: var(--display);
 }
@@ -223,8 +225,8 @@
 .landing .hero-film { inset: 0; background: var(--night); }
 .landing .hero-video { width: 78%; margin-left: auto; object-position: 70% 50%; opacity: 1; }
 .landing .hero-film::after {
-  background: linear-gradient(90deg,var(--night) 22%, #080c12c9 42%, transparent 82%),
-              linear-gradient(0deg,#080c12ad,transparent 40%);
+  background: linear-gradient(90deg,var(--night) 22%, #161619c9 42%, transparent 82%),
+              linear-gradient(0deg,#161619ad,transparent 40%);
 }
 .landing .hero .banner-copy h1 img { margin-left: -1%; }
 .landing .hero .banner-copy { pointer-events: auto; }
@@ -245,7 +247,7 @@
   border-bottom: 2px solid transparent;
   background: none;
   padding: 11px 0;
-  color: #ccd4dd;
+  color: var(--secondary);
   font: 560 .92rem/1.5 var(--display);
   cursor: pointer;
 }
@@ -255,7 +257,7 @@
 .landing .screenshot-rail { scrollbar-width: thin; }
 .landing .shot-card { flex-basis: 100%; display: grid; grid-template-columns: minmax(0,3fr) minmax(0,1fr); align-items: center; gap: 4%; }
 .landing .shot-card h3 { font: 550 clamp(1.75rem,2.5vw,3rem)/1.1 var(--display); text-transform: none; letter-spacing: -.04em; }
-.landing .image-modal { border: 0; border-radius: 10px; background: #101720; }
+.landing .image-modal { border: 0; border-radius: 10px; background: var(--surface); }
 .landing #modal-title { font: 550 clamp(1.45rem,2vw,2.25rem)/1.1 var(--display); letter-spacing: -.035em; text-transform: none; }
 .landing .shot-card figcaption { padding-inline: 0; }
 .landing .shot-card p { max-width: 30ch; font-size: 1rem; }
@@ -302,7 +304,7 @@
   justify-content: center;
   min-height: 48px;
   padding: 12px 23px;
-  background: #e51008;
+  background: var(--action, #e51008);
   border: none;
   border-radius: 5px;
   color: #fff;
@@ -312,7 +314,7 @@
   text-transform: none;
   box-shadow: none;
 }
-.landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary):hover { background: #c91004; color: white; }
+.landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary):hover { background: var(--action-hover, #c91004); color: white; }
 .landing :focus-visible { outline: 3px solid #58caff; outline-offset: 4px; }
 @media (max-width: 370px) {
   .landing .drive-launch .product-actions a.cta { padding-inline: 13px; }

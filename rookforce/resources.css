@@ -1,15 +1,6 @@
 /* The RookForce reference pages share the product page's type, colours and controls.
    Inter and the pinned suite header come from the shared site frame. */
 :root {
-  --canvas: #080c12;
-  --surface: #101720;
-  --field: #131b26;
-  --line: #ffffff20;
-  --signal: #7ce8fa;
-  --red: #ff1408;
-  --text: #f2f7f9;
-  --secondary: #c5d1df;
-  --muted: #a6b4c6;
   font-family: Inter, Arial, sans-serif;
 }
 
@@ -28,7 +19,6 @@ main h2 { font-size: clamp(1.9rem, 3.2vw, 3.5rem); }
 main h3 { letter-spacing: -.032em; }
 main a, .footer-inner a { text-underline-offset: .25em; }
 main .eyebrow { color: var(--secondary); font-size: .76rem; font-weight: 620; letter-spacing: .1em; }
-:focus-visible { outline-color: #58caff; }
 
 .rf-nav {
   display: flex;
@@ -45,15 +35,15 @@ main .eyebrow { color: var(--secondary); font-size: .76rem; font-weight: 620; le
 .rf-nav a:not(.brand, [aria-current]):hover { text-decoration: underline; text-underline-offset: .38em; }
 
 .button-primary {
-  background: #e51008;
+  background: var(--red);
   color: white;
   border-radius: 5px;
   min-height: 48px;
   font: 670 .95rem/1.35 Inter, Arial, sans-serif;
   letter-spacing: -.015em;
 }
-.button-primary:hover:not(:disabled) { background: #c91004; }
-.button-primary:disabled { background: #293240; color: #b6c1cf; }
+.button-primary:hover:not(:disabled) { background: var(--hover); box-shadow: inset 0 0 0 1px var(--red); }
+.button-primary:disabled { background: var(--field); color: var(--muted); }
 :is(.research-filters, .profiles-filters) label {
   display: grid;
   min-width: 0;
@@ -67,13 +57,13 @@ main .eyebrow { color: var(--secondary); font-size: .76rem; font-weight: 620; le
   min-width: 0;
   min-height: 48px;
   padding: 11px 14px;
-  border: 1px solid #536174;
+  border: 1px solid var(--control);
   border-radius: 7px;
   background: var(--field);
   color: var(--text);
   font: 480 1rem/1.4 Inter, Arial, sans-serif;
 }
-input::placeholder { color: #acb9ca; }
+input::placeholder { color: var(--muted); }
 main summary {
   display: flex;
   align-items: center;
@@ -87,7 +77,7 @@ main summary {
 }
 main summary::-webkit-details-marker { display: none; }
 main summary::after { content: '+'; font: 380 1.45rem/1 Inter, sans-serif; }
-main details[open] > summary::after { content: '−'; color: #ff544b; }
+main details[open] > summary::after { content: '−'; color: var(--signal); }
 main summary:hover { color: var(--signal); }
 .site-footer { background: var(--canvas); }
 .footer-inner { flex-wrap: wrap; font-size: .9rem; color: var(--secondary); }

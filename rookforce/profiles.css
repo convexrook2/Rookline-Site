@@ -10,15 +10,15 @@
 .profiles-list-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
 .profiles-list-tools p{margin:0;font-size:.9rem;color:var(--secondary)}
 .profiles-list-tools button{flex:none;min-height:44px}
-.profiles-list-tools button,.profile-selection button:not(.button-primary){border:0;border-bottom:1px solid #78889e;padding:5px 0;background:transparent;color:var(--signal);font-size:.9rem;font-weight:560;cursor:pointer}
+.profiles-list-tools button,.profile-selection button:not(.button-primary){border:0;border-bottom:1px solid var(--control);padding:5px 0;background:transparent;color:var(--signal);font-size:.9rem;font-weight:560;cursor:pointer}
 .profiles-page button:disabled{cursor:default}.profiles-page button:not(.button-primary):disabled{opacity:.6}
 .profile-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
 .profile-row{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:15px 8px;border-bottom:1px solid var(--line);min-width:0}
-.profile-row:hover{background:var(--surface)}
-.profile-row.is-selected{background:#192432}
+.profile-row:hover{background:var(--hover)}
+.profile-row.is-selected{background:var(--selected);box-shadow:inset 3px 0 var(--red)}
 .profile-identity{min-width:0;flex:1}
 .profile-identity>label{display:flex;gap:13px;align-items:start;cursor:pointer;min-width:0}
-.profile-row input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:#e51008;cursor:pointer}
+.profile-row input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--red);cursor:pointer}
 .profile-copy{display:block;min-width:0}
 .profile-title{display:block;font-weight:590;font-size:1.06rem;line-height:1.4;overflow-wrap:anywhere}
 /* Hero palette: dark tile colours are lightened for title-text contrast. */
@@ -54,7 +54,7 @@
 .profile-download span{font-size:.8rem;color:var(--muted);padding-right:9px}
 .profiles-pager{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px;font-size:.92rem;color:var(--secondary)}
 .profiles-pager[hidden]{display:none}
-.profiles-pager button{min-height:44px;padding:10px 17px;background:var(--field);color:var(--text);border:1px solid #536174;border-radius:6px;cursor:pointer}
+.profiles-pager button{min-height:44px;padding:10px 17px;background:var(--field);color:var(--text);border:1px solid var(--control);border-radius:6px;cursor:pointer}
 .profiles-pager button:hover:not(:disabled){border-color:var(--signal);color:var(--signal)}
 .profile-empty{padding:25px 15px;color:var(--secondary);text-align:center;font-size:.86rem}
 .profile-selection{display:flex;justify-content:space-between;align-items:center;gap:20px;border-radius:8px;background:var(--surface);padding:12px 16px}
