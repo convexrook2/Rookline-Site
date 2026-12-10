@@ -1,0 +1,151 @@
+/* Keep the film and instruments on a single dark canvas. */
+.landing .drive-launch { --night:#080c12; --red:#ff160b; background:var(--night); color:#f6f8fb; }
+.landing .drive-opening { mask-image:linear-gradient(#000 84%,transparent); }
+.landing .drive-opening .product-scene { min-height:clamp(510px,calc(91svh - 120px),920px); }
+.landing .drive-opening .film-control { bottom:18%; }
+.landing a.watch-link:hover { color:#ff574a; }
+.flow { font-family:Inter,Arial,sans-serif; position:relative; }
+.flow [hidden], .archive[hidden] { display:none !important; }
+.flow .wrap { width:min(87%,1590px); margin:auto; padding-block:clamp(70px,7.6vw,150px); }
+.flow :is(p,figure,h2,figcaption) { padding:0; margin:0; border:0; }
+.flow h2 { color:#f7f9fc; font:650 clamp(3rem,6.15vw,7.5rem)/.99 Inter,sans-serif; letter-spacing:-.071em; text-wrap:balance; }
+.flow .make { font:660 clamp(.77rem,.88vw,1.04rem)/1.4 Inter,sans-serif; text-transform:uppercase; letter-spacing:.13em; color:#c4cede; margin-bottom:17px; }
+.flow .make::before { content:''; display:inline-block; vertical-align:.28em; width:28px; height:3px; background:var(--red); margin-right:13px; }
+.flow .deck { margin-top:21px; color:#cbd4df; font:440 clamp(1.06rem,1.42vw,1.55rem)/1.46 Inter,sans-serif; letter-spacing:-.021em; max-width:34ch; text-wrap:pretty; }
+.flow :is(button,a) { touch-action:manipulation; }
+.flow button { cursor:pointer; font:inherit; color:inherit; padding:0; background:none; border:0; }
+.drive-launch :is(a,button):focus-visible { outline:2px solid white; outline-offset:5px; }
+.flow .source-line,.flow.street small,.flow .track-evidence figcaption { display:block; color:#97a6ba; font:460 .76rem/1.5 Inter,sans-serif; letter-spacing:0; text-align:center; margin:15px auto 0; }
+.flow .quiet,.flow .version { color:white; font:570 1rem/1.45 Inter,sans-serif; text-decoration:underline; text-underline-offset:.38em; }
+.flow .pitch { position:relative; z-index:1; }
+.flow .pitch .quiet { margin-top:30px; display:inline-flex; }
+.flow.instrument { --glow:#138aff; overflow:clip; isolation:isolate; }
+.instrument::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 48% 58% at 69% 42%,color-mix(in srgb,var(--glow) 15%,#111823),transparent); }
+.flow .speedo-layout { display:grid; grid-template-columns:36% 64%; align-items:center; padding-block:clamp(40px,4.3vw,84px) clamp(54px,6vw,118px); }
+.instrument .pitch { padding-bottom:7%; }
+.instrument .deck { max-width:28ch; min-height:2.92em; }
+.instrument .exhibit { min-width:0; position:relative; }
+.faces::before { content:""; position:absolute; inset:-30% -18%; pointer-events:none; background:radial-gradient(ellipse closest-side,#151b24 62%,transparent 99%); z-index:-1; }
+.faces { position:relative; width:121%; margin:-1% -10.5% 0; aspect-ratio:1400/720; }
+.face { display:flex; align-items:center; justify-content:center; height:100%; }
+.face img { display:block; width:100%; height:100%; object-fit:contain;
+  mask-image:linear-gradient(90deg,transparent 2%,black 16%,black 84%,transparent 98%),linear-gradient(transparent,black 6%,black 91%,transparent 99%);
+  mask-composite:intersect; }
+.face:nth-child(n+3) img { width:90%; height:auto; mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent),linear-gradient(transparent,black 8%,black 89%,transparent); }
+.thumbs { position:relative; margin:clamp(10px,1.4vw,24px) auto 0; width:85%; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(5px,.8vw,16px); }
+.flow .thumbs button { position:relative; min-height:44px; border-radius:7px; background:#151b24; border:1px solid #b4cde126; transition:background .2s,border-color .2s,transform .2s; }
+.thumbs button span { display:grid; place-items:center; width:100%; aspect-ratio:1.38; overflow:hidden; border-radius:inherit; }
+.thumbs img { display:block; width:100%; height:auto; transform:scale(1.1); }
+.thumbs button:nth-child(-n+2) img { transform:scale(1.34); }
+.flow .thumbs button[aria-pressed=true] { border-color:#cddff37d; }
+.thumbs button::after, .map-controls button::after { content:""; position:absolute; left:20%; right:20%; bottom:-8px; height:3px; background:var(--red); transform:scaleX(0); transition:transform .22s; }
+.thumbs button[aria-pressed=true]::after,.map-controls button[aria-pressed=true]::after { transform:scaleX(1); }
+.flow .exhibit .source-line { margin-top:23px; }
+@media(hover:hover) {
+  .flow .thumbs button:hover { transform:translateY(-3px); border-color:#fff9; }
+  .flow .map-controls button:hover { color:white; }
+}
+.film-feature { background:radial-gradient(ellipse 55% 70% at 27% 49%,#14202e,transparent); }
+.flow .film-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);
+  align-items:center;
+  column-gap:5%;
+  padding-block:clamp(40px,4vw,80px);
+}
+.film-feature .film-copy { grid-column:2; grid-row:1; }
+.film-feature h2 { font-size:clamp(2.7rem,4.9vw,5.9rem); }
+.film-feature .speedo-player {
+  grid-column:1; grid-row:1;
+  max-width:none; border-radius:8px;
+}
+.flow .film-links { display:flex; flex-wrap:wrap; gap:16px 26px; margin-top:25px; }
+.flow .film-links a:last-child { color:#bcc9d8; }
+.flow .film-links a:hover { color:#fff; text-decoration-color:var(--red); }
+.damage-study { background:radial-gradient(ellipse 76% 48% at 50% 56%,#0f1520 57%,transparent); }
+.damage-copy { display:grid; grid-template-columns:1.45fr 1fr; align-items:center; gap:6%; }
+.damage-copy .deck { margin-top:0; }
+.parts,.street .road-speedos-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:3vw; margin:clamp(36px,4vw,68px) 0 0; }
+.parts figure,.street .road-speedos-grid figure { text-align:center; background:none; padding:0; margin:0; }
+.parts img { display:block; width:min(100%,216px); height:auto; margin:auto; mask-image:linear-gradient(to right,transparent,#000 6%,#000 97%,transparent),linear-gradient(#000 94%,transparent); mask-composite:intersect; }
+.parts figcaption,.street .road-speedos-grid figcaption { font:590 clamp(.98rem,1.24vw,1.4rem)/1.4 Inter,sans-serif; color:#ecf2fa; margin-top:15px; }
+.flow.damage-study .source-line,.flow.street small { margin-top:27px; }
+
+.circuits { isolation:isolate; --circuit:url('../planner/assets/race-art/sebring-circuit.webp'); }
+.circuits[data-track=imola] { --circuit:url('../planner/assets/race-art/imola-circuit.webp'); }
+.circuits[data-track=interlagos] { --circuit:url('../planner/assets/race-art/interlagos-circuit.webp'); }
+.circuits::before { content:''; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,#080c12,transparent 27%,transparent 70%,#080c12),linear-gradient(90deg,#060a10e8,#060a10a6 41%,#070e18dc 70%),var(--circuit) center/cover no-repeat; }
+.flow .map-layout { display:grid; grid-template-columns:53% 39%; gap:8%; align-items:center; }
+.map-layout .pitch { grid-column:2; grid-row:1; }
+.map-demonstration { grid-column:1; grid-row:1; min-width:0; }
+#track-examples { display:grid; align-items:center; min-height:clamp(345px,32vw,585px); }
+.flow .track-evidence { width:100%; background:transparent; }
+.flow .sebring-map { display:block; margin:auto; width:100%; height:auto; margin-block:-12% -5%; }
+.flow .track-evidence .track-visual { width:100%; background:radial-gradient(ellipse,#060c14ba,transparent 75%); padding:3%; }
+.flow .track-evidence .track-overview { width:100%; height:auto; }
+.flow .track-evidence .road-label { font:520 .85rem/1.6 Inter,sans-serif; color:#e9f4ff; text-align:center; }
+.flow .track-evidence figcaption { color:#c4cedb; text-shadow:0 1px 6px #000; }
+.map-controls { display:flex; justify-content:center; gap:clamp(15px,2.4vw,44px); margin-top:13px; }
+.flow .map-controls button { position:relative; min-height:44px; color:#c0cad6; font:590 clamp(.92rem,1.1vw,1.2rem)/1.4 Inter,sans-serif; }
+.flow .map-controls button[aria-pressed=true] { color:white; }
+.map-controls button::after { left:0; right:0; bottom:0; }
+.street .road-speedos-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2%; }
+.street .road-speedos-grid img { display:block; width:100%; height:auto; mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent),linear-gradient(transparent,black 6%,black 94%,transparent); mask-composite:intersect; }
+.flow.street .deck { max-width:42ch; }
+.get-drive { background:radial-gradient(ellipse 78% 98% at 60% 100%,#172533,transparent); text-align:center; }
+.get-drive .product-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:18px 26px; margin:30px 0 21px; }
+.get-drive .version { font-size:.9rem; color:#bcc9d5; }
+@media (prefers-reduced-motion:no-preference) {
+  .face:not([hidden]),#track-examples figure:not([hidden]) { animation:bring-in .25s ease-out; }
+  @keyframes bring-in { from { opacity:.58; transform:translateY(3px); } }
+}
+@media(max-width:980px) {
+  .flow .wrap { width:90%; }
+  .flow h2 { font-size:clamp(2.8rem,6vw,4rem); }
+  .flow .speedo-layout { grid-template-columns:38% 62%; }
+  .thumbs { width:98%; }
+  .flow .map-layout { grid-template-columns:54% 41%; gap:5%; }
+}
+@media(max-width:760px) {
+  .landing .drive-opening .product-scene { min-height:0; }
+  .landing .drive-opening { mask-image:none; }
+  .landing .drive-opening .film-control { bottom:auto; }
+  .flow .wrap { width:89%; padding-block:50px; }
+  .flow .film-layout { display:flex; flex-direction:column; align-items:stretch; gap:13px; }
+  .film-feature .film-copy { display:contents; }
+  .film-layout .film-copy :is(.make,.deck) { margin:0; }
+  .film-feature .speedo-player { margin-top:8px; }
+  .flow .film-links { order:1; margin-top:5px; }
+  .flow .film-links a { font-size:.94rem; }
+  .flow .speedo-layout,.flow .map-layout,.damage-copy { display:flex; flex-direction:column; align-items:stretch; gap:22px; }
+  .flow h2 { font-size:clamp(2.7rem,11.8vw,4.6rem); }
+  .flow .make { margin-bottom:10px; font-size:.72rem; }
+  .flow .deck { font-size:1.045rem; margin-top:13px; max-width:38ch; }
+  .damage-copy { gap:0; }
+  .instrument .pitch { padding:0; }
+  .flow .pitch .quiet { margin-top:14px; font-size:.93rem; }
+  .faces { width:145%; margin:0 -22.5%; }
+  .thumbs { width:100%; margin-top:18px; }
+  .flow .thumbs button { border-radius:4px; }
+  .face:nth-child(n+3) img { width:79%; }
+  .thumbs button span { aspect-ratio:1.25; }
+  .instrument::before { background:radial-gradient(ellipse 70% 40% at 60% 58%,color-mix(in srgb,var(--glow) 10%,#111823),transparent); }
+  .parts { grid-template-columns:1fr 1fr; gap:27px 12px; }
+  .parts img { width:min(85%,185px); }
+  .flow .sebring-map { width:100%; margin-block:0; }
+  #track-examples { min-height:71vw; }
+  .map-layout .deck { min-height:2.92em; }
+  .flow .track-evidence .track-visual { display:grid; grid-template-columns:1fr; padding:8px; gap:8px; }
+  .flow .track-overview { max-height:44vw; object-fit:contain; }
+  .flow .road-crop,.flow .incident-crop { height:33vw; }
+  .street .road-speedos-grid { grid-template-columns:1fr; gap:33px; }
+  .street .road-speedos-grid img { max-width:410px; margin:auto; }
+  .street .road-speedos-grid figcaption { margin-top:4px; }
+  .flow .source-line,.flow.street small,.flow .track-evidence figcaption { font-size:.7rem; }
+}
+@media(max-width:450px) {
+  .landing .drive-opening .watch-link svg { display:none; }
+  .get-drive .product-actions { flex-direction:column; }
+}
+@media(prefers-reduced-motion:reduce) { .flow *,.flow *::after { transition:none !important; animation:none !important; } }

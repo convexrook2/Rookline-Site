@@ -140,6 +140,28 @@
   margin: 0;
 }
 
+.film-window {
+  width:min(96vw, 1500px);
+  max-width:96vw;
+  max-height:96svh;
+  margin:auto;
+  padding:0;
+  border:0;
+  border-radius:9px;
+  background:#080c12;
+  color:#fff;
+  font:530 .96rem/1.35 Inter,Arial,sans-serif;
+}
+.film-window::backdrop { background:#020405e8; }
+html:has(.film-window[open]) { overflow:hidden; }
+.film-window:has(.demo-player) { width:min(96vw,1152px); }
+.film-window:has(video[width="1080"]) { width:min(96vw,calc((96svh - 60px) * .8)); }
+.film-bar { display:flex; gap:16px; justify-content:space-between; align-items:center; padding:4px 10px 4px 18px; }
+.film-bar .close-demo { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:12px; }
+.film-bar .close-demo:hover { text-decoration:underline; }
+.film-window video,.demo-player video { width:100%; display:block; height:auto; max-height:calc(96svh - 60px); background:#000; }
+.demo-player { max-width:1152px; margin:auto; }
+
 .speedo-player {
   display: block;
   width: 100%;
@@ -160,21 +182,6 @@
 .speedo-film p { max-width: 40ch; }
 .speedo-film p:not(.cockpit-release-version) { color: var(--copy); }
 .speedo-film .speedo-player { border-radius: 7px; }
-.speedo-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
-.speedo-watch {
-  width: min(calc(100% - 2 * var(--gutter)), 1080px, max(760px, 108vh));
-  margin: clamp(18px, 3vw, 38px) auto 64px;
-  text-underline-offset: 4px;
-}
-.speedo-watch h1 {
-  margin: 0 0 20px;
-  font-size: clamp(30px, 4vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -.05em;
-}
-.speedo-watch h2 { margin: 36px 0 8px; letter-spacing: -.035em; }
-.speedo-watch p { max-width: 70ch; }
-.speedo-credit { color: #48524b; font-size: .9rem; }
 @media (max-width: 850px) {
   .speedo-film { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
@@ -333,7 +340,7 @@
 .setup-columns h3{margin-top:0}.drive-utility{border-top:1px solid #c5c9bf;padding-top:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
 .reference-head{padding-bottom:24px}.reference-head p{font-size:18px}.reference-head .product-brand{font-size:13px}
 .reference-layout{max-width:1760px;margin:auto;display:grid;grid-template-columns:minmax(180px,.34fr) minmax(0,1fr);gap:clamp(22px,6vw,110px);padding:10px var(--gutter) 70px}
-.topic-nav{position:sticky;top:12px;align-self:start;display:grid}.topic-nav a{padding:8px 0;text-decoration:none;border-bottom:1px solid #d2d6ce}.guide-search label{display:block;font-weight:600;margin-bottom:6px}.guide-search input{width:min(100%,420px);padding:10px 13px;border:1px solid #76867c;background:white;color:#1a241d;border-radius:3px;font:inherit}.guide-search output{margin-left:12px;font-size:14px}
+.topic-nav{position:sticky;top:calc(var(--rs-frame-height) + 12px);align-self:start;display:grid}.topic-nav a{padding:8px 0;text-decoration:none;border-bottom:1px solid #d2d6ce}.guide-search label{display:block;font-weight:600;margin-bottom:6px}.guide-search input{width:min(100%,420px);padding:10px 13px;border:1px solid #76867c;background:white;color:#1a241d;border-radius:3px;font:inherit}.guide-search output{margin-left:12px;font-size:14px}
 .topic{border-top:1px solid #b4beb5;padding:24px 0 38px;scroll-margin-top:15px}.topic header{display:flex;align-items:center;justify-content:space-between;gap:16px}.topic header img{display:block;width:clamp(125px,15vw,215px);height:105px;object-fit:contain;background:#10191c}.topic h2{font-size:clamp(26px,2.4vw,44px)}.topic-row,.setup-lookup>div{display:grid;grid-template-columns:minmax(125px,.33fr) 1fr;gap:16px;padding:11px 0;border-top:1px solid #dadcd5}.topic dt,.setup-lookup dt{font-weight:650}.topic dd,.setup-lookup dd{margin:0;max-width:64ch}
 .guide-shots{display:grid;gap:12px;margin-top:18px}
 .guide-shots:has(figure+figure){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -355,7 +362,6 @@
 .rl-footer nav{display:flex;flex-wrap:wrap;gap:10px 22px}
 .edition .cta{background:#db172b}.edition .cta:hover{background:#b81728}
 .drive-launch .cta{background:#ed001c;border-radius:4px}.drive-launch .cta:hover{background:#cc0017}
-#download-drive,#cockpit-demo{scroll-margin-top:var(--rs-frame-height,95px)}
 @media(max-width:700px){
   .drive-download{gap:12px}
   .track-story.imola-story{grid-template-columns:minmax(0,1fr)}

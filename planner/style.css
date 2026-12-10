@@ -1,11 +1,5 @@
 @import url('../site-motion.css');
-
-@font-face {
-  font-family: Inter;
-  src: url('../brand/InterVariable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
+@import url('../header.css');
 
 .edition{--coal:#101722;--ivory:#faf9f4;--ink:#151a17;--red:#d71912;--red-highlight:#ff2b19;--gutter:clamp(22px,5.3vw,102px);margin:0;background:var(--ivory);color:var(--ink);font-family:"Inter",Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
 .edition *, .edition *::before,.edition *::after{box-sizing:border-box}
@@ -14,22 +8,12 @@
 .edition a{color:inherit}
 .rl-skip,.edition .sr-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .rl-skip:focus{clip-path:none;width:auto;height:auto;z-index:100;left:16px;top:8px;padding:12px;background:#fff;color:#111}
-.edition #rooksuite-header{position:relative;top:auto;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;height:auto;min-height:75px;padding:0 var(--gutter);background:var(--coal);color:#fff;border:0}
-#rooksuite-header img{display:block;width:clamp(140px,14vw,220px);height:auto}
-#rooksuite-header nav{display:flex;align-items:stretch;gap:clamp(18px,2.7vw,52px);align-self:stretch}
-#rooksuite-header a{text-decoration:none}
-#rooksuite-header nav a{position:relative;display:flex;align-items:center;color:#d6dbd8;font-size:15px;font-weight:560;padding:12px 0;white-space:nowrap}
-#rooksuite-header nav a[aria-current]{color:#fff}
-#rooksuite-header nav a[aria-current]::after{content:"";height:3px;background:var(--red-highlight);position:absolute;bottom:0;left:0;right:0}
-#rooksuite-header nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:6px}
 .rl-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px var(--gutter);background:var(--coal);color:#d7dfd8;font:500 13px/1.5 "Inter",sans-serif}
 .rl-footer div{display:flex;flex-wrap:wrap;gap:8px 22px}
 .rl-footer a{text-decoration:underline;text-underline-offset:4px}
 .foot-separator{color:#e64b46;margin:0 7px}
 
 @media(max-width:650px){
- .edition #rooksuite-header{padding:12px 18px 0;min-height:0;gap:3px;align-items:flex-start;flex-direction:column}
- #rooksuite-header img{width:133px}#rooksuite-header nav{gap:22px;max-width:100%}#rooksuite-header nav a{font-size:14px;padding:9px 0 11px}
  .rl-footer{font-size:12px}
 }
 /* The race board shares the suite frame and Inter. Colour inside the desk identifies race data. */

@@ -19,8 +19,12 @@ body[data-suite-page="rookforce"] .visual-guide-section figure {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  body[data-suite-page] > main {
-    animation: enter-page 200ms ease-out;
+  /* Each page opts in directly in its head. An imported stylesheet can arrive
+     after the browser decides whether the destination can join the dissolve. */
+  ::view-transition-group(root) { animation-duration: 280ms; animation-timing-function: ease-in-out; }
+
+  @supports not (view-transition-name: none) {
+    body[data-suite-page] > main { animation: enter-page 200ms ease-out; }
   }
 
   @keyframes enter-page {

@@ -6,7 +6,7 @@ a:hover { text-decoration-color: currentColor; }
 h1, h2, p, figure { margin: 0; }
 .p-skip { position: absolute; top: -10rem; left: 1rem; z-index: 11000; padding: 1rem; background: var(--night); }
 .p-skip:focus { top: 1rem; }
-.lap-reel { position: relative; isolation: isolate; overflow: clip; --chrome: 110px; }
+.lap-reel { position: relative; isolation: isolate; overflow: clip; }
 .lap-index { display: none; }
 .lap-frame {
   position: relative;
@@ -14,34 +14,32 @@ h1, h2, p, figure { margin: 0; }
   overflow: clip;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 42px;
-  min-height: 91svh;
+  justify-content: center;
+  min-height: clamp(480px, 76svh, 880px);
   padding: clamp(44px, 8vh, 112px) var(--edge);
   background: var(--night);
 }
-#start .lap-frame { justify-content: center; min-height: calc(100svh - var(--chrome)); padding-top: clamp(32px, 6vh, 86px); }
-.lap-heading :is(h1, h2) {
-  font: 520 var(--title)/.915 var(--display);
-  letter-spacing: -.048em;
-  word-spacing: .025em;
-  margin-left: -.052em;
+#start .lap-frame { justify-content: center; min-height: calc(100svh - var(--rs-frame-height)); padding-top: clamp(32px, 6vh, 86px); }
+.lap-heading { width: min(46%, 49rem); }
+.lap-heading h2 {
+  font: 620 clamp(3.25rem, min(5.35vw, 10svh), 6.5rem)/1.02 var(--display);
+  letter-spacing: -.058em;
+  text-wrap: balance;
+  margin-left: -.035em;
 }
-.lap-heading h2 { font-size: calc(var(--title) * .82); }
-.lap-heading :is(h1, h2) span { color: var(--signal-red); }
-.lap-label { font: var(--label); letter-spacing: .15em; text-transform: uppercase; margin-bottom: 16px; }
-.lap-note { width: min(38%, 29rem); font-size: clamp(1.04rem, 1.37vw, 1.45rem); line-height: 1.42; letter-spacing: -.024em; text-wrap: pretty; }
+.lap-heading h2 span, #start .stop { color: var(--signal-red); }
+.product-mark { display: block; width: min(72%, 26rem); height: auto; margin: 0 0 clamp(24px, 3.5vh, 48px) -1%; }
+#force-title .product-mark { margin-left: -3%; }
+.lap-heading .lap-primary { margin-top: 30px; }
+.lap-note { margin-top: 24px; max-width: 32ch; font-size: clamp(1.1rem, 1.6vw, 1.6rem); line-height: 1.42; letter-spacing: -.024em; text-wrap: pretty; }
+#start .banner-copy { width: auto; }
+#start .signature { margin: 0 0 18px; font: 550 clamp(.86rem,1.05vw,1.15rem)/1.4 var(--display); letter-spacing: .025em; color: #c5ced9; }
 #start h1 {
-  font: 800 clamp(5rem,min(10.8vw,18svh),13rem)/.83 'Barlow Condensed', Impact, sans-serif;
-  letter-spacing: -.026em;
+  font: 800 clamp(4rem,min(6.85vw,15svh),9rem)/.93 'Barlow Condensed', Impact, sans-serif;
+  letter-spacing: -.018em;
   text-transform: uppercase;
-  margin: 0 0 .25em -.022em;
+  margin: 0 0 .3em -.022em;
 }
-#start .stop { color: var(--signal-red); }
-@supports (-webkit-text-stroke: 1px white) {
-  #start .outline { color: transparent; -webkit-text-stroke: .012em var(--paper); }
-}
-.lap-note .lap-label { margin-bottom: 10px; }
 .lap-actions { display: flex; align-items: center; gap: 14px 24px; flex-wrap: wrap; margin-top: 1.5rem; font-size: .94rem; font-weight: 560; letter-spacing: -.01em; }
 .lap-actions a:not(.lap-primary) { padding-block: .55rem; }
 .lap-film, .scene-footage, .lap-wheel, .lap-circuit, .lap-frame::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
@@ -50,94 +48,65 @@ h1, h2, p, figure { margin: 0; }
   background: linear-gradient(90deg, var(--night) 14%, #06090ed6 30%, #06090e62 46%, transparent 65%),
               linear-gradient(0deg,#05080e8c,transparent 30%);
 }
-.scene-footage { filter: blur(3px); scale: 1.03; object-position: center 20%; }
+.scene-footage {
+  left: auto;
+  width: min(85%, 150svh);
+  object-position: 80% 52%;
+  mask-image: linear-gradient(90deg,transparent,#000 29%);
+}
 #drive .lap-frame::before {
-  background: linear-gradient(90deg,#040810ed 0%,#060b14a6 38%,#05081061 85%),
-              linear-gradient(0deg,#040911f5,transparent 75%);
+  background: linear-gradient(90deg,var(--night) 17%,#080c12d9 30%,#080c1252 48%,transparent 68%),
+              linear-gradient(0deg,#06090f88,transparent 23%);
 }
-#weather .lap-frame::before {
-  background: linear-gradient(90deg,#03070ccd,#040c14a8 34%,#050a10bd),
-              linear-gradient(0deg,#040910b8,transparent 70%);
-}
-.lap-circuit.imola { background-image: url('planner/assets/race-art/imola-circuit.webp'); }
-@keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.12) translateX(-1.5%); } }
-.lap-circuit { animation: drift 19s ease-in-out infinite alternate paused; }
-.moving .lap-circuit { animation-play-state: running; }
-.lap-track { mix-blend-mode: screen; }
-.lap-track img { filter: contrast(1.22); }
-.lap-circuit.imola { background-position: center bottom; }
-.lap-lamps img {
-  mask-image: linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),
-              linear-gradient(0deg,transparent,#000 12%,#000 90%,transparent);
-  mask-composite: intersect;
-}
-.lap-object, .lap-board { position: absolute; top: 50%; right: 6%; width: 55%; transform: translateY(-50%); }
-.lap-object img { display: block; width: 100%; height: auto; }
-.lap-object figcaption { color: #c0c9d2; font-size: .77rem; margin-top: 12px; text-align: center; }
-#drive .lap-frame { background: #151b24; }
-.lap-dial { width: 62%; right: 3%; }
-.lap-lamps { display: grid; }
-.lap-lamps img { grid-area: 1/1; transition: opacity .25s; }
-.lap-dial:not(:has([value="spin"]:checked)) img:last-child,
-.lap-dial:has([value="spin"]:checked) img:first-child { opacity: 0; visibility: hidden; }
-.lap-choice { display: flex; justify-content: center; gap: 18px; margin: 0; padding: 0; border: 0; }
-.lap-choice legend { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-.lap-choice label { display: flex; align-items: center; gap: .4em; min-height: 44px; cursor: pointer; font-size: .91rem; }
-.lap-choice input { accent-color: var(--signal-red); }
-.lap-dial img { max-height: 63svh; object-fit: contain; }
-#weather .lap-frame { background: #091115; }
-.lap-track { display: grid; grid-template-columns: minmax(0, 3fr) 1fr; align-items: center; gap: 12px; }
-.lap-track > img { max-height: 66svh; object-fit: contain; }
-.lap-track figcaption { grid-column: 1/-1; }
-.lap-detail { display: flex; height: clamp(116px, 18vw, 320px); gap: 8px; }
-.lap-detail div { min-width: 0; flex: 1; text-align: center; }
-.lap-detail img { height: 90%; object-fit: cover; transform: scale(1.6); clip-path: inset(18.75%); }
-.lap-detail small { color: #d3e5ea; font-size: .75rem; }
 .lap-wheel { mask-image: linear-gradient(90deg,transparent,#000 28%); left: auto; width: 78%; object-position: 70% 50%; }
 #rookforce .lap-frame::before { background: linear-gradient(90deg, var(--night) 22%, #080c12c4 42%, transparent 81%), linear-gradient(0deg, #080c12ad, transparent 38%); }
-#rookforce h2 { font-size: calc(var(--title) * .75); }
-.lap-circuit { background: center / cover no-repeat; }
-#planner .lap-frame::before { background: linear-gradient(90deg,#04090fef, #050a1180 56%, #04090fb8), linear-gradient(0deg,#060a10c9,transparent 85%); }
-.lap-board { right: 9%; width: 42%; padding: 12px 28px; background: #050a10d6; border-radius: 12px; }
-.p-board-race { display: flex; align-items: center; gap: 20px; text-decoration: none; padding: clamp(12px,2.5vh,32px) 0; }
-.p-board-race + .p-board-race { border-top: 1px solid #ffffff26; }
-.p-board-race strong { display: block; font-size: clamp(1.2rem,2vw,2.2rem); font-weight: 560; line-height: 1.13; letter-spacing: -.045em; }
-.p-board-race:hover strong { text-decoration: underline; text-decoration-thickness: 1px; }
-.p-board-race small { color: #cfdae4; }
-.p-board-race time { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; color: #ffcf49; }
-.lap-support, .p-footer { padding: clamp(42px,6vw,100px) var(--edge); }
-.lap-support h2 { font: 520 clamp(2.3rem,5.2vw,6rem)/1 var(--display); letter-spacing: -.065em; }
-.p-footer { display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap; padding-top: 12px; color: #cbd1d8; font-size: .82rem; }
+
+
+@keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.09) translateX(-1.5%); } }
+.lap-circuit {
+  background: url('planner/assets/race-art/sebring-circuit.webp') center / cover no-repeat;
+  animation: drift 19s ease-in-out infinite alternate paused;
+}
+.moving .lap-circuit { animation-play-state: running; }
+#planner .lap-frame::before {
+  background: linear-gradient(90deg,#070b12e8,#070b1299 37%,transparent 86%),
+              linear-gradient(0deg,#060a10a8,transparent 68%);
+}
+#planner .lap-heading { max-width: 70%; text-shadow: 0 1px 14px #0009; }
+#planner h2 { font-size: clamp(3.25rem, min(6.5vw, 12svh), 8rem); }
+#planner .lap-note { font-size: clamp(1.22rem,2.1vw,2.1rem); line-height: 1.25; color: white; }
+#race-track { font-weight: 700; }
+#race-series { font-weight: 520; }
+.race-start { margin-top: 12px; font-weight: 560; font-size: clamp(1.08rem,1.6vw,1.6rem); font-variant-numeric: tabular-nums; }
+.race-start span { color: #ffdb61; white-space: nowrap; }
+.race-start span::before { content: '  ·  '; white-space: pre; color: white; }
+.p-footer { display: flex; align-items: center; gap: 18px 36px; flex-wrap: wrap; padding: clamp(28px,4vw,64px) var(--edge); color: #cbd1d8; font-size: .88rem; }
 .p-footer img { width: 158px; display: block; height: auto; }
-.p-footer span { display: block; margin-top: 8px; font-size: .62rem; letter-spacing: .08em; }
-.p-footer-links { display: flex; gap: 16px 28px; flex-wrap: wrap; }
+.p-footer nav { display: flex; gap: 12px 22px; flex-wrap: wrap; }
+.p-footer nav:last-child { margin-left: auto; }
+.p-footer nav a { padding-block: .48rem; }
 
 /* The document keeps its normal scroll distances and hash targets. Only the
    artwork and copy inside each section move, and only when the frames fit. */
-.lap-reel.is-film { margin-top: calc(-1 * var(--chrome)); overflow-anchor: none; }
-.is-film .lap-frame { height: 100svh; min-height: 0; transform: translateY(var(--shift, 0px)); opacity: 0; transition: opacity .52s ease; }
-.is-film #start .lap-frame { padding-top: calc(var(--chrome) + clamp(32px, 6vh, 86px)); }
+.lap-reel.is-film { overflow-anchor: none; }
+.is-film .lap-frame { height: calc(100svh - var(--rs-frame-height)); min-height: 0; transform: translateY(var(--shift, 0px)); opacity: 0; transition: opacity .52s ease; }
 .is-film .lap-scene:not(.is-current) .lap-frame { pointer-events: none; }
 /* Adjacent frames overlap during the fade. Keep the playing frame above
    transparent neighbours so they cannot obscure the video on reload. */
 .is-film .is-current .lap-frame { opacity: 1; z-index: 1; }
 .is-film .lap-film {
-  /* Keep the opening crop, then fill the space the header scrolls out of. */
-  --header-visible: max(0px, calc(var(--chrome) - var(--shift, 0px)));
-  top: var(--header-visible);
-  height: calc(100% - var(--header-visible));
   scale: var(--approach,1);
   transform-origin: 90% 48%;
 }
 .is-film #start .lap-frame { min-height: 0; }
-.is-film :is(.lap-heading,.lap-note,.lap-board) { opacity: 0; transition: opacity .14s; }
-.is-film .is-current :is(.lap-heading,.lap-note,.lap-board) { opacity: 1; transition: opacity .34s .16s; }
-.is-film :is(.lap-object,.lap-wheel,.lap-circuit) { scale: .975; transition: scale .7s ease-out; }
-.is-film .is-current :is(.lap-object,.lap-wheel,.lap-circuit) { scale: 1; }
+.is-film .lap-heading { opacity: 0; transition: opacity .14s; }
+.is-film .is-current .lap-heading { opacity: 1; transition: opacity .34s .16s; }
+.is-film :is(.scene-footage,.lap-wheel,.lap-circuit) { scale: 1.025; transition: scale .7s ease-out; }
+.is-film .is-current :is(.scene-footage,.lap-wheel,.lap-circuit) { scale: 1; }
 .is-film .lap-index {
   display: flex;
   position: sticky;
-  top: 50svh;
+  top: calc((100svh + var(--rs-frame-height)) / 2);
   height: 0;
   z-index: 3;
   margin-left: auto;
@@ -153,31 +122,34 @@ h1, h2, p, figure { margin: 0; }
 .lap-index span { position: absolute; right: 44px; white-space: nowrap; font-size: .8rem; background: #05080ded; border-radius: 4px; padding: 5px 10px; opacity: 0; pointer-events: none; }
 .lap-index:is(:hover,:focus-within) span { opacity: 1; }
 @media (max-width: 860px) {
-  .lap-frame { min-height: auto; padding-block: 58px; gap: 32px; }
-  .lap-heading :is(h1,h2), #rookforce h2 { font-size: clamp(3rem,12vw,6rem); }
-  #start h1 { font-size: clamp(4rem,18vw,6.3rem); }
-  .lap-note { width: min(100%, 29rem); }
-  #start .lap-frame { justify-content: end; min-height: clamp(520px, calc(100svh - var(--chrome)), 820px); padding-bottom: 44px; }
+  .lap-frame { min-height: auto; padding-block: 46px; }
+  .lap-heading, #planner .lap-heading { width: min(100%, 35rem); max-width: 100%; }
+  .lap-heading h2, #planner h2 { font-size: clamp(2.3rem,9.8vw,4.5rem); }
+  .product-mark { margin-bottom: 20px; width: min(68%, 20rem); }
+  .lap-note { margin-top: 16px; }
+  .lap-heading .lap-primary { margin-top: 20px; }
+  #start h1 { font-size: clamp(2.65rem,11.7vw,6.2rem); }
+  #start .signature { margin-bottom: 12px; }
+  #start .lap-frame { justify-content: end; min-height: clamp(520px, calc(100svh - var(--rs-frame-height)), 820px); padding-bottom: 44px; }
   #start .lap-frame::before { background: linear-gradient(0deg,var(--night) 23%,#06090eab 36%,transparent 51%); }
   #start .lap-film { height: 70%; }
-  .lap-scene:not(#start) .film-control { top: 10px; right: 10px; }
-  .lap-wheel { mask-image: none; }
-  .lap-object,.lap-board { position: static; width: 100%; transform: none; }
-  .lap-dial { width: 118%; margin-inline: -9%; }
-  .lap-track { gap: 5px; }
-  .lap-detail { gap: 2px; }
-  .lap-detail small { font-size: .65rem; }
-  .lap-wheel { width: 100%; object-position: 70% 50%; }
-  #rookforce .lap-frame { min-height: max(540px, 80svh); }
-  #rookforce .lap-frame::before { background: linear-gradient(0deg,#080c12 0%,#080c12bb 30%,transparent 60%,#080c12b8),linear-gradient(90deg,#080c1280,transparent); }
-  .lap-board { padding: 4px 16px; }
-  .p-board-race { gap: 12px; font-size: .88rem; }
+  .lap-scene:not(#start) .film-control { top: 12px; right: 12px; }
+  #drive .lap-frame, #rookforce .lap-frame { padding-top: var(--shot); --shot: clamp(250px,66vw,420px); }
+  .scene-footage, .lap-wheel {
+    width: 100%; height: calc(var(--shot) + 54px); object-position: 70% 46%;
+    mask-image: linear-gradient(transparent,#000 12%,#000 70%,transparent);
+  }
+  #drive .lap-frame::before, #rookforce .lap-frame::before { background: none; }
+  #planner .lap-frame { min-height: 570px; justify-content: end; }
+  #planner .lap-frame::before { background: linear-gradient(var(--night),transparent 13%,#060a1080 42%,var(--night) 99%); }
   .lap-actions { gap: 8px 20px; }
+  .p-footer { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .p-footer nav:last-child { margin-left: 0; }
+  .p-footer nav { gap: 6px 17px; }
 }
-@media (prefers-reduced-motion: reduce) { .lap-lamps img { transition: none; } }
 @media print {
   .lap-index,.film-control { display: none !important; }
   .lap-reel.is-film { margin: 0; }
   .is-film .lap-frame { transform: none; height: auto; min-height: 75vh; }
-  .is-film :is(.lap-frame,.lap-heading,.lap-note,.lap-board) { opacity: 1; }
+  .is-film :is(.lap-frame,.lap-heading) { opacity: 1; }
 }

@@ -1,4 +1,4 @@
-/* Landing pages share the same masthead. Guides and Schedules keep their own layout. */
+/* Landing page artwork and actions. Navigation is shared in header.css. */
 .landing {
   --edge: clamp(22px, 4.4vw, 96px);
   --night: #080c12;
@@ -137,7 +137,6 @@
   clip-path: polygon(17% 3%, 95% 50%, 17% 97%);
 }
 .landing .product-actions .watch-link:hover { text-decoration: underline; }
-.landing #download-drive { scroll-margin-top: 120px; }
 .landing .drive-launch { background: var(--night); --gutter: var(--edge); }
 .drive-chapters, .dash-choices {
   display: flex;
@@ -212,21 +211,6 @@
 .landing .road-crop, .landing .incident-crop { background: transparent; border: 0; }
 .landing .road-speedos { text-align: center; }
 .landing .road-speedos > p { margin-inline: auto; }
-#cockpit-demo dialog {
-  padding: 0;
-  border: 0;
-  color: white;
-  background: #06090d;
-  max-width: 96vw;
-  max-height: 95svh;
-}
-#cockpit-demo dialog::backdrop { background: #020405ee; }
-html:has(#cockpit-demo dialog[open]) { overflow: hidden; }
-.demo-player { max-width: 1152px; margin: auto; }
-.demo-player video { width: 100%; display: block; height: auto; max-height: 82svh; }
-.close-demo { margin-left: auto; padding: 12px 20px; background: none; color: white; border: 0; cursor: pointer; }
-.close-demo:not([hidden]) { display: block; }
-.close-demo:hover { text-decoration: underline; }
 .landing[data-suite-page="rookforce"] {
   --canvas: var(--night);
   --surface: #101720;
@@ -312,33 +296,6 @@ html:has(#cockpit-demo dialog[open]) { overflow: hidden; }
   .drive-chapters a, .dash-choices button { font-size: .86rem; padding: 10px 0; }
   .landing .shot-card { display: block; }
 }
-.landing #rooksuite-header {
-  min-height: 72px;
-  padding: 10px var(--edge);
-  background: var(--night);
-  border: 0;
-  font-family: var(--display);
-}
-.landing #rooksuite-header .rs-brand { width: 181px; }
-.landing #rooksuite-header .rs-brand > span { display: none; }
-.landing #rooksuite-header nav a {
-  padding: 11px clamp(10px, 1.4vw, 27px);
-  color: #eee;
-  font-weight: 550;
-}
-.landing #rooksuite-header nav a[aria-current] { border-color: var(--signal-red); }
-.landing #rooksuite-header nav a:hover { background: none; color: white; text-decoration: underline; text-underline-offset: 6px; }
-.landing #rooksuite-header .rs-community { border: none; padding-inline: 0; font-size: .82rem; }
-.landing #rooksuite-header .rs-community:hover { text-decoration: underline; }
-.landing #rs-race-ticker { min-height: 38px; border: none; background: #111822; }
-.landing #rs-race-ticker .rs-ticker-label {
-  padding-inline: var(--edge) 22px;
-  font: 720 .73rem/1.3 var(--display);
-  letter-spacing: .065em;
-  background: #dc1008;
-}
-.landing #rs-race-ticker .rs-race strong { font: 660 .9rem/1.3 var(--display); }
-.landing #rs-race-ticker :is(.rs-ticker-pause,.rs-ticker-all) { background: #111822; }
 .landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary) {
   display: inline-flex;
   align-items: center;
@@ -357,14 +314,6 @@ html:has(#cockpit-demo dialog[open]) { overflow: hidden; }
 }
 .landing :is(.lap-primary,.drive-launch a.cta,.hero .button-primary,.download-primary):hover { background: #c91004; color: white; }
 .landing :focus-visible { outline: 3px solid #58caff; outline-offset: 4px; }
-@media (max-width: 720px) {
-  .landing #rooksuite-header { padding: 10px 16px 0; }
-  .landing #rooksuite-header .rs-brand { width: 146px; }
-  .landing #rooksuite-header nav { justify-content: space-between; width: 100%; }
-  .landing #rooksuite-header nav a { padding: 9px 2px; font-size: .83rem; }
-  .landing #rooksuite-header .rs-community { top: 6px; font-size: .75rem; }
-  .landing #rs-race-ticker .rs-ticker-label { padding-inline: 13px; font-size: .66rem; }
-}
 @media (max-width: 370px) {
   .landing .drive-launch .product-actions a.cta { padding-inline: 13px; }
   .landing .drive-opening .product-actions { font-size: .84rem; gap: 10px; }

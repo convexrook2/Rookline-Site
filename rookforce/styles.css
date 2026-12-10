@@ -7,7 +7,7 @@
 :root{color-scheme:dark;--canvas:#050a0e;--surface:#0d171e;--line:#2d4550;--signal:#62e6f4;--text:#f2f7f9;--secondary:#bfd0d6;--muted:#8da5ae;--max:1320px;font-family:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{min-width:320px;margin:0;overflow-x:hidden;background:var(--canvas);color:var(--text);line-height:1.5}
+body{min-width:320px;margin:0;overflow-x:clip;background:var(--canvas);color:var(--text);line-height:1.5}
 img{max-width:100%}
 a{color:inherit}
 button{font:inherit}

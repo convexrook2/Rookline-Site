@@ -3,67 +3,91 @@ import {nextStart, startLabel} from './planner/weather.mjs';
 import {racePhoto} from './planner/race-art.mjs';
 import {displayClasses} from './planner/race-classes.mjs';
 
-const list = document.querySelector('#home-races');
 const circuit = document.querySelector('#planner .lap-circuit');
-let snapshot, signature;
+const track = document.querySelector('#race-track');
+const series = document.querySelector('#race-series');
+const startRow = document.querySelector('#planner .race-start');
+const clock = startRow.querySelector('time');
+const countdown = startRow.querySelector('span');
+const scheduleLink = document.querySelector('#planner .lap-primary');
+let snapshot, signature, utc = false;
 
+function timePreference() {
+  try { utc = localStorage.getItem('lmu-timezone') === 'UTC'; } catch {}
+  render();
+}
+
+// Show the same next published start as the ticker, including at a race change.
 function render() {
   if (!snapshot) return;
-  const races = snapshot.races.map(race => ({race, start: nextStart(race.starts)}))
-    .filter(item => item.start).sort((a,b) => Date.parse(a.start) - Date.parse(b.start)).slice(0,4);
-  const key = JSON.stringify(races.map(({race,start}) => [race.id,race.track,race.name,displayClasses(race),start]));
-  if (key !== signature) {
-    signature = key;
-    const first = races[0]?.race;
-    const photo = first && racePhoto(first.track, displayClasses(first));
-    circuit.style.backgroundImage = photo ? 'url("planner/assets/' + photo + '")' : 'none';
-    const rows = races.map(({race,start}) => {
-      const link = document.createElement('a');
-      const url = new URL('planner/', location.href);
-      url.searchParams.set('race', race.id);
-      link.href = url;
-      link.className = 'p-board-race';
-      const name = document.createElement('div');
-      const track = document.createElement('strong');
-      const series = document.createElement('small');
-      const time = document.createElement('time');
-      track.textContent = race.track;
-      series.textContent = race.name;
-      time.dateTime = start;
-      name.append(track,series);
-      link.append(name,time);
-      return link;
-    });
-    list.replaceChildren(...rows);
-    if (!rows.length) list.textContent = 'No upcoming starts in the current schedule.';
+  const now = Date.now();
+  let race, start;
+  for (const candidate of snapshot.races) {
+    const next = nextStart(candidate.starts, now);
+    if (next && (!start || Date.parse(next) < Date.parse(start))) {
+      race = candidate;
+      start = next;
+    }
   }
-  for (const time of list.querySelectorAll('time')) time.textContent = startLabel(time.dateTime) ?? '';
+  const classes = race ? displayClasses(race) : [];
+  const key = JSON.stringify([race?.id, race?.track, race?.name, classes, start, utc]);
+  if (signature !== key) {
+    signature = key;
+    const photo = race && racePhoto(race.track, classes);
+    circuit.style.backgroundImage = photo ? 'url("planner/assets/' + photo + '")' : '';
+    track.textContent = race?.track ? race.track + ' · ' : '';
+    series.textContent = race?.name || 'Race starts and session forecasts for Le Mans Ultimate.';
+    startRow.hidden = !start;
+    const url = new URL('planner/', location.href);
+    if (start) {
+      url.searchParams.set('race', race.id);
+      clock.dateTime = start;
+      clock.textContent = new Intl.DateTimeFormat(undefined, {
+        weekday:'short', hour:'numeric', minute:'2-digit', timeZoneName:'short',
+        timeZone:utc ? 'UTC' : undefined
+      }).format(new Date(start));
+    }
+    scheduleLink.href = url;
+  }
+  if (start) countdown.textContent = startLabel(start, now);
 }
 async function refresh() {
   try {
     snapshot = await loadSchedule();
-    render();
   } catch {
-    if (!snapshot) list.textContent = 'Race times are temporarily unavailable.';
+    // The general schedule link and copy also work without a feed.
+    return;
   }
+  render();
 }
+timePreference();
+window.addEventListener('storage', timePreference);
+window.addEventListener('pageshow', timePreference);
 void refresh();
 setInterval(refresh,30000);
 setInterval(render,1000);
+
+// Existing bookmarks for the former homepage demo open the same example on Drive.
+function followWeatherLink() {
+  if (location.hash === '#weather') location.replace('drive/#imola-drying');
+}
+followWeatherLink();
+window.addEventListener('hashchange', followWeatherLink);
 
 const reel = document.querySelector('.lap-reel');
 const scenes = [...reel.querySelectorAll('.lap-scene')];
 const links = [...reel.querySelectorAll('.lap-index a')];
 const wide = matchMedia('(min-width: 861px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-const header = document.querySelector('#rooksuite-header');
 const ticker = document.querySelector('#rs-race-ticker');
 let queued = false, activeScene = -1;
 
 function paint() {
   queued = false;
   if (!reel.classList.contains('is-film')) return;
-  const height = scenes[0].offsetHeight;
-  const position = Math.max(0, Math.min(scenes.length - 1, -reel.getBoundingClientRect().top / height));
+  // Each scene occupies the viewport below the pinned navigation.
+  const height = scenes[0].getBoundingClientRect().height;
+  const distance = ticker.getBoundingClientRect().bottom - reel.getBoundingClientRect().top;
+  const position = Math.max(0, Math.min(scenes.length - 1, distance / height));
   const current = Math.round(position);
   reel.style.setProperty('--approach', 1 + Math.min(position, .65) * .09);
   scenes.forEach((scene, i) => {
@@ -81,14 +105,13 @@ function paint() {
   }
 }
 function layout() {
-  reel.style.setProperty('--chrome', header.offsetHeight + ticker.offsetHeight + 'px');
   reel.classList.toggle('is-film',wide.matches);
   // Larger text or browser zoom must never push actions outside a pinned frame.
   // Ignore deliberate overscan on the moving backgrounds when measuring content.
   const overflows = scene => {
     const frame = scene.firstElementChild;
     const bounds = frame.getBoundingClientRect();
-    return [...frame.querySelectorAll('.banner-copy,.lap-heading,.lap-note,.lap-object,.lap-board')].some(item => {
+    return [...frame.querySelectorAll('.banner-copy,.lap-heading')].some(item => {
       const box = item.getBoundingClientRect();
       return box.top < bounds.top - 1 || box.bottom > bounds.bottom + 1;
     });
@@ -100,9 +123,8 @@ function layout() {
   document.dispatchEvent(new Event('backdropchange'));
 }
 const size = new ResizeObserver(layout);
-size.observe(header);
-size.observe(ticker);
-size.observe(list);
+size.observe(reel);
+for (const heading of reel.querySelectorAll('.lap-heading')) size.observe(heading);
 wide.addEventListener('change',layout);
 window.addEventListener('resize',layout);
 document.fonts.ready.then(layout);

@@ -3,7 +3,6 @@ import {nextStart,startLabel} from './planner/weather.mjs';
 const ticker=document.querySelector('#rs-race-ticker'),rail=ticker?.querySelector('.rs-ticker-rail'),base=new URL('./',import.meta.url);
 let snapshot=null,shown=null,paused=false,loading=false;
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e;};
-function frameHeight(){const h=document.querySelector('#rooksuite-header')?.getBoundingClientRect().height??0;document.body.style.setProperty('--rs-frame-height',`${h+(ticker?.getBoundingClientRect().height??0)}px`);}
 function tick(){
  if(!snapshot||!rail)return;
  const races=snapshot.races.map(r=>({race:r,at:nextStart(r.starts)})).filter(x=>x.at).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)).slice(0,6);
@@ -18,8 +17,11 @@ function tick(){
 }
 async function refresh(){if(loading||!ticker)return;loading=true;try{snapshot=await loadSchedule();tick();}catch{if(!snapshot){rail.replaceChildren(make('p','Race schedule temporarily unavailable. Open Schedules to retry.','rs-ticker-message'));rail.classList.remove('is-ready');}}finally{loading=false;}}
 const pause=ticker?.querySelector('.rs-ticker-pause');pause?.addEventListener('click',()=>{paused=!paused;ticker.classList.toggle('is-paused',paused);pause.setAttribute('aria-pressed',String(paused));pause.setAttribute('aria-label',paused?'Resume race ticker':'Pause race ticker');pause.textContent=paused?'▶':'Ⅱ';});
-frameHeight();window.addEventListener('resize',frameHeight);
 if(ticker){
+ // A wrapped schedule message can be taller than the usual single line.
+ new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--rs-ticker-height', ticker.offsetHeight + 'px');
+ }).observe(ticker);
  void refresh();
  setInterval(refresh,30000);
  setInterval(tick,1000);

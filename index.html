@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722">
+<html lang="en"><head><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722">
 <title>Rookline – Free Le Mans Ultimate Tools, HUD and Race Planner</title>
 <link rel="canonical" href="https://rookline.ca/">
 <meta name="description" content="Get the free Drive HUD for Le Mans Ultimate, switch Asetek RaceHub profiles with RookForce and plan your next LMU race with local start times and weather.">
@@ -16,64 +16,33 @@
 <meta name="twitter:description" content="Get the free Drive HUD for Le Mans Ultimate, switch Asetek RaceHub profiles with RookForce and plan your next LMU race with local start times and weather.">
 <meta name="twitter:image" content="https://rookline.ca/brand/home-vr.jpg">
 <meta name="twitter:image:alt" content="Rookline Drive Speedo in a Porsche 911 RSR cockpit, recorded in SteamVR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rookline","url":"https://rookline.ca/"}</script><link rel="icon" href="brand/icon-rookline.png"><script type="module" src="scene-motion.js"></script><script type="module" src="home.js"></script><link rel="stylesheet" href="suite-v2.css"><script type="module" src="suite.js"></script><link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="lap.css?v=20261209-2"></head>
-<body class="landing" data-suite-page="home"><header id="rooksuite-header"><a class="rs-brand" href="./" aria-label="Rookline website home"><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"><span>DRIVING SUITE / BY CONVEXROOK</span></a><nav aria-label="Rookline products"><a href="./" aria-current="page">Home</a><a href="drive/">Drive</a><a href="rookforce/">RookForce</a><a href="planner/">Schedules</a></nav><a class="rs-community" href="./#community">Help &amp; support</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="planner/">Next in LMU</a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading races…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="planner/">Schedules</a></aside><a class="p-skip" href="#main">Skip to content</a><main id="main">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rookline","url":"https://rookline.ca/"}</script><link rel="icon" href="brand/icon-rookline.png"><script type="module" src="scene-motion.js"></script><script type="module" src="home.js?v=20261209-3"></script><link rel="stylesheet" href="suite-v2.css"><script type="module" src="suite.js"></script><link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="lap.css?v=20261209-3"></head>
+<body class="landing" data-suite-page="home"><a class="p-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="./" aria-label="Rookline website home"><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="./" aria-current="page">Home</a><a href="drive/">Drive</a><a href="rookforce/">RookForce</a><a href="planner/">Schedules</a></nav><a class="rs-community" href="./#community">Help</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="planner/">Next in LMU</a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading races…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="planner/">Schedules</a></aside>
+<main id="main">
   <div class="lap-reel">
     <nav class="lap-index" aria-label="On this page">
       <a href="#start" aria-label="Introduction" aria-current="location"><span>Start</span></a>
-      <a href="#drive" aria-label="01 Drive"><span>Drive</span></a>
-      <a href="#weather" aria-label="02 Drying line"><span>Drying line</span></a>
-      <a href="#rookforce" aria-label="03 RookForce"><span>RookForce</span></a>
-      <a href="#planner" aria-label="04 Schedules"><span>Schedules</span></a>
+      <a href="#drive" aria-label="Drive"><span>Drive</span></a>
+      <a href="#rookforce" aria-label="RookForce"><span>RookForce</span></a>
+      <a href="#planner" aria-label="Online racing"><span>Online racing</span></a>
     </nav>
     <section class="lap-scene" id="start" aria-labelledby="hero-title">
       <div class="lap-frame vr-glass" data-backdrop>
         <video class="lap-film" id="home-film" aria-hidden="true" width="1024" height="720" muted playsinline loop preload="none" poster="brand/home-vr.jpg" data-src="brand/home-vr.mp4"></video>
         <div class="banner-copy">
-          <h1 id="hero-title">Just one<br><span class="outline">more</span> lap<span class="stop">.</span></h1>
-          <p>Free tools for Le Mans Ultimate.</p>
-          <div class="lap-actions"><a class="lap-primary" href="drive/#download-drive">Download Drive</a><a href="#drive">Explore</a></div>
+          <p class="signature">Just one more lap.</p>
+          <h1 id="hero-title">Free tools for<br>Le Mans Ultimate<span class="stop">.</span></h1>
+          <div class="lap-actions"><a class="lap-primary" href="#drive">Explore Rookline</a></div>
         </div>
         <button class="film-control" data-motion id="home-film-toggle" aria-controls="home-film" type="button" hidden>Play motion</button>
       </div>
     </section>
     <section class="lap-scene" id="drive" aria-labelledby="drive-title">
-      <div class="lap-frame" data-backdrop>
-        <video class="scene-footage" aria-hidden="true" muted playsinline loop preload="none" poster="brand/lights-vr.jpg" data-src="brand/lights-vr.mp4"></video>
-        <div class="lap-heading"><p class="lap-label">01 &nbsp; Rookline Drive</p><h2 id="drive-title">Read the<br>lights<span>.</span></h2></div>
-        <figure class="lap-object lap-dial">
-          <div class="lap-lamps">
-            <img src="drive/assets/drive-0676/corvette-lock.png" width="1400" height="720" loading="lazy" alt="Purple wheel lock lights on the Corvette C8.R Speedo">
-            <img src="drive/assets/drive-0676/corvette-spin.png" width="1400" height="720" loading="lazy" alt="Turquoise wheelspin lights on the Corvette C8.R Speedo">
-          </div>
-          <fieldset class="lap-choice"><legend>Corvette warning lights</legend>
-            <label><input type="radio" name="lamps" value="lock" checked>Wheel lock</label>
-            <label><input type="radio" name="lamps" value="spin">Wheelspin</label>
-          </fieldset>
-          <figcaption>Corvette C8.R · Drive 0.6.76 · Sample telemetry</figcaption>
-        </figure>
-        <div class="lap-note">
-          <p>Purple for lock-up. Turquoise for wheelspin.</p>
-          <div class="lap-actions"><a class="lap-primary" href="drive/">Explore Drive</a><a href="drive/#cockpit-demo">Cockpit demo</a><a href="drive/3d-speedo.html">3D Speedo</a></div>
-        </div>
-        <button class="film-control" data-motion type="button" hidden>Play motion</button>
-      </div>
-    </section>
-    <section class="lap-scene" id="weather" aria-labelledby="weather-title">
-      <div class="lap-frame" data-backdrop>
-        <div class="lap-circuit imola" aria-hidden="true"></div>
-        <div class="lap-heading"><p class="lap-label">02 &nbsp; Drive track map</p><h2 id="weather-title">Find the<br>drying line<span>.</span></h2></div>
-        <figure class="lap-object lap-track">
-          <img src="drive/assets/drive-0676/imola-surface.png" width="960" height="720" loading="lazy" alt="Imola circuit with Drive’s estimated wetness shading">
-          <div class="lap-detail">
-            <div><img src="drive/assets/drive-0676/imola-early.png" width="960" height="720" loading="lazy" alt="Earlier, the road is damp across its width"><small>Earlier</small></div>
-            <div><img src="drive/assets/drive-0676/imola-late.png" width="960" height="720" loading="lazy" alt="Later, a lighter, drier line forms between the damp edges"><small>Later</small></div>
-          </div>
-          <figcaption>Imola · Earlier session · Estimated wetness</figcaption>
-        </figure>
-        <div class="lap-note">
-          <p>See where the line could dry in the next 30 seconds.</p>
-          <div class="lap-actions"><a href="drive/#track-wetness">See the change</a><a href="research/#surface">Wetness research</a></div>
+      <div class="lap-frame vr-glass" data-backdrop>
+        <video class="scene-footage" aria-hidden="true" width="1024" height="720" muted playsinline loop preload="none" poster="brand/oreca-cockpit.jpg" data-src="brand/oreca-cockpit.mp4"></video>
+        <div class="lap-heading">
+          <h2 id="drive-title"><img class="product-mark" src="drive/assets/drive-wordmark.png" width="1092" height="114" alt="Rookline Drive">Cockpit HUD for VR and desktop<span>.</span></h2>
+          <a class="lap-primary" href="drive/#drive-release">Explore Drive</a>
         </div>
         <button class="film-control" data-motion type="button" hidden>Play motion</button>
       </div>
@@ -81,10 +50,9 @@
     <section class="lap-scene" id="rookforce" aria-labelledby="force-title">
       <div class="lap-frame" data-backdrop>
         <video class="lap-wheel" aria-hidden="true" muted playsinline loop preload="none" poster="rookforce/assets/wheel-response-poster.jpg" data-src="rookforce/assets/wheel-response-owner.mp4"></video>
-        <div class="lap-heading"><p class="lap-label">03 &nbsp; RookForce</p><h2 id="force-title">Change cars.<br>Keep the feel<span>.</span></h2></div>
-        <div class="lap-note">
-          <p>Your saved RaceHub profile follows your car.</p>
-          <div class="lap-actions"><a class="lap-primary" href="rookforce/">Explore RookForce</a><a href="rookforce/#compatibility">Wheelbases</a><a href="rookforce/profiles.html">Profiles</a></div>
+        <div class="lap-heading">
+          <h2 id="force-title"><img class="product-mark" src="rookforce/assets/rookforce-logo.png" width="1474" height="248" alt="RookForce">Switch Asetek RaceHub profiles automatically<span>.</span></h2>
+          <a class="lap-primary" href="rookforce/#workspace">Explore RookForce</a>
         </div>
         <button class="film-control" data-motion type="button" hidden>Play motion</button>
       </div>
@@ -92,22 +60,27 @@
     <section class="lap-scene" id="planner" aria-labelledby="planner-title">
       <div class="lap-frame" data-backdrop>
         <div class="lap-circuit" aria-hidden="true"></div>
-        <div class="lap-heading"><p class="lap-label">04 &nbsp; LMU Schedules</p><h2 id="planner-title">Next on<br>the grid<span>.</span></h2></div>
-        <div class="lap-board" id="home-races" aria-label="Upcoming LMU races"><p>Loading races…</p></div>
-        <div class="lap-note">
-          <p>Local starts and session weather.</p>
-          <div class="lap-actions"><a class="lap-primary" href="planner/">All schedules</a><a href="sources.html">Photo credits</a></div>
+        <div class="lap-heading">
+          <h2 id="planner-title">Online race<br>schedule<span>.</span></h2>
+          <p class="lap-note"><strong id="race-track"></strong><span id="race-series">Race starts and session forecasts for Le Mans Ultimate.</span></p>
+          <p class="race-start" hidden><time></time> <span></span></p>
+          <a class="lap-primary" href="planner/">View race schedule</a>
         </div>
         <button class="film-control" data-motion type="button" hidden>Play motion</button>
       </div>
     </section>
   </div>
-  <section class="lap-support" id="community" aria-labelledby="community-title">
-    <h2 id="community-title">Help &amp; support</h2>
-    <nav class="lap-actions" aria-label="Support">
-      <a href="drive/tour.html">Drive setup</a><a href="drive/tour.html#troubleshooting">Troubleshooting</a>
-      <a href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/latest">Drive release notes</a>
-      <a href="rookforce/guide.html">RookForce guide</a><a href="https://discord.gg/UPVYArKnkH">Join Discord</a>
-    </nav>
-  </section>
-</main><footer class="p-footer"><div><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"><span>DRIVING SUITE / BY CONVEXROOK · 2026</span></div><nav class="p-footer-links" aria-label="Site information"><a href="research/">Research &amp; field notes</a><a href="privacy.html">Privacy</a><a href="sources.html">Sources &amp; credits</a><a href="drive/notices.html">Artwork &amp; font notices</a><a href="#main">Back to top</a></nav></footer></body></html>
+</main>
+<footer class="p-footer" id="community">
+  <a class="back-top" href="#start" aria-label="Rookline, back to top"><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a>
+  <nav aria-label="Help and support">
+    <a href="drive/steamvr.html">SteamVR demo</a>
+    <a href="drive/tour.html">Drive help</a>
+    <a href="rookforce/guide.html">RookForce guide</a>
+    <a href="https://discord.gg/UPVYArKnkH">Discord</a>
+  </nav>
+  <nav aria-label="Site information">
+    <a href="research/">Research</a><a href="privacy.html">Privacy</a>
+    <a href="sources.html">Sources &amp; credits</a><a href="drive/notices.html">Notices</a>
+  </nav>
+</footer></body></html>

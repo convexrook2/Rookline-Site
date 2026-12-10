@@ -1,0 +1,31 @@
+/* One film per page. Keep the player in view below the pinned navigation. */
+body.watch {
+  margin: 0;
+  background: #080c12;
+  color: #f7f9fc;
+  font: 450 1rem/1.55 Inter, Arial, sans-serif;
+}
+.watch main, .watch footer {
+  width: min(calc(100% - 2 * var(--rs-edge)), 1120px, var(--film-width));
+  --room: max(270px, calc(100svh - var(--rs-frame-height) - 154px));
+  --film-width: calc(var(--room) * 16 / 9);
+  margin-inline: auto;
+}
+.watch.cinema :is(main, footer) { --film-width: calc(var(--room) * 1920 / 816); }
+.watch.vr :is(main, footer) { --film-width: calc(var(--room) * 1024 / 720); }
+.watch.square :is(main, footer) { --film-width: min(720px, var(--room)); }
+.watch main { padding-block: clamp(18px, 3vh, 36px) 30px; }
+.watch h1 { margin: 4px 0 20px; font-size: clamp(1.7rem, 3.5vw, 3rem); line-height: 1.07; letter-spacing: -.045em; }
+.watch main :is(video, iframe) { display: block; width: 100%; height: auto; border: 0; background: #000; }
+.watch iframe { aspect-ratio: 16 / 9; }
+.watch main p { max-width: 66ch; margin: 20px 0 0; color: #e3ebf4; }
+.watch main .credit, .watch footer { color: #b5c1cf; font-size: .925rem; }
+.watch main .credit { margin-top: 8px; }
+.watch main .credit:first-child { margin-top: 0; }
+.watch main nav, .watch footer { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.watch main nav { margin-top: 18px; font-weight: 600; }
+.watch :is(main, footer) a { color: inherit; text-underline-offset: .28em; padding-block: 6px; }
+.watch :is(main, footer) a:hover { text-decoration-color: #ff372a; }
+.watch footer { padding-bottom: 32px; }
+.watch .rl-skip { position: fixed; top: 8px; left: 8px; z-index: 10000; padding: 10px; background: white; color: #080c12; }
+.watch .rl-skip:not(:focus) { clip-path: inset(50%); }

@@ -22,70 +22,81 @@ if (featureFind) {
   featureFind.addEventListener('input', searchFeatures);
   searchFeatures();
 }
-const choices = document.querySelector('.dash-choices');
-if (choices) {
-  const examples = [...document.querySelectorAll('.dash-example')];
-  const buttons = examples.map(example => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = example.dataset.name;
-    button.setAttribute('aria-controls', example.id);
-    button.addEventListener('click', () => select(example));
-    choices.append(button);
-    return button;
-  });
-  function select(current) {
-    examples.forEach((example, i) => {
-      example.hidden = example !== current;
-      buttons[i].setAttribute('aria-pressed', String(example === current));
-    });
-  }
-  select(examples[0]);
-  document.querySelector('.drive-chapters a[href="#drive-release"]')?.addEventListener('click', () => select(examples[0]));
-  choices.hidden = false;
-}
 
-const demo = document.getElementById('cockpit-demo');
-if (demo && typeof HTMLDialogElement !== 'undefined') {
-  const link = document.querySelector('[data-watch-demo]');
-  const player = demo.querySelector('video');
-  const close = demo.querySelector('.close-demo');
+// Both guides share this player. Help imports its topic links after page load.
+function filmWindow(hash, selector, title, content, prepare) {
+  const first = document.querySelector(selector);
   const dialog = document.createElement('dialog');
-  dialog.setAttribute('aria-label', 'Drive in SteamVR');
-  dialog.append(demo.querySelector('.demo-player'));
-  demo.append(dialog);
-  link.setAttribute('aria-haspopup', 'dialog');
-  close.hidden = false;
-  function showDemo() {
+  dialog.className = 'film-window';
+  dialog.setAttribute('aria-label', title);
+  const bar = document.createElement('div');
+  bar.className = 'film-bar';
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'close-demo';
+  close.textContent = 'Close';
+  bar.append(title, close);
+  dialog.append(bar, content);
+  document.body.append(dialog);
+  const video = dialog.querySelector('video');
+  let opener;
+
+  function open(link, play) {
     if (dialog.open) return;
+    opener = link;
+    prepare?.(video);
     dialog.showModal();
     document.dispatchEvent(new Event('backdropchange'));
-    player.play().catch(() => { /* Native controls stay available. */ });
+    if (play) video.play().catch(() => { /* Keep native playback controls available. */ });
   }
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest(selector);
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    showDemo();
+    open(link, true);
   });
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => {
-    player.pause();
-    if (location.hash === '#cockpit-demo') {
+    video.pause();
+    if (location.hash === hash) {
       history.replaceState(history.state, '', location.pathname + location.search);
-      link.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      opener.focus();
+    } else {
+      opener.focus({ preventScroll: true });
     }
     document.dispatchEvent(new Event('backdropchange'));
   });
-  function followDemoLink() {
-    if (location.hash === '#cockpit-demo') showDemo();
+  function followLink() {
+    if (location.hash === hash) open(first, hash === '#cockpit-demo');
     else if (dialog.open) dialog.close();
   }
-  window.addEventListener('hashchange', followDemoLink);
-  followDemoLink();
+  window.addEventListener('hashchange', followLink);
+  followLink();
 }
-const speedoLink = document.querySelector('a[href="#speedo-film-title"]');
-speedoLink?.addEventListener('click', () => {
-  document.querySelector('.speedo-film').open = true;
-});
+
+if (typeof HTMLDialogElement !== 'undefined') {
+  const demo = document.querySelector('#cockpit-demo .demo-player');
+  if (demo) {
+    document.querySelector('[data-watch-demo]').setAttribute('aria-haspopup', 'dialog');
+    filmWindow('#cockpit-demo', '[data-watch-demo]', 'Drive in SteamVR', demo);
+  }
+
+  const filmLink = document.querySelector('[data-cockpit-film]');
+  if (filmLink) {
+    const film = document.createElement('video');
+    film.controls = true;
+    film.playsInline = true;
+    film.preload = 'none';
+    film.setAttribute('aria-label', 'Rookline Drive cockpit film, earlier BMW session');
+    filmWindow('#cockpit-film', '[data-cockpit-film]', 'Cockpit film · Earlier BMW session', film, video => {
+      if (video.src) return;
+      const portrait = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+      video.width = portrait ? 1080 : 1920;
+      video.height = portrait ? 1350 : 816;
+      video.poster = portrait ? 'assets/one-sector-cover-portrait.jpg' : 'assets/one-sector-cover.jpg';
+      video.src = portrait ? 'assets/drive-hud-continuous-phone.mp4' : 'assets/drive-hud-continuous.mp4';
+    });
+  }
+}

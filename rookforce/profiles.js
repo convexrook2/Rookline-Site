@@ -47,6 +47,12 @@ const node = (tag, text, className) => {
   return item;
 };
 
+// A notice about the previous selection no longer describes the current one.
+function selectionChanged(message = '') {
+  downloadStatus.textContent = message;
+  updateSelection();
+}
+
 function updateSelection() {
   count.textContent = `${selected.size} selected`;
   clear.disabled = busy || selected.size === 0;
@@ -83,7 +89,7 @@ function render() {
     input.setAttribute('aria-label', `Select ${profile.displayName} — ${profile.game}`);
     input.addEventListener('change', () => {
       if (input.checked) selected.add(profile.file); else selected.delete(profile.file);
-      updateSelection();
+      selectionChanged();
     });
     const copy = node('span', null, 'profile-copy');
     const title = node('span', profile.displayName, 'profile-title');
@@ -116,8 +122,8 @@ function changePage(delta, control) {
 }
 previous.addEventListener('click', () => changePage(-1, previous));
 next.addEventListener('click', () => changePage(1, next));
-selectShown.addEventListener('click', () => { visible.forEach(profile => selected.add(profile.file)); updateSelection(); });
-clear.addEventListener('click', () => { selected.clear(); updateSelection(); downloadStatus.textContent = 'Selection cleared.'; });
+selectShown.addEventListener('click', () => { visible.forEach(profile => selected.add(profile.file)); selectionChanged(); });
+clear.addEventListener('click', () => { selected.clear(); selectionChanged('Selection cleared.'); });
 
 download.addEventListener('click', async () => {
   if (busy || selected.size === 0) return;
@@ -163,6 +169,6 @@ fetch('profiles/manifest.json?v=60').then(response => {
   if (!search.value) search.value = new URLSearchParams(location.search).get('q') || '';
   render();
 }).catch(() => {
-  status.textContent = 'The profile list could not be loaded. Reload to retry, or use Download all ZIP above.';
+  status.textContent = 'The profile list could not be loaded. Reload to retry, or download the complete ZIP above.';
   search.disabled = game.disabled = true;
 });
