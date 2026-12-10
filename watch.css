@@ -16,8 +16,7 @@ body.watch {
 .watch.square :is(main, footer) { --film-width: min(720px, var(--room)); }
 .watch main { padding-block: clamp(18px, 3vh, 36px) 30px; }
 .watch h1 { margin: 4px 0 20px; font-size: clamp(1.7rem, 3.5vw, 3rem); line-height: 1.07; letter-spacing: -.045em; }
-.watch main :is(video, iframe) { display: block; width: 100%; height: auto; border: 0; background: #000; }
-.watch iframe { aspect-ratio: 16 / 9; }
+.watch main video { display: block; width: 100%; height: auto; background: #000; }
 .watch main p { max-width: 66ch; margin: 20px 0 0; color: #e3ebf4; }
 .watch main .credit, .watch footer { color: #b5c1cf; font-size: .925rem; }
 .watch main .credit { margin-top: 8px; }

@@ -27,11 +27,11 @@
   <url>
     <loc>https://rookline.ca/drive/3d-speedo.html</loc>
     <video:video>
-      <video:thumbnail_loc>https://i.ytimg.com/vi/jhCEikpnr4o/maxresdefault.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://rookline.ca/drive/assets/drive-3d-speedo.jpg</video:thumbnail_loc>
       <video:title>Le Mans Ultimate in VR | Rookline Drive 3D Speedo</video:title>
       <video:description>The Drive 0.6.70 showcase follows Corvette C8.R wheelspin and front lockup, then compares the Peugeot and Aston Martin pit limiters in SteamVR.</video:description>
-      <video:player_loc>https://www.youtube-nocookie.com/embed/jhCEikpnr4o</video:player_loc>
-      <video:duration>33</video:duration>
+      <video:content_loc>https://rookline.ca/drive/assets/drive-3d-speedo.mp4</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-12-05T18:30:42-08:00</video:publication_date>
     </video:video>
   </url>
