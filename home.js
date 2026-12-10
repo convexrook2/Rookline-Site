@@ -1,3 +1,4 @@
+import {preferredClock, formatScheduleTime} from './planner/clock.mjs';
 import {loadSchedule} from './planner/hosted-client.mjs';
 import {nextStart, startLabel} from './planner/weather.mjs';
 import {racePhoto} from './planner/race-art.mjs';
@@ -10,9 +11,10 @@ const startRow = document.querySelector('#planner .race-start');
 const clock = startRow.querySelector('time');
 const countdown = startRow.querySelector('span');
 const scheduleLink = document.querySelector('#planner .lap-primary');
-let snapshot, signature, utc = false;
+let snapshot, signature, utc = false, clockFormat;
 
 function timePreference() {
+  clockFormat = preferredClock();
   try { utc = localStorage.getItem('lmu-timezone') === 'UTC'; } catch {}
   render();
 }
@@ -30,7 +32,7 @@ function render() {
     }
   }
   const classes = race ? displayClasses(race) : [];
-  const key = JSON.stringify([race?.id, race?.track, race?.name, classes, start, utc]);
+  const key = JSON.stringify([race?.id, race?.track, race?.name, classes, start, utc, clockFormat]);
   if (signature !== key) {
     signature = key;
     const photo = race && racePhoto(race.track, classes);
@@ -42,10 +44,9 @@ function render() {
     if (start) {
       url.searchParams.set('race', race.id);
       clock.dateTime = start;
-      clock.textContent = new Intl.DateTimeFormat(undefined, {
-        weekday:'short', hour:'numeric', minute:'2-digit', timeZoneName:'short',
-        timeZone:utc ? 'UTC' : undefined
-      }).format(new Date(start));
+      clock.textContent = formatScheduleTime(start, {
+        weekday:'short', hour:'numeric', minute:'2-digit', timeZoneName:'short'
+      }, utc, clockFormat, navigator.language);
     }
     scheduleLink.href = url;
   }

@@ -59,7 +59,7 @@
 }</script>
 
 <link rel="icon" href="assets/drive-icon.png"><link rel="stylesheet" href="../suite-v2.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="imola-replay.css"><link rel="stylesheet" href="race-replays.css"><script defer src="imola-replay.js"></script>
-<script type="module" src="../suite.js"></script><script type="module" src="../scene-motion.js"></script><script defer src="showcase.js"></script><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="flow.css"><script defer src="flow.js"></script></head>
+<script type="module" src="../suite.js"></script><script type="module" src="../scene-motion.js"></script><script defer src="showcase.js"></script><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="flow.css?v=amg2"><script defer src="flow.js?v=amg2"></script></head>
 <body class="edition landing" data-suite-page="drive"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="../">Home</a><a href="../drive/" aria-current="page">Drive</a><a href="../rookforce/">RookForce</a><a href="../planner/">Schedules</a></nav><a class="rs-community" href="tour.html">Help</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="../planner/">Next in LMU</a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading races…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="../planner/">Schedules</a></aside>
 <main id="main" class="drive-launch">
 <section id="overview" class="drive-opening vr-glass" aria-labelledby="drive-name" data-backdrop>
@@ -174,9 +174,23 @@
 </section>
 <section class="flow street" id="road-car-speedos">
   <div class="wrap">
-    <p class="make">LMGT3</p>
-    <h2>Road Car Speedos</h2>
-    <p class="deck">Run your favourite road car dial in GT3.</p>
+    <div class="amg-feature" id="amg-cockpit">
+      <div>
+        <p class="make">Mercedes-AMG LMGT3 · Desktop mode</p>
+        <h2>Road Car Speedos</h2>
+        <p class="deck">Bring your favourite road car dial into GT3. In the AMG, the rev counter wraps around your gear and speed, with fuel and energy just below.</p>
+        <a class="quiet amg-open" href="assets/amg-lmgt3-anonymous.webp">View the full cockpit</a>
+      </div>
+      <div class="amg-detail"><img src="assets/amg-lmgt3-anonymous.webp" width="3840" height="2160" loading="lazy" alt="The AMG Road Car Speedo in Desktop mode during practice"></div>
+    </div>
+    <dialog class="amg-viewer" aria-labelledby="amg-title">
+      <div class="amg-bar">
+        <strong id="amg-title">Mercedes-AMG LMGT3</strong>
+        <button type="button" autofocus>Close</button>
+      </div>
+      <img src="assets/amg-lmgt3-anonymous.webp" width="3840" height="2160" loading="lazy" alt="Drive in Desktop mode in the AMG cockpit with standings, weather, track map, tyre readings and Road Car Speedo">
+      <div class="amg-bar"><span>Desktop mode · Driver names replaced</span><a class="quiet" href="assets/amg-lmgt3-anonymous.webp">Full resolution</a></div>
+    </dialog>
     <div class="road-speedos-grid">
     <figure>
       <img src="assets/drive-0676/ferrari-296.png" width="855" height="580" loading="lazy" alt="Ferrari 296 with a yellow tachometer and digital gear and speed">

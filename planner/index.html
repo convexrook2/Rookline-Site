@@ -32,10 +32,12 @@
     "url": "https://rookline.ca/planner/"
   }
 }</script>
-<link rel="icon" href="../brand/icon-rookline.png"><link rel="stylesheet" href="style.css?v=18"><script type="module" src="app.js?v=17"></script></head>
+<link rel="icon" href="../brand/icon-rookline.png"><link rel="stylesheet" href="style.css?v=22"><link rel="stylesheet" href="timeline.css?v=9"><script type="module" src="app.js?v=26"></script></head>
  <body class="edition planner-edition" data-suite-page="planner"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="../">Home</a><a href="../drive/">Drive</a><a href="../rookforce/">RookForce</a><a href="../planner/" aria-current="page">Schedules</a></nav><a class="rs-community" href="../#community">Help</a></header>
  <main class="race-desk" id="main">
  <header class="race-mast"><div><p class="mast-label">Le Mans Ultimate</p><h1>Online Race Schedule</h1></div><a class="filter-jump" href="#events"><svg class="planner-icon" aria-hidden="true" focusable="false"><use href="./assets/planner-icons.svg#down"></use></svg>Browse races</a></header>
+ <div class="race-tools"><div class="desk-date"><strong id="edition-date"></strong><span id="status" role="status">Loading the schedule…</span><button id="refresh" type="button">Refresh</button></div><div class="desk-controls"><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div><div class="clock-block"><time id="clock"></time><label class="sr-only" for="timezone">Display timezone</label><select id="timezone"><option value="local">Local time</option><option value="UTC">UTC</option></select>
+  <label class="sr-only" for="clock-format">Time format</label><select id="clock-format"><option value="12">AM/PM</option><option value="24">24-hour</option></select></div></div></div>
  <p id="warning" class="warning" role="status" hidden></p>
  <div class="planner-layout">
    <section id="race-lead" aria-label="Race briefing"><p class="empty-stage">Loading the next race…</p></section>
@@ -45,10 +47,23 @@
  <div class="lineup-heading"><h2 id="lineup-title">Upcoming events</h2><span id="count"></span></div>
  <section class="toolbar" id="race-filters" aria-label="Find a race">
       <label class="search-field"><svg class="planner-icon" aria-hidden="true" focusable="false"><use href="./assets/planner-icons.svg#search"></use></svg><span class="sr-only">Search races</span><input id="search" type="search" placeholder="Search races…" autocomplete="off"></label>
-      <label class="select-field"><span>Race type</span><select id="type"><option value="all">All races</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="special">Special events</option><option value="championship">Championships</option></select></label>
-      <label class="select-field"><span>Tier</span><select id="tier"><option value="all">All tiers</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="championship">Championship</option></select></label>
-    <label class="select-field"><span>Car class</span><select id="car-class"><option value="">All classes</option></select></label></section>
+      <label class="select-field"><svg class="planner-icon" aria-hidden="true" focusable="false"><use href="./assets/planner-icons.svg#calendar"></use></svg><span class="sr-only">Race type</span><select id="type"><option value="all">Race type</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="special">Special events</option><option value="championship">Championships</option></select></label>
+      <label class="select-field"><svg class="planner-icon" aria-hidden="true" focusable="false"><use href="./assets/planner-icons.svg#shift"></use></svg><span class="sr-only">Difficulty</span><select id="tier"><option value="all">Difficulty</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="championship">Championship</option></select></label>
+    <label class="select-field"><svg class="planner-icon" aria-hidden="true" focusable="false"><use href="./assets/planner-icons.svg#gt"></use></svg><span class="sr-only">Car class</span><select id="car-class"><option value="">Car class</option></select></label></section>
  <div id="race-list" class="race-list"><p>Loading starts…</p></div>
  </section>
- <div class="race-tools"><div class="desk-date"><strong id="edition-date"></strong><span id="status" role="status">Loading the schedule…</span><button id="refresh" type="button">Refresh</button></div><div class="desk-controls"><div class="theme-switch" role="group" aria-label="Colour theme"><button type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Light</button><button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Dark</button></div><div class="clock-block"><time id="clock"></time><label class="sr-only" for="timezone">Display timezone</label><select id="timezone"><option value="local">Local time</option><option value="UTC">UTC</option></select></div></div></div></main>
+ <section class="race-timeline" id="race-timeline" aria-labelledby="timeline-title" hidden>
+   <header class="timeline-header">
+     <div><h2 id="timeline-title">Race timeline</h2><span id="timeline-zone"></span></div>
+     <div class="timeline-controls" role="group" aria-label="Choose race day">
+       <button type="button" id="timeline-previous" aria-label="Previous race day">‹</button>
+       <label class="sr-only" for="timeline-day">Race day</label>
+       <select id="timeline-day"></select>
+       <button type="button" id="timeline-next" aria-label="Next race day">›</button>
+     </div>
+   </header>
+   <div id="timeline-filters" class="timeline-filters" role="group" aria-label="Timeline filters"></div>
+   <div id="timeline-starts" class="timeline-viewport" role="region" aria-label="Race starts on a shared time axis" tabindex="0"></div>
+ </section>
+ </main>
  <footer class="rl-footer"><span>Rookline <span class="foot-separator">/</span> by ConvexRook</span><div><a href="../privacy.html">Privacy</a><a href="../sources.html">Sources &amp; credits</a><a href="../#community">Help &amp; support</a></div></footer></body></html>

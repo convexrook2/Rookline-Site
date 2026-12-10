@@ -41,22 +41,33 @@ function publishedSlots(series, week, events, now) {
   const slots = (Array.isArray(times) ? times : [])
     .filter(time => typeof time === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(time));
   const days = Array.isArray(series.race_days) ? series.race_days : [];
-  const datedDays = new Set(events.map(event => Date.parse(event.race_starts_at))
-    .filter(Number.isFinite).map(at => Math.floor(at / DAY_MS)));
-
-  // Dated event records take priority on their UTC day. Use the published
-  // daily or weekday slots for the remaining dates within the live week.
+  // The dated Daily feed can stop partway through today. Keep its exact
+  // records and continue only with published slots beyond its last entry.
+  // Weekly dates may override the whole recurring timetable.
+  const lastDated = new Map();
+  for (const event of events) {
+    const at = Date.parse(event.race_starts_at);
+    if (!Number.isFinite(at)) continue;
+    const day = Math.floor(at / DAY_MS);
+    lastDated.set(day, Math.max(lastDated.get(day) ?? -Infinity, at));
+  }
   const starts = [];
   for (let day = Math.max(weekStart, Math.floor(now / DAY_MS) * DAY_MS); day < weekStart + 7 * DAY_MS; day += DAY_MS) {
-    if (datedDays.has(day / DAY_MS)) continue;
+    const cutoff = lastDated.get(day / DAY_MS);
+    if (cutoff != null && (series.type !== 'daily' || !series.todays_start_times_utc?.length)) continue;
     if ((series.type === 'weekly' || days.length) && !days.includes(new Date(day).getUTCDay())) continue;
     const date = new Date(day).toISOString().slice(0, 10);
     for (const slot of slots) {
       const race_starts_at = `${date}T${slot.length === 5 ? slot + ':00' : slot}Z`;
-      starts.push({ race_starts_at });
+      if (cutoff == null || Date.parse(race_starts_at) > cutoff) starts.push({ race_starts_at });
     }
   }
   return starts;
+}
+
+function driverFormat(series) {
+  if (series.team_championship === true || series.driver_swap_enabled === true) return 'Team';
+  return series.driver_swap_enabled === false ? 'Solo' : undefined;
 }
 
 export function buildSnapshot({ weeks, series, events, seasons = [], championshipSeries = [], rounds = [], championshipEvents = [] }, now = new Date()) {
@@ -72,6 +83,8 @@ export function buildSnapshot({ weeks, series, events, seasons = [], championshi
     week: s.week_key, weekStatus: selectedWeeks.get(s.week_key).status,
     track: s.track_friendly || s.track_name, layout: s.track_config,
     classes: s.car_classes || [], sr: s.sr_requirement, setup: s.setup,
+    drivers: driverFormat(s),
+    firstSlot: s.todays_start_times_utc?.slice().sort()[0],
     duration: s.race_duration_minutes,
     sessions: {
       race: { duration: s.race_duration_minutes, config: s.race_weather },
@@ -92,7 +105,7 @@ export function buildSnapshot({ weeks, series, events, seasons = [], championshi
       const starts = upcoming(championshipEvents.filter(e => e.championship_round_id === round.championship_round_id));
       if (!starts.length) continue;
       races.push({
-        id: round.championship_round_id, name: s.series_name, type: 'championship', tier: 'championship',
+        id: round.championship_round_id, name: s.series_name, type: 'championship', tier: 'championship', drivers: driverFormat(s),
         week: `${season.season_name} · ${round.round_name || `Week ${round.week_number}`}`, weekStatus: season.status,
         track: round.track_friendly_name, layout: round.track_config, classes: s.car_classes || [],
         sr: s.sr_requirement, setup: s.setup, duration: round.race_duration_override_minutes ?? s.race_duration_minutes,
@@ -117,7 +130,7 @@ export async function fetchSchedule(now = new Date()) {
   const utcMidnight = new Date(Math.floor(now / DAY_MS) * DAY_MS).toISOString();
   const until = new Date(now.getTime() + 60 * DAY_MS).toISOString();
   const [series, events, seasons] = await Promise.all([
-    table('race_series', { select: 'series_id,week_key,type,tier_name,series_name,sr_requirement,track_name,track_friendly,track_config,car_classes,race_duration_minutes,race_weather,practice_duration_minutes,practice_weather,qualifying_duration_minutes,qualifying_weather,setup,source,source_updated_at,updated_at,hidden,schedule_status,schedule_status_note,todays_start_times_utc,times_utc,race_days', week_key: weekKeys, hidden: 'eq.false', order: 'series_id.asc' }, headers),
+    table('race_series', { select: 'series_id,week_key,type,tier_name,driver_swap_enabled,series_name,sr_requirement,track_name,track_friendly,track_config,car_classes,race_duration_minutes,race_weather,practice_duration_minutes,practice_weather,qualifying_duration_minutes,qualifying_weather,setup,source,source_updated_at,updated_at,hidden,schedule_status,schedule_status_note,todays_start_times_utc,times_utc,race_days', week_key: weekKeys, hidden: 'eq.false', order: 'series_id.asc' }, headers),
     table('race_event', { select: 'series_id,race_starts_at', week_key: weekKeys, race_starts_at: `gte.${utcMidnight}`, and: `(race_starts_at.lte.${until})`, order: 'race_starts_at.asc,event_id.asc' }, headers),
     table('championship_season', { select: 'season_id,season_name,status,last_source_updated_at', status: 'in.(active,upcoming)', order: 'season_id.asc' }, headers)
   ]);
@@ -125,7 +138,7 @@ export async function fetchSchedule(now = new Date()) {
   let championshipError = null;
   if (seasons.length) {
     try {
-      championshipSeries = await table('championship_series', { select: 'championship_series_id,season_id,series_name,car_classes,sr_requirement,setup,race_duration_minutes,qualifying_duration_minutes,practice_duration_minutes', season_id: `in.(${seasons.map(s => s.season_id).join(',')})`, order: 'championship_series_id.asc' }, headers);
+      championshipSeries = await table('championship_series', { select: 'championship_series_id,season_id,series_name,team_championship,driver_swap_enabled,car_classes,sr_requirement,setup,race_duration_minutes,qualifying_duration_minutes,practice_duration_minutes', season_id: `in.(${seasons.map(s => s.season_id).join(',')})`, order: 'championship_series_id.asc' }, headers);
       if (championshipSeries.length) {
         const ids = `in.(${championshipSeries.map(s => s.championship_series_id).join(',')})`;
         [rounds, championshipEvents] = await Promise.all([

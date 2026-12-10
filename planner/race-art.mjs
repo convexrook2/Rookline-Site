@@ -41,6 +41,18 @@ const classPhotos = new Map([
   ]]
 ]);
 
+const countries = {
+  Bahrain: 'bh', Barcelona: 'es', COTA: 'us', Daytona: 'us', Fuji: 'jp',
+  Imola: 'it', Indianapolis: 'us', Interlagos: 'br', 'Laguna Seca': 'us',
+  'Le Mans': 'fr', 'Long Beach': 'us', Lusail: 'qa', Monza: 'it',
+  'Paul Ricard': 'fr', 'Portimão': 'pt', 'Road Atlanta': 'us', Sebring: 'us',
+  Silverstone: 'gb', Spa: 'be', 'Watkins Glen': 'us'
+};
+
+export function circuitCountry(track) {
+  return countries[venueByName.get(venueKey(track))?.name];
+}
+
 export function racePhoto(track, classes, usedImages = new Set()) {
   const venue = venueByName.get(venueKey(track));
   if (!venue) return;

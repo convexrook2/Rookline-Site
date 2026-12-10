@@ -1,7 +1,9 @@
+import {clockKey, preferredClock, formatScheduleTime} from './clock.mjs';
 import { number, sky, wind, periods, timing, offset, outlookSummary, futureStarts, nextStart, startLabel, forecastPhoto } from './weather.mjs?v=9';
 import { loadSchedule } from './hosted-client.mjs';
 import { racePhoto } from './race-art.mjs?v=16';
 import { displayClasses } from './race-classes.mjs?v=13';
+import { createTimeline } from './timeline.mjs?v=7';
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
 
@@ -59,9 +61,18 @@ let snapshot, selectedId = new URLSearchParams(location.search).get('race') || u
 const timezoneSelect = $('timezone');
 try { if (localStorage.getItem('lmu-timezone') === 'UTC') timezoneSelect.value = 'UTC'; } catch {}
 const isUtc = () => timezoneSelect.value === 'UTC';
-const fmt = (t, opts) => new Intl.DateTimeFormat('en-CA', {
-  ...opts, timeZone: isUtc() ? 'UTC' : undefined
-}).format(new Date(t));
+// Native selects can match :focus-visible even when opened with a mouse.
+const desk = document.querySelector('.race-desk');
+desk.addEventListener('pointerdown', event => {
+  event.target.closest('select')?.classList.add('pointer-focus');
+});
+for (const type of ['keydown', 'focusout']) {
+  desk.addEventListener(type, event => event.target.classList.remove('pointer-focus'));
+}
+
+const clockSelect = $('clock-format');
+clockSelect.value = preferredClock();
+const fmt = (t, opts) => formatScheduleTime(t, opts, isUtc(), clockSelect.value);
 const time = t => fmt(t, { hour: 'numeric', minute: '2-digit' });
 const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : '';
 const duration = n => number(n) == null ? 'Length not published' : n >= 60 ? `${Math.floor(n/60)} hr${n%60 ? ` ${n%60} min` : ''}` : `${n} min`;
@@ -103,7 +114,13 @@ function entryRating(raw) {
 }
 
 let followNextRace = !selectedId;
+let selectedStart;
 let showForecastTimings = true;
+const timeline = createTimeline({
+  format: fmt, isUtc, choose: chooseRace, groups: RACE_GROUPS, icon, entryRating,
+  classesFor: race => displayClasses(race).map(className),
+  raceLength: race => number(race.duration) == null ? '' : duration(race.duration)
+});
 document.querySelector('.filter-jump').href = location.pathname + location.search + '#events';
 
 function filteredRaces() {
@@ -119,9 +136,10 @@ function filteredRaces() {
     .map(entry => entry.race);
 }
 
-function chooseRace(id) {
+function chooseRace(id, start) {
   followNextRace = false;
   selectedId = id;
+  selectedStart = start;
   activeSession = 'practice';
   render();
   $('race-lead').querySelector('h2')?.focus();
@@ -134,7 +152,7 @@ function syncClasses() {
   if (selected) names.add(selected);
   const list = [...names].sort((a,b) => a.localeCompare(b));
   if (list.length === select.options.length - 1 && list.every((name,i) => name === select.options[i+1].value)) return;
-  select.replaceChildren(new Option('All classes',''), ...list.map(name => new Option(name,name)));
+  select.replaceChildren(new Option('Car class',''), ...list.map(name => new Option(name,name)));
   select.value = selected;
 }
 
@@ -189,6 +207,9 @@ function raceCard(race, classes, photo) {
 
 function renderLineup(items) {
   syncClasses();
+  for (const select of $('race-filters').querySelectorAll('select')) {
+    select.parentElement.classList.toggle('active', select.selectedIndex > 0);
+  }
   $('count').textContent = items.length ? `${items.length} events` : '';
   const list = $('race-list');
   list.replaceChildren();
@@ -238,7 +259,7 @@ function raceBrief(race, next, firstRaceId) {
   const identity = el('div',null,'brief-identity'), tags = el('div',null,'brief-tags');
   tags.append(eventTypeBadge(race.type));
   if (race.tier && race.tier !== race.type) tags.append(el('span',cap(race.tier)));
-  const isNext = race.id === firstRaceId;
+  const isNext = race.id === firstRaceId && next === nextStart(race.starts);
   const designation = el('div',null,'brief-designation');
   designation.append(el('span',isNext ? 'Next race' : 'Selected race'));
   if (!isNext) {
@@ -247,6 +268,7 @@ function raceBrief(race, next, firstRaceId) {
     button.id = 'show-next-race';
     button.addEventListener('click',()=>{
       followNextRace = true;
+      selectedStart = undefined;
       render();
       $('race-lead').querySelector('h2')?.focus();
     });
@@ -403,7 +425,7 @@ function forecast(race) {
 
 function renderLead(race, firstRaceId) {
   const lead = $('race-lead');
-  const next = nextStart(race?.starts);
+  const next = selectedStart ?? nextStart(race?.starts);
   if (!race || !next) {
     const text = !snapshot ? 'Schedule unavailable' : 'No upcoming race matches these filters.';
     lead.replaceChildren(el('p',text,'empty-stage'));
@@ -449,12 +471,22 @@ function render() {
   const first = items[0];
   const previous = selectedId;
   if (!items.some(race=>race.id===selectedId)) followNextRace = true;
-  if (followNextRace) selectedId = first?.id;
+  if (followNextRace) {
+    selectedId = first?.id;
+    selectedStart = undefined;
+  }
   if (previous !== selectedId) activeSession = 'practice';
   const selected = items.find(race=>race.id===selectedId);
+  if (selectedStart && (!selected?.starts?.includes(selectedStart) || Date.parse(selectedStart) <= Date.now())) {
+    selectedStart = undefined;
+  }
   renderLead(selected,first?.id);
   renderLineup(items);
   renderOutlook(selected);
+  if (snapshot) timeline.render({
+    all: snapshot.races, visible: items,
+    selected: {id: selectedId, start: selectedStart ?? nextStart(selected?.starts)}
+  });
   if (focusId && $(focusId) && $(focusId)!==focused) $(focusId).focus({preventScroll:true});
   else if (focusRace) {
     const cards = [...list.querySelectorAll('button')];
@@ -487,6 +519,8 @@ function tick(force=false){const now=Date.now(),minute=Math.floor(now/60000);if(
 function refreshTime(){
   tick();if(!snapshot)return;
   const now=Date.now(),races=new Map(snapshot.races.map(r=>[r.id,r]));
+  if (selectedStart && Date.parse(selectedStart) <= now) { render(); return; }
+  timeline.tick(now);
   for(const card of $('race-list').querySelectorAll('.race-option')){
     const race=races.get(card.dataset.raceId),next=nextStart(race?.starts,now);
     // Rebuild only when a start expires/advances, not on every clock tick.
@@ -494,15 +528,25 @@ function refreshTime(){
     const label=startLabel(next,now),badge=card.querySelector('.option-relative');
     if(badge&&badge.textContent!==label)badge.textContent=label;
   }
-  const selected=races.get(selectedId),next=nextStart(selected?.starts,now),badge=$('race-lead').querySelector('.start-relative');
+  const selected=races.get(selectedId),next=selectedStart ?? nextStart(selected?.starts,now),badge=$('race-lead').querySelector('.start-relative');
   if(badge&&next){const label=startLabel(next,now);if(badge.textContent!==label)badge.textContent=label;}
 }
 for(const id of ['search','type','tier'])$(id).addEventListener('input',render);
-timezoneSelect.addEventListener('change',()=>{
-  try { localStorage.setItem('lmu-timezone',timezoneSelect.value); } catch {}
+function refreshClockDisplay() {
   tick(true);
   renderScheduleStatus();
-  if(snapshot)render();
+  if (snapshot) render();
+}
+for (const [control, key] of [[timezoneSelect, 'lmu-timezone'], [clockSelect, clockKey]]) {
+  control.addEventListener('change', () => {
+    try { localStorage.setItem(key, control.value); } catch {}
+    refreshClockDisplay();
+  });
+}
+window.addEventListener('storage', event => {
+  if (event.key !== clockKey) return;
+  clockSelect.value = preferredClock();
+  refreshClockDisplay();
 });
 $('refresh').addEventListener('click',()=>void load(true));
 tick();void load();setInterval(refreshTime,1000);setInterval(()=>void load(),30000);

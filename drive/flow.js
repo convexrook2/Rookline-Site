@@ -57,3 +57,18 @@ function oldLink() {
 }
 window.addEventListener('hashchange',oldLink);
 oldLink();
+
+const cockpit = $('.amg-viewer');
+const openCockpit = $('.amg-open');
+if (cockpit?.showModal && openCockpit) {
+  openCockpit.setAttribute('aria-haspopup', 'dialog');
+  openCockpit.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    cockpit.showModal();
+  });
+  cockpit.querySelector('button').addEventListener('click', () => cockpit.close());
+  cockpit.addEventListener('click', event => {
+    if (event.target === cockpit) cockpit.close();
+  });
+}

@@ -47,4 +47,8 @@
   <symbol id="field" viewBox="0 0 24 24">
     <path d="M3 7h10m-8 3h6m-6 3h6m-8 3h10m3-9h5m-4 3h3m-3 3h3m-4 3h5M5 7v9m6-9v9m6-9v9m3-9v9"/>
   </symbol>
+  <symbol id="drivers" viewBox="0 0 24 24">
+    <path d="M4 19v-6a9 9 0 1 1 18 0v5l-8 2H5zM4 11h12l-2 4H4"/>
+    <circle cx="17" cy="11" r="1"/>
+  </symbol>
 </svg>
