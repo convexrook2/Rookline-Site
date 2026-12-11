@@ -1,10 +1,7 @@
 const help = document.querySelector('.rookline-footer nav[aria-label="Help and community"]');
 const preview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 const publicSite = location.origin === 'https://rookline.ca';
-// Enable after the production Worker can deliver to the private repository.
-const productionReady = false;
-
-if (window.top === window && help && (preview || (publicSite && productionReady))) {
+if (window.top === window && help && (preview || publicSite)) {
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('feedback.css?v=2', import.meta.url).href;
