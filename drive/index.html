@@ -46,7 +46,6 @@
     "uploadDate": "2026-12-05T18:30:42-08:00",
     "duration": "PT32S",
     "contentUrl": "https://rookline.ca/drive/assets/drive-3d-speedo.mp4",
-    "embedUrl": "https://www.youtube-nocookie.com/embed/jhCEikpnr4o",
     "url": "https://rookline.ca/drive/3d-speedo.html",
     "sameAs": "https://youtu.be/jhCEikpnr4o",
     "creator": {
@@ -59,7 +58,7 @@
 }</script>
 
 <link rel="icon" href="assets/drive-icon.png"><link rel="stylesheet" href="../suite-v2.css"><link rel="stylesheet" href="showcase.css"><link rel="stylesheet" href="imola-replay.css"><link rel="stylesheet" href="race-replays.css"><script defer src="imola-replay.js"></script>
-<script type="module" src="../suite.js?v=offline1"></script><script type="module" src="../scene-motion.js"></script><script defer src="showcase.js"></script><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="flow.css?v=amg2"><script defer src="flow.js?v=amg2"></script></head>
+<script type="module" src="../scene-motion.js"></script><script defer src="showcase.js"></script><link rel="stylesheet" href="../landing.css"><link rel="stylesheet" href="flow.css?v=amg2"><script defer src="flow.js?v=amg2"></script><script type="module" src="../suite.js?v=appearance1"></script><link rel="stylesheet" href="../footer.css?v=appearance1"></head>
 <body class="edition landing" data-suite-page="drive"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="../">Home</a><a href="../drive/" aria-current="page">Drive</a><a href="../rookforce/">RookForce</a></nav><a class="rs-community" href="tour.html">Help</a></header>
 <main id="main" class="drive-launch">
 <section id="overview" class="drive-opening vr-glass" aria-labelledby="drive-name" data-backdrop>
@@ -92,7 +91,9 @@
       <p class="deck">See the lights change with wheelspin, front lock-up and the pit limiter.</p>
       <p class="film-links"><a class="quiet" href="https://youtu.be/jhCEikpnr4o">Watch on YouTube</a> <a class="quiet" href="3d-speedo.html">Film details</a></p>
     </div>
-    <iframe class="speedo-player" width="1280" height="720" loading="lazy" src="https://www.youtube-nocookie.com/embed/jhCEikpnr4o" title="Le Mans Ultimate in VR | Rookline Drive 3D Speedo" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <video class="speedo-player" width="1280" height="720" controls playsinline preload="none" poster="assets/drive-3d-speedo.jpg" src="assets/drive-3d-speedo.mp4" aria-label="Le Mans Ultimate in VR | Rookline Drive 3D Speedo">
+      <a href="3d-speedo.html">Watch the 3D Speedo showcase</a>
+    </video>
   </div>
 </section>
 
@@ -242,4 +243,27 @@
 </div></details>
 </div>
 </main>
-<footer class="rl-footer"><span>Rookline Drive · by ConvexRook</span><nav aria-label="Drive resources"><a href="tour.html">Help</a><a href="../research/">Research</a><a href="notices.html">Credits</a><a href="../sources.html">Photos</a><a href="../privacy.html">Privacy</a></nav></footer></body></html>
+<footer class="rookline-footer">
+  <div class="rookline-footer-inner">
+    <div class="rookline-footer-brand">
+      <a href="../" aria-label="Rookline home">
+        <img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline" loading="lazy">
+      </a>
+    </div>
+    <nav aria-label="Help and community">
+      <h2>Help &amp; community</h2>
+      <a href="../drive/tour.html">Drive guide</a>
+      <a href="../rookforce/guide.html">RookForce guide</a>
+      <a href="https://discord.gg/UPVYArKnkH">Discord</a>
+      <a href="../research/">Research</a>
+    </nav>
+    <nav aria-label="Site information">
+      <h2>Site information</h2>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../sources.html">Sources &amp; credits</a>
+      <button type="button" data-footer-privacy data-open-privacy aria-haspopup="dialog" hidden>Privacy choices</button>
+    </nav>
+    <p class="rookline-footer-rights">© 2026 Rookline. All rights reserved.<span>Third-party trademarks belong to their respective owners.</span></p>
+  </div>
+</footer></body></html>

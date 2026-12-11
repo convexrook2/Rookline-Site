@@ -1,0 +1,132 @@
+/* Keep original footage and instruments. Theme the surfaces around them. */
+[data-site-theme="light"] #rooksuite-header {
+  background: var(--site-bg);
+  color: var(--site-ink);
+  box-shadow: inset 0 -1px var(--site-line);
+}
+[data-site-theme="light"] #rooksuite-header nav a { color: var(--site-ink); }
+[data-site-theme="light"] #rooksuite-header a:hover { color: var(--site-accent); }
+[data-site-theme="light"] #rooksuite-header a:focus-visible { outline-color: var(--site-accent); }
+[data-site-theme="light"] #rooksuite-header .rs-brand {
+  padding: 5px 8px;
+  background: #161619;
+  border-radius: 5px;
+}
+
+[data-site-theme="light"] body.landing {
+  --night: var(--site-bg);
+  --paper: var(--site-ink);
+  --signal-red: var(--site-accent);
+  --action: #b91e29;
+  --action-hover: #941923;
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+[data-site-theme="light"] .landing :is(.lap-frame, .product-scene, .product-scene .banner-copy, #start .signature) {
+  color: var(--site-ink);
+}
+[data-site-theme="light"] .landing .banner-copy p { color: var(--site-copy); text-shadow: none; }
+[data-site-theme="light"] .landing #start .signature { color: var(--site-copy); }
+[data-site-theme="light"] .landing .product-scene h1 img,
+[data-site-theme="light"] .landing .product-mark {
+  box-sizing: border-box;
+  width: min(100%, 30rem);
+  margin-left: 0;
+  padding: 9px 13px;
+  border-radius: 6px;
+  background: #161619;
+}
+[data-site-theme="light"] .landing .product-mark { width: min(75%, 22rem); }
+
+[data-site-theme="light"] .landing :is(#start, #drive, #rookforce) .lap-frame::before,
+[data-site-theme="light"] .landing .drive-opening::before,
+[data-site-theme="light"] .landing .hero-film::after {
+  background: linear-gradient(90deg, var(--site-bg) 30%, #f7f7f6f5 48%, #f7f7f64d 65%, transparent 82%);
+}
+[data-site-theme="light"] .landing .drive-opening { mask-image: none; }
+[data-site-theme="light"] .landing :is(.lap-actions,.product-actions,.product-links) a:not(.lap-primary,.cta,.button-primary),
+[data-site-theme="light"] .landing .watch-link {
+  color: var(--site-accent);
+  text-decoration-color: currentColor;
+}
+[data-site-theme="light"] .landing .lap-index a::after { background: #4c4952; box-shadow: 0 0 0 1px #fff; }
+[data-site-theme="light"] .landing .lap-index a:is(:hover,:focus-visible,[aria-current])::after { background: var(--site-accent); }
+[data-site-theme="light"] .landing .lap-index span { background: var(--site-surface); color: var(--site-ink); }
+
+[data-site-theme="light"] .landing .drive-launch {
+  --night: var(--site-bg);
+  --red: var(--site-accent);
+  color: var(--site-ink);
+  color-scheme: light;
+}
+[data-site-theme="light"] .drive-launch .flow {
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+[data-site-theme="light"] .drive-launch :is(.film-feature, .damage-study) { background: var(--site-surface); }
+[data-site-theme="light"] .drive-launch .flow h2 { color: var(--site-ink); }
+[data-site-theme="light"] .drive-launch .flow :is(.make, .deck, .source-line, small, figcaption) {
+  color: var(--site-copy);
+  text-shadow: none;
+}
+[data-site-theme="light"] .drive-launch .flow :is(.quiet, .version, .film-links a) {
+  color: var(--site-accent);
+  text-decoration-color: currentColor;
+}
+[data-site-theme="light"] .drive-launch .instrument::before { background: none; }
+[data-site-theme="light"] .drive-launch .instrument .faces {
+  width: 100%;
+  margin: 0;
+}
+[data-site-theme="light"] .drive-launch .instrument .faces::before { content: none; }
+[data-site-theme="light"] .drive-launch .instrument .face img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  mask-image: none;
+}
+[data-site-theme="light"] .drive-launch :is(.thumbs button, .parts img, .road-speedos-grid img) { background: #151b24; }
+[data-site-theme="light"] .drive-launch :is(.parts img, .road-speedos-grid img) { mask-image: none; border-radius: 7px; }
+[data-site-theme="light"] .drive-launch .thumbs button[aria-pressed="true"] { border-color: var(--site-accent); }
+[data-site-theme="light"] .drive-launch :is(.map-controls button, .map-controls button[aria-pressed="true"]) { color: var(--site-ink); }
+[data-site-theme="light"] .drive-launch .circuits::before {
+  background: linear-gradient(#f7f7f6 8%, #f7f7f6e6 36%, #f7f7f6ed 79%, #f7f7f6), var(--circuit) center/cover no-repeat;
+}
+[data-site-theme="light"] .drive-launch .track-visual {
+  border-radius: 8px;
+  background: #151b24;
+}
+[data-site-theme="light"] .drive-launch .track-evidence .road-label { color: #f5f4f6; }
+[data-site-theme="light"] .drive-launch :is(a, button):focus-visible { outline-color: var(--site-accent); }
+
+[data-site-theme="light"] .landing[data-suite-page="rookforce"] {
+  --canvas: var(--site-bg);
+  --chrome: var(--site-bg);
+  --surface: var(--site-surface);
+  --field: var(--site-field);
+  --text: var(--site-ink);
+  --secondary: var(--site-copy);
+  --muted: var(--site-copy);
+  --line: var(--site-line);
+  --control: var(--site-control);
+  --signal: var(--site-accent);
+  --selected: var(--site-selected);
+  --hover: var(--site-hover);
+}
+[data-site-theme="light"] .landing[data-suite-page="rookforce"] .workspace-section { background: var(--site-surface); }
+[data-site-theme="light"] .landing .rail-controls button:is(:hover, [aria-pressed="true"]) { color: var(--site-ink); }
+[data-site-theme="light"] .landing[data-suite-page="rookforce"] :is(.switcher-links a,.rf-compatibility a,.download-section a:not(.download-primary)) {
+  color: var(--site-accent);
+  text-decoration-color: currentColor;
+}
+[data-site-theme="light"] :is(.landing a,.landing button):focus-visible { outline-color: var(--site-accent); }
+[data-site-theme="light"] .landing :is(.film-control,.amg-bar a,.amg-bar button):focus-visible { outline-color: #ff9ba2; }
+
+@media (max-width: 860px) {
+  [data-site-theme="light"] .landing .drive-opening::before,
+  [data-site-theme="light"] .landing .hero-film::after,
+  [data-site-theme="light"] .landing #start .lap-frame::before {
+    background: linear-gradient(0deg, var(--site-bg) 25%, #f7f7f6f5 34%, transparent 57%);
+  }
+  [data-site-theme="light"] .landing :is(#drive,#rookforce) .lap-frame::before { background: none; }
+}

@@ -64,7 +64,7 @@ h1, h2, p, figure { margin: 0; }
 
 @keyframes drift { from { transform: scale(1.01); } to { transform: scale(1.09) translateX(-1.5%); } }
 .lap-circuit {
-  background: url('planner/assets/race-art/sebring-circuit.webp') center / cover no-repeat;
+  background: url('assets/circuits/sebring-circuit.webp') center / cover no-repeat;
   animation: drift 19s ease-in-out infinite alternate paused;
 }
 .moving .lap-circuit { animation-play-state: running; }

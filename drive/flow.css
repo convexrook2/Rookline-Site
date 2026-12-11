@@ -95,9 +95,9 @@
 .parts figcaption,.street .road-speedos-grid figcaption { font:590 clamp(.98rem,1.24vw,1.4rem)/1.4 Inter,sans-serif; color:#ecf2fa; margin-top:15px; }
 .flow.damage-study .source-line,.flow.street small { margin-top:27px; }
 
-.circuits { isolation:isolate; --circuit:url('../planner/assets/race-art/sebring-circuit.webp'); }
-.circuits[data-track=imola] { --circuit:url('../planner/assets/race-art/imola-circuit.webp'); }
-.circuits[data-track=interlagos] { --circuit:url('../planner/assets/race-art/interlagos-circuit.webp'); }
+.circuits { isolation:isolate; --circuit:url('../assets/circuits/sebring-circuit.webp'); }
+.circuits[data-track=imola] { --circuit:url('../assets/circuits/imola-circuit.webp'); }
+.circuits[data-track=interlagos] { --circuit:url('../assets/circuits/interlagos-circuit.webp'); }
 .circuits::before { content:''; position:absolute; inset:0; z-index:-1;
   background:linear-gradient(180deg,#080c12,transparent 27%,transparent 70%,#080c12),linear-gradient(90deg,#060a10e8,#060a10a6 41%,#070e18dc 70%),var(--circuit) center/cover no-repeat; }
 .flow .map-layout { display:grid; grid-template-columns:53% 39%; gap:8%; align-items:center; }

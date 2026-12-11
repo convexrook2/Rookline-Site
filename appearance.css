@@ -1,0 +1,156 @@
+:root {
+  color-scheme: dark;
+  --site-bg: #161619;
+  --site-ink: #f5f4f6;
+  --site-copy: #ccc9d0;
+  --site-surface: #242428;
+  --site-field: #212125;
+  --site-line: #3b3940;
+  --site-control: #827d89;
+  --site-accent: #ff9ba2;
+  --site-selected: #46191d;
+  --site-hover: #352429;
+}
+
+:root[data-site-theme="light"] {
+  color-scheme: light;
+  --site-bg: #f7f7f6;
+  --site-ink: #222126;
+  --site-copy: #4c4952;
+  --site-surface: #fff;
+  --site-field: #fff;
+  --site-line: #d7d4db;
+  --site-control: #77717e;
+  --site-accent: #9c2332;
+  --site-selected: #f8e3e6;
+  --site-hover: #f1e9eb;
+}
+
+body.site-reading {
+  margin: 0;
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+
+.site-reading main {
+  color: var(--site-ink);
+  overflow-wrap: anywhere;
+}
+.site-reading main :is(h1, h2, h3, dt) { color: var(--site-ink); }
+.site-reading main a:not(.cta, .button-primary, .p-button) {
+  color: var(--site-accent);
+  text-underline-offset: .2em;
+}
+.site-reading main :focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 4px;
+}
+.site-reading main :is(p, li, dd, summary) { line-height: 1.65; }
+.site-reading main :is(input, select) { color: var(--site-ink); }
+.site-reading .rl-skip {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 110;
+  padding: 10px 14px;
+  background: var(--site-bg);
+  color: var(--site-ink);
+  font: 600 1rem/1.4 Inter, system-ui, sans-serif;
+}
+.site-reading .rl-skip:not(:focus) { clip-path: inset(50%); }
+.site-reading .rl-skip:focus-visible { outline: 2px solid var(--site-accent); }
+
+/* Reading pages share a layout, colours, and type scale. */
+.site-info {
+  width: min(calc(100% - 2 * var(--rs-edge, 24px)), 66rem);
+  margin-inline: auto;
+  padding-block: clamp(34px, 5.5vw, 74px) clamp(40px, 6vw, 84px);
+  font: 400 1.0625rem/1.65 SuiteText, system-ui, sans-serif;
+}
+.site-info h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2.15rem, 4.4vw, 3.5rem);
+  font-weight: 690;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.site-info h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  font-weight: 670;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+.site-info p { max-width: 72ch; margin: 0; color: var(--site-copy); }
+.site-info p + p { margin-top: .8em; }
+.site-info section { margin-top: clamp(26px, 4vw, 44px); scroll-margin-top: calc(var(--rs-frame-height, 72px) + 22px); }
+.site-info :is(h2, p)[id] { scroll-margin-top: calc(var(--rs-frame-height, 72px) + 22px); }
+.site-info .rl-policy-button { color: var(--site-accent); text-underline-offset: .2em; }
+
+.site-reading .manual :is(.help-heading time, .answer, .answer dd, .answer p, .answer li, .answer figcaption, .note),
+.site-reading .drive-guide figcaption,
+.site-reading.watch main :is(p, .credit),
+.site-reading .notices-page :is(p, li) { color: var(--site-copy); }
+.site-reading .manual :is(input, input::placeholder),
+.site-reading .drive-guide :is(input, input::placeholder) { color: var(--site-copy); }
+.site-reading :is(.manual, .drive-guide) input { background: var(--site-field); border-color: var(--site-control); }
+.site-reading .manual details,
+.site-reading .drive-guide :is(.topic, .topic-row, .topic-nav a) { border-color: var(--site-line); }
+.site-reading .manual details[open] > summary::after,
+.site-reading .drive-guide .product-brand { color: var(--site-accent); }
+.site-reading .manual .cta { background: #b91e29; }
+.site-reading .notices-page h1 { font-size: clamp(2.35rem, 5vw, 4rem); }
+
+.site-reading[data-suite-page="rookforce"] main {
+  --canvas: var(--site-bg);
+  --chrome: var(--site-surface);
+  --surface: var(--site-surface);
+  --field: var(--site-field);
+  --text: var(--site-ink);
+  --secondary: var(--site-copy);
+  --muted: var(--site-copy);
+  --line: var(--site-line);
+  --control: var(--site-control);
+  --signal: var(--site-accent);
+  --selected: var(--site-selected);
+  --hover: var(--site-hover);
+}
+.site-reading[data-suite-page="rookforce"] .button-primary:hover:not(:disabled) { color: var(--site-ink); }
+.site-reading .rf-nav a { color: var(--site-copy); }
+.site-reading .rf-nav a:is(:hover, [aria-current]) { color: var(--site-ink); }
+[data-site-theme="light"] .site-reading .rf-nav .brand {
+  box-sizing: border-box;
+  padding-inline: 8px;
+  background: #161619;
+  border-radius: 5px;
+}
+
+[data-site-theme="light"] .site-reading .profile-title { color: var(--site-ink); }
+[data-site-theme="light"] .site-reading .profile-title[data-class-colour="Hypercar"] { color: #9c2332; }
+[data-site-theme="light"] .site-reading .profile-title[data-class-colour="LMGT3"] { color: #12623c; }
+[data-site-theme="light"] .site-reading .profile-title[data-class-colour="LMP2"] { color: #254f8d; }
+[data-site-theme="light"] .site-reading .profile-title[data-class-colour="LMP3"] { color: #634190; }
+[data-site-theme="light"] .site-reading .profile-title[data-class-colour="GTE"] { color: #804119; }
+[data-site-theme="light"] .site-reading .profile-row[data-game] .profile-game { color: var(--site-copy); }
+[data-site-theme="light"] .site-reading :is(.profile-note, .car-detail .car-differences, .evidence-tag.related) { color: #804119; }
+[data-site-theme="light"] .site-reading .evidence-tag.documented { color: #12606d; }
+
+.site-reading .p-research {
+  --line: var(--site-line);
+  --accent: var(--site-accent);
+}
+.site-reading .p-research :is(p, figcaption) { color: var(--site-copy); }
+.site-reading .p-research-detail { border-color: var(--site-line); }
+.site-reading .p-research-detail summary { color: var(--site-accent); }
+.site-reading .p-research :is(h1, h2) { font-size: clamp(2.15rem, 5vw, 4rem); }
+
+[data-site-theme="light"] .landing :is(.get-drive, .download-section) {
+  background: var(--site-bg);
+  color: var(--site-ink);
+}
+[data-site-theme="light"] .landing :is(.get-drive, .download-section) :is(p, details, .version) {
+  color: var(--site-copy);
+}
+[data-site-theme="light"] .landing :is(.get-drive, .download-section) a:not(.cta, .button-primary, .download-primary) {
+  color: var(--site-accent);
+  text-decoration-color: currentColor;
+}

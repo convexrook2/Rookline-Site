@@ -1,2 +1,3 @@
-// Discard cached race data from visits before the schedule was suspended.
-try { sessionStorage.removeItem('rookline-public-schedule-v1'); } catch {}
+import './appearance.mjs';
+import './privacy-choices.mjs?v=appearance1';
+import './feedback.mjs?v=6';

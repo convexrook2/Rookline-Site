@@ -17,18 +17,14 @@
   --scrim: #09090bcc;
 }
 
-#rooksuite-header, #rs-race-ticker, #rs-race-ticker .rs-ticker-pause {
+#rooksuite-header {
   background: var(--chrome);
   color: var(--text);
 }
-#rooksuite-header nav a, #rs-race-ticker :is(.rs-race time, .rs-ticker-all) { color: var(--text); }
+#rooksuite-header nav a { color: var(--text); }
 #rooksuite-header nav a[aria-current="page"] { border-color: var(--red); }
-#rooksuite-header nav a:hover, #rooksuite-header a:hover, #rs-race-ticker a:not(.rs-ticker-label):hover { color: var(--signal); }
-#rs-race-ticker .rs-ticker-label { background: var(--red); }
-#rs-race-ticker :is(.rs-race, .rs-ticker-pause) { border-color: var(--line); }
-#rs-race-ticker :is(.rs-race small, .rs-ticker-message) { color: var(--secondary); }
-:focus-visible, .landing :focus-visible, #rooksuite-header a:focus-visible,
-#rs-race-ticker :is(a, button):focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+#rooksuite-header nav a:hover, #rooksuite-header a:hover { color: var(--signal); }
+:focus-visible, .landing :focus-visible, #rooksuite-header a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
 
 .landing :is(.hero .button-primary, .download-primary):hover:not(:focus-visible) { outline: 1px solid var(--red); outline-offset: -1px; }
 .landing .film-control { background: var(--scrim); border-color: var(--control); }

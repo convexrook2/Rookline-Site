@@ -47,9 +47,9 @@
   <link rel="stylesheet" href="research.css">
   <script src="story.js" defer></script>
   <link rel="stylesheet" href="community.css">
-<link rel="stylesheet" href="../suite-v2.css"><script type="module" src="../suite.js?v=offline1"></script><link rel="stylesheet" href="../landing.css">
+<link rel="stylesheet" href="../suite-v2.css"><link rel="stylesheet" href="../landing.css">
 <link rel="stylesheet" href="dark.css">
-</head>
+<script type="module" src="../suite.js?v=appearance1"></script><link rel="stylesheet" href="../footer.css?v=appearance1"></head>
 <body class="landing" data-suite-page="rookforce"><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="../">Home</a><a href="../drive/">Drive</a><a href="../rookforce/" aria-current="page">RookForce</a></nav><a class="rs-community" href="../#community">Help</a></header>
   <a class="skip-link" href="#main">Skip to content</a>
   <main id="main">
@@ -102,19 +102,19 @@
         </div>
         <div class="screenshot-rail" role="region" aria-label="RookForce screenshots" tabindex="0">
           <figure class="shot-card">
-            <button class="shot-open" type="button" aria-label="View Profiles screenshot"><img src="assets/capture-profiles-2.0.15.png" width="2160" height="1008" alt="Profiles screen with Single Cars selected and an example Ferrari 499P mapping" loading="lazy"></button>
+            <button class="shot-open" type="button" aria-label="View Profiles screenshot"><img src="assets/capture-profiles-2.0.15.png" width="2160" height="1008" alt="Profiles screen with Single Cars selected and an example Ferrari 499P mapping" loading="lazy" data-light-src="assets/capture-profiles-2.0.15-light.png"></button>
             <figcaption><h3>Profiles</h3><p>Match the current car to an existing RaceHub profile.</p></figcaption>
           </figure>
           <figure class="shot-card">
-            <button class="shot-open" type="button" aria-label="View Driving setup screenshot"><img src="assets/capture-driving-2.0.15.png" width="2160" height="1008" alt="Driving setup showing Real steering effort and the LMU force feedback scale" loading="lazy"></button>
+            <button class="shot-open" type="button" aria-label="View Driving setup screenshot"><img src="assets/capture-driving-2.0.15.png" width="2160" height="1008" alt="Driving setup showing Real steering effort and the LMU force feedback scale" loading="lazy" data-light-src="assets/capture-driving-2.0.15-light.png"></button>
             <figcaption><h3>Driving setup</h3><p>Compare the current game value with the Real target.</p></figcaption>
           </figure>
           <figure class="shot-card">
-            <button class="shot-open" type="button" aria-label="View Hardware screenshot"><img src="assets/capture-hardware-2.0.15.png" width="2160" height="996" alt="Hardware view showing connected devices and Forte wheelbase settings" loading="lazy"></button>
+            <button class="shot-open" type="button" aria-label="View Hardware screenshot"><img src="assets/capture-hardware-2.0.15.png" width="2160" height="996" alt="Hardware view showing connected devices and Forte wheelbase settings" loading="lazy" data-light-src="assets/capture-hardware-2.0.15-light.png"></button>
             <figcaption><h3>Hardware</h3><p>Check connected devices and wheelbase settings.</p></figcaption>
           </figure>
           <figure class="shot-card">
-            <button class="shot-open" type="button" aria-label="View Game settings screenshot"><img src="assets/capture-game-settings-2.0.15.png" width="2160" height="632" alt="LMU Game settings with force feedback smoothing, CSV tools, and Overrides" loading="lazy"></button>
+            <button class="shot-open" type="button" aria-label="View Game settings screenshot"><img src="assets/capture-game-settings-2.0.15.png" width="2160" height="632" alt="LMU Game settings with force feedback smoothing, CSV tools, and Overrides" loading="lazy" data-light-src="assets/capture-game-settings-2.0.15-light.png"></button>
             <figcaption><h3>Game settings</h3><p>Review your <a href="guide.html#game-settings">LMU force feedback settings</a>, edit recommendations via CSV or override individual effects.</p></figcaption>
           </figure>
         </div>
@@ -163,12 +163,30 @@
       </div>
     </div>
   </dialog>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="#top" aria-label="RookForce, back to top"><img src="assets/rookforce-logo.png" width="1474" height="248" alt="RookForce"></a>
-      <a class="discord-link" href="https://discord.gg/UPVYArKnkH" target="_blank" rel="noopener noreferrer" aria-label="Join Rook Driving Suite Community on Discord (opens in a new tab)"><img src="assets/discord-mark.svg" width="22" height="17" alt="" aria-hidden="true">Join Discord</a>
+  <footer class="rookline-footer">
+  <div class="rookline-footer-inner">
+    <div class="rookline-footer-brand">
+      <a href="../" aria-label="Rookline home">
+        <img src="../brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline" loading="lazy">
+      </a>
       <button class="motion-toggle" type="button" aria-pressed="false">Pause motion</button>
     </div>
-  </footer>
+    <nav aria-label="Help and community">
+      <h2>Help &amp; community</h2>
+      <a href="../drive/tour.html">Drive guide</a>
+      <a href="../rookforce/guide.html">RookForce guide</a>
+      <a href="https://discord.gg/UPVYArKnkH">Discord</a>
+      <a href="../research/">Research</a>
+    </nav>
+    <nav aria-label="Site information">
+      <h2>Site information</h2>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../sources.html">Sources &amp; credits</a>
+      <button type="button" data-footer-privacy data-open-privacy aria-haspopup="dialog" hidden>Privacy choices</button>
+    </nav>
+    <p class="rookline-footer-rights">© 2026 Rookline. All rights reserved.<span>Third-party trademarks belong to their respective owners.</span></p>
+  </div>
+</footer>
 </body>
 </html>

@@ -1,4 +1,4 @@
-/* The same navigation footprint on every page, including pages without a ticker. */
+/* Keep the same navigation footprint on every page. */
 @font-face {
   font-family: Inter;
   src: url('brand/InterVariable.woff2') format('woff2');
@@ -12,9 +12,6 @@
   --rs-frame-height: var(--rs-header-height);
   scroll-padding-top: var(--rs-frame-height);
   overflow-y: scroll;
-}
-:root:has(#rs-race-ticker) {
-  --rs-frame-height: calc(var(--rs-header-height) + var(--rs-ticker-height, 38px));
 }
 
 #rooksuite-header {

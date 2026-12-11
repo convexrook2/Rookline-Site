@@ -1,6 +1,5 @@
 @import url('site-motion.css');
 @import url('header.css');
-@import url('race-ticker.css');
 
 @font-face{font-family:SuiteText;src:url('drive/assets/InterTight-Variable.ttf') format('truetype');font-display:swap;font-weight:100 900}
 body[data-suite-page=drive] .masthead{top:var(--rs-frame-height,139px)}body[data-suite-page=drive] .chapter-rail{top:var(--rs-frame-height,139px);height:calc(100vh - var(--rs-frame-height,139px))}.rs-product-status{font:12px/1.6 SuiteText,Arial,sans-serif;background:#252d36;border-bottom:1px solid #414952;color:#f2f1e9;padding:11px 3.5vw;display:flex;align-items:center;gap:20px;letter-spacing:normal;text-transform:none}.rs-product-status strong{color:#d9ed7a;font-size:10px;letter-spacing:.1em}.rs-product-status a{color:#f2f1e9;text-underline-offset:4px}
