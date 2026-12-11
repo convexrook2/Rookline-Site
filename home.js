@@ -1,73 +1,3 @@
-import {preferredClock, formatScheduleTime} from './planner/clock.mjs';
-import {loadSchedule} from './planner/hosted-client.mjs';
-import {nextStart, startLabel} from './planner/weather.mjs';
-import {racePhoto} from './planner/race-art.mjs';
-import {displayClasses} from './planner/race-classes.mjs';
-
-const circuit = document.querySelector('#planner .lap-circuit');
-const track = document.querySelector('#race-track');
-const series = document.querySelector('#race-series');
-const startRow = document.querySelector('#planner .race-start');
-const clock = startRow.querySelector('time');
-const countdown = startRow.querySelector('span');
-const scheduleLink = document.querySelector('#planner .lap-primary');
-let snapshot, signature, utc = false, clockFormat;
-
-function timePreference() {
-  clockFormat = preferredClock();
-  try { utc = localStorage.getItem('lmu-timezone') === 'UTC'; } catch {}
-  render();
-}
-
-// Show the same next published start as the ticker, including at a race change.
-function render() {
-  if (!snapshot) return;
-  const now = Date.now();
-  let race, start;
-  for (const candidate of snapshot.races) {
-    const next = nextStart(candidate.starts, now);
-    if (next && (!start || Date.parse(next) < Date.parse(start))) {
-      race = candidate;
-      start = next;
-    }
-  }
-  const classes = race ? displayClasses(race) : [];
-  const key = JSON.stringify([race?.id, race?.track, race?.name, classes, start, utc, clockFormat]);
-  if (signature !== key) {
-    signature = key;
-    const photo = race && racePhoto(race.track, classes);
-    circuit.style.backgroundImage = photo ? 'url("planner/assets/' + photo + '")' : '';
-    track.textContent = race?.track ? race.track + ' · ' : '';
-    series.textContent = race?.name || 'Race starts and session forecasts for Le Mans Ultimate.';
-    startRow.hidden = !start;
-    const url = new URL('planner/', location.href);
-    if (start) {
-      url.searchParams.set('race', race.id);
-      clock.dateTime = start;
-      clock.textContent = formatScheduleTime(start, {
-        weekday:'short', hour:'numeric', minute:'2-digit', timeZoneName:'short'
-      }, utc, clockFormat, navigator.language);
-    }
-    scheduleLink.href = url;
-  }
-  if (start) countdown.textContent = startLabel(start, now);
-}
-async function refresh() {
-  try {
-    snapshot = await loadSchedule();
-  } catch {
-    // The general schedule link and copy also work without a feed.
-    return;
-  }
-  render();
-}
-timePreference();
-window.addEventListener('storage', timePreference);
-window.addEventListener('pageshow', timePreference);
-void refresh();
-setInterval(refresh,30000);
-setInterval(render,1000);
-
 // Existing bookmarks for the former homepage demo open the same example on Drive.
 function followWeatherLink() {
   if (location.hash === '#weather') location.replace('drive/#imola-drying');
@@ -79,7 +9,7 @@ const reel = document.querySelector('.lap-reel');
 const scenes = [...reel.querySelectorAll('.lap-scene')];
 const links = [...reel.querySelectorAll('.lap-index a')];
 const wide = matchMedia('(min-width: 861px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
-const ticker = document.querySelector('#rs-race-ticker');
+const header = document.querySelector('#rooksuite-header');
 let queued = false, activeScene = -1;
 
 function paint() {
@@ -87,7 +17,7 @@ function paint() {
   if (!reel.classList.contains('is-film')) return;
   // Each scene occupies the viewport below the pinned navigation.
   const height = scenes[0].getBoundingClientRect().height;
-  const distance = ticker.getBoundingClientRect().bottom - reel.getBoundingClientRect().top;
+  const distance = header.getBoundingClientRect().bottom - reel.getBoundingClientRect().top;
   const position = Math.max(0, Math.min(scenes.length - 1, distance / height));
   const current = Math.round(position);
   reel.style.setProperty('--approach', 1 + Math.min(position, .65) * .09);

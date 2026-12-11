@@ -1,30 +1,29 @@
 <!doctype html>
 <html lang="en"><head><style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101722">
-<title>Rookline – Free Le Mans Ultimate Tools, HUD and Race Planner</title>
+<title>Rookline – Free Le Mans Ultimate HUD and RaceHub Profile Tools</title>
 <link rel="canonical" href="https://rookline.ca/">
-<meta name="description" content="Get the free Drive HUD for Le Mans Ultimate, switch Asetek RaceHub profiles with RookForce and plan your next LMU race with local start times and weather.">
+<meta name="description" content="Get the free Drive HUD for Le Mans Ultimate and switch Asetek RaceHub profiles automatically with RookForce.">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rookline">
 <meta property="og:url" content="https://rookline.ca/">
-<meta property="og:title" content="Rookline – Free Le Mans Ultimate Tools, HUD and Race Planner">
-<meta property="og:description" content="Get the free Drive HUD for Le Mans Ultimate, switch Asetek RaceHub profiles with RookForce and plan your next LMU race with local start times and weather.">
+<meta property="og:title" content="Rookline – Free Le Mans Ultimate HUD and RaceHub Profile Tools">
+<meta property="og:description" content="Get the free Drive HUD for Le Mans Ultimate and switch Asetek RaceHub profiles automatically with RookForce.">
 <meta property="og:image" content="https://rookline.ca/brand/home-vr.jpg">
 <meta property="og:image:alt" content="Rookline Drive Speedo in a Porsche 911 RSR cockpit, recorded in SteamVR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rookline – Free Le Mans Ultimate Tools, HUD and Race Planner">
-<meta name="twitter:description" content="Get the free Drive HUD for Le Mans Ultimate, switch Asetek RaceHub profiles with RookForce and plan your next LMU race with local start times and weather.">
+<meta name="twitter:title" content="Rookline – Free Le Mans Ultimate HUD and RaceHub Profile Tools">
+<meta name="twitter:description" content="Get the free Drive HUD for Le Mans Ultimate and switch Asetek RaceHub profiles automatically with RookForce.">
 <meta name="twitter:image" content="https://rookline.ca/brand/home-vr.jpg">
 <meta name="twitter:image:alt" content="Rookline Drive Speedo in a Porsche 911 RSR cockpit, recorded in SteamVR">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rookline","url":"https://rookline.ca/"}</script><link rel="icon" href="brand/icon-rookline.png"><script type="module" src="scene-motion.js"></script><script type="module" src="home.js?v=20261210-clock"></script><link rel="stylesheet" href="suite-v2.css"><script type="module" src="suite.js"></script><link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="lap.css?v=20261209-3"></head>
-<body class="landing" data-suite-page="home"><a class="p-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="./" aria-label="Rookline website home"><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="./" aria-current="page">Home</a><a href="drive/">Drive</a><a href="rookforce/">RookForce</a><a href="planner/">Schedules</a></nav><a class="rs-community" href="./#community">Help</a></header><aside id="rs-race-ticker" aria-label="Upcoming LMU races"><a class="rs-ticker-label" href="planner/">Next in LMU</a><div class="rs-ticker-window"><div class="rs-ticker-rail"><p class="rs-ticker-message">Loading races…</p></div></div><button type="button" class="rs-ticker-pause" aria-label="Pause race ticker" aria-pressed="false">Ⅱ</button><a class="rs-ticker-all" href="planner/">Schedules</a></aside>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rookline","url":"https://rookline.ca/"}</script><link rel="icon" href="brand/icon-rookline.png"><script type="module" src="scene-motion.js"></script><script type="module" src="home.js?v=offline1"></script><link rel="stylesheet" href="suite-v2.css"><script type="module" src="suite.js?v=offline1"></script><link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="lap.css?v=20261209-3"></head>
+<body class="landing" data-suite-page="home"><a class="p-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="./" aria-label="Rookline website home"><img src="brand/rookline-wordmark.png" width="2048" height="402" alt="Rookline"></a><nav aria-label="Rookline products"><a href="./" aria-current="page">Home</a><a href="drive/">Drive</a><a href="rookforce/">RookForce</a></nav><a class="rs-community" href="./#community">Help</a></header>
 <main id="main">
   <div class="lap-reel">
     <nav class="lap-index" aria-label="On this page">
       <a href="#start" aria-label="Introduction" aria-current="location"><span>Start</span></a>
       <a href="#drive" aria-label="Drive"><span>Drive</span></a>
       <a href="#rookforce" aria-label="RookForce"><span>RookForce</span></a>
-      <a href="#planner" aria-label="Online racing"><span>Online racing</span></a>
     </nav>
     <section class="lap-scene" id="start" aria-labelledby="hero-title">
       <div class="lap-frame vr-glass" data-backdrop>
@@ -53,18 +52,6 @@
         <div class="lap-heading">
           <h2 id="force-title"><img class="product-mark" src="rookforce/assets/rookforce-logo.png" width="1474" height="248" alt="RookForce">Switch Asetek RaceHub profiles automatically<span>.</span></h2>
           <a class="lap-primary" href="rookforce/#workspace">Explore RookForce</a>
-        </div>
-        <button class="film-control" data-motion type="button" hidden>Play motion</button>
-      </div>
-    </section>
-    <section class="lap-scene" id="planner" aria-labelledby="planner-title">
-      <div class="lap-frame" data-backdrop>
-        <div class="lap-circuit" aria-hidden="true"></div>
-        <div class="lap-heading">
-          <h2 id="planner-title">Online race<br>schedule<span>.</span></h2>
-          <p class="lap-note"><strong id="race-track"></strong><span id="race-series">Race starts and session forecasts for Le Mans Ultimate.</span></p>
-          <p class="race-start" hidden><time></time> <span></span></p>
-          <a class="lap-primary" href="planner/">View race schedule</a>
         </div>
         <button class="film-control" data-motion type="button" hidden>Play motion</button>
       </div>
