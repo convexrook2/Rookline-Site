@@ -163,7 +163,6 @@ function init() {
     const remember = value === 'save' ? functional.checked : value === 'accept';
     saveChoice(remember, value === 'save' ? analytics.checked : value === 'accept');
     if (remember) {
-      document.dispatchEvent(new Event('rookline:remember-schedule'));
       document.dispatchEvent(new Event('rookline:remember-appearance'));
     }
     refreshChoices();

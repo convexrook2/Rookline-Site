@@ -2,8 +2,6 @@
 export const choiceKey = 'rookline-privacy-ga4-v1';
 export const appearanceKey = 'rookline-site-appearance';
 const duration = 180 * 86400000;
-const preferences = ['lmu-theme', 'lmu-timezone', 'lmu-clock-format', appearanceKey];
-const cacheKey = 'rookline-public-schedule-v1';
 let temporary;
 
 export function readChoice() {
@@ -29,17 +27,13 @@ export function saveChoice(functional, analytics) {
 export function syncStorage() {
   const choice = readChoice();
   if (!choice) {
-    // Leave earlier schedule preferences untouched and unread until the visitor decides.
     try {
       if (localStorage.getItem(choiceKey) === null) return null;
       localStorage.removeItem(choiceKey);
     } catch {}
   }
   if (!choice?.functional) {
-    for (const key of preferences) {
-      try { localStorage.removeItem(key); } catch {}
-    }
-    try { sessionStorage.removeItem(cacheKey); } catch {}
+    try { localStorage.removeItem(appearanceKey); } catch {}
   }
   return choice;
 }
@@ -52,14 +46,4 @@ export function readPreference(key) {
 export function rememberPreference(key, value) {
   if (!readChoice()?.functional) return;
   try { localStorage.setItem(key, value); } catch {}
-}
-
-export function cachedSchedule() {
-  if (!readChoice()?.functional) return null;
-  try { return JSON.parse(sessionStorage.getItem(cacheKey)); } catch { return null; }
-}
-
-export function cacheSchedule(data) {
-  if (!readChoice()?.functional) return;
-  try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch {}
 }
