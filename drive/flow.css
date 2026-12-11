@@ -110,18 +110,23 @@
 .flow .track-evidence .track-overview { width:100%; height:auto; }
 .flow .track-evidence .road-label { font:520 .85rem/1.6 Inter,sans-serif; color:#e9f4ff; text-align:center; }
 .flow .track-evidence figcaption { color:#c4cedb; text-shadow:0 1px 6px #000; }
+[data-site-theme="light"] .drive-launch .flow.circuits::before {
+  background:linear-gradient(100deg,#111a27a6,#111a2799 36%,#111a27b8),var(--circuit) center/cover no-repeat;
+}
 [data-site-theme="light"] .drive-launch .circuits .track-evidence {
-  box-sizing:border-box;
-  padding:clamp(12px,2vw,24px);
-  border-radius:8px;
-  background:#151b24;
   mix-blend-mode:normal;
 }
-[data-site-theme="light"] .drive-launch .circuits .track-evidence figcaption {
-  color:#e9f4ff;
-  text-shadow:none;
+[data-site-theme="light"] .drive-launch .circuits .track-visual { background:transparent; }
+[data-site-theme="light"] .drive-launch .circuits :is(.sebring-map,.track-overview) {
+  filter:drop-shadow(0 1px 3px #03070e);
 }
-[data-site-theme="light"] .drive-launch .circuits .track-evidence a:focus-visible { outline-color:#ff9ba2; }
+[data-site-theme="light"] .drive-launch .flow.circuits :is(h2,.make,.deck,.quiet,figcaption,.map-controls button) {
+  color:#f5f7fa;
+  text-shadow:0 1px 4px #03070e;
+}
+[data-site-theme="light"] .drive-launch .flow.circuits :is(a,button):focus-visible { outline-color:#ff9ba2; }
+[data-site-theme="light"] .drive-launch .circuits .map-controls { --red:#ff9ba2; }
+[data-site-theme="light"] .drive-launch .circuits .make::before { background:#ff9ba2; }
 .map-controls { display:flex; justify-content:center; gap:clamp(15px,2.4vw,44px); margin-top:13px; }
 .flow .map-controls button { position:relative; min-height:44px; color:#c0cad6; font:590 clamp(.92rem,1.1vw,1.2rem)/1.4 Inter,sans-serif; }
 .flow .map-controls button[aria-pressed=true] { color:white; }
