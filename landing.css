@@ -22,6 +22,36 @@
 .landing .banner-copy { position: relative; width: min(46vw, 780px); }
 .landing .banner-copy h1 { margin: 0; line-height: 1; }
 .landing .banner-copy h1 img { display: block; width: 100%; height: auto; margin-left: -2.45%; }
+/* Keep the trademark beside the original Drive art. */
+.landing .drive-signature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  container-type: inline-size;
+}
+.landing #drive-name .drive-signature { width: 100%; margin-left: -2.45%; }
+.landing .drive-signature img, .landing #drive-name .drive-signature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.drive-signature sup {
+  color: #fff;
+  font: 600 max(10px, 3.5cqw)/1 Inter, sans-serif;
+  letter-spacing: normal;
+  margin: 1.75cqw 0 0 -.65cqw;
+}
+[data-site-theme="light"] .landing #drive-name .drive-signature {
+  box-sizing: border-box;
+  width: min(100%, 30rem);
+  margin-left: 0;
+  padding: 9px 13px;
+  border-radius: 6px;
+  background: #161619;
+}
 .landing .banner-copy p {
   margin: clamp(12px,1.45vw,24px) 0 0;
   font: 490 clamp(1.05rem,1.5vw,1.7rem)/1.38 var(--display);

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 858 70" width="858" height="70" role="img">
+  <title>RookForce™</title>
+  <g fill="#fff">
+    <path transform="translate(0 0)" fill-rule="evenodd" d="M0 2H30C46 2 54 9 54 22C54 33 48 40 36 42L55 68H44L26 43H9V68H0ZM9 10V35H29C40 35 45 31 45 22.5S40 10 29 10Z"/>
+    <path transform="translate(70 0)" fill-rule="evenodd" d="M35 0A35 35 0 1 1 35 70A35 35 0 1 1 35 0ZM35 8.5A26.5 26.5 0 1 0 35 61.5A26.5 26.5 0 1 0 35 8.5Z"/>
+    <path transform="translate(156 0)" fill-rule="evenodd" d="M35 0A35 35 0 1 1 35 70A35 35 0 1 1 35 0ZM35 8.5A26.5 26.5 0 1 0 35 61.5A26.5 26.5 0 1 0 35 8.5Z"/>
+    <path transform="translate(246 0)" fill-rule="evenodd" d="M0 2H9V68H0ZM42 2H54L22 35L55 68H43L11 35Z"/>
+  </g>
+  <g fill="#e50914" transform="translate(343 1) skewX(-23)">
+    <path transform="translate(0 0)" fill-rule="evenodd" d="M0 68V24Q0 0 26 0H88L82 18H33Q24 18 24 26V28H75L67 46H24V68Z"/>
+    <path transform="translate(86 0)" fill-rule="evenodd" d="M22 0H75Q97 0 97 18V49Q97 68 75 68H22Q0 68 0 49V19Q0 0 22 0ZM31 18Q24 18 24 24V44Q24 50 31 50H66Q73 50 73 44V24Q73 18 66 18Z"/>
+    <path transform="translate(191 0)" fill-rule="evenodd" d="M0 0H74Q94 0 94 15V28Q94 46 73 46H69L96 68H64L39 46H24V68H0V28H63Q70 28 70 23V22Q70 18 64 18H0Z"/>
+    <path transform="translate(293 0)" fill-rule="evenodd" d="M22 0H90V18H31Q24 18 24 24V44Q24 50 31 50H90V68H22Q0 68 0 49V19Q0 0 22 0Z"/>
+    <path transform="translate(390 0)" fill-rule="evenodd" d="M0 0H87V18H0ZM0 25H79V43H24V50H87V68H0Z"/>
+  </g>
+  <path fill="#fff" transform="translate(826 0)" d="M0 1H13V4H8V15H5V4H0Z M15 1H19L23 10L27 1H31V15H28V6L24 15H22L18 6V15H15Z"/>
+</svg>

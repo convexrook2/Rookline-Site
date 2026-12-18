@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 70" width="692" height="70" role="img">
+  <title>Rookline™</title>
+  <g fill="#fff">
+    <path transform="translate(0 0)" fill-rule="evenodd" d="M0 2H30C46 2 54 9 54 22C54 33 48 40 36 42L55 68H44L26 43H9V68H0ZM9 10V35H29C40 35 45 31 45 22.5S40 10 29 10Z"/>
+    <path transform="translate(70 0)" fill-rule="evenodd" d="M35 0A35 35 0 1 1 35 70A35 35 0 1 1 35 0ZM35 8.5A26.5 26.5 0 1 0 35 61.5A26.5 26.5 0 1 0 35 8.5Z"/>
+    <path transform="translate(156 0)" fill-rule="evenodd" d="M35 0A35 35 0 1 1 35 70A35 35 0 1 1 35 0ZM35 8.5A26.5 26.5 0 1 0 35 61.5A26.5 26.5 0 1 0 35 8.5Z"/>
+    <path transform="translate(246 0)" fill-rule="evenodd" d="M0 2H9V68H0ZM42 2H54L22 35L55 68H43L11 35Z"/>
+  </g>
+  <g fill="#e50914" transform="translate(343 1) skewX(-23)">
+    <path transform="translate(0 0)" fill-rule="evenodd" d="M0 0H24V50H83V68H0Z"/>
+    <path transform="translate(90 0)" fill-rule="evenodd" d="M0 0H24V68H0Z"/>
+    <path transform="translate(122 0)" fill-rule="evenodd" d="M0 0H24L70 40V0H94V68H70L24 28V68H0Z"/>
+    <path transform="translate(224 0)" fill-rule="evenodd" d="M0 0H87V18H0ZM0 25H79V43H24V50H87V68H0Z"/>
+  </g>
+  <path fill="#fff" transform="translate(660 0)" d="M0 1H13V4H8V15H5V4H0Z M15 1H19L23 10L27 1H31V15H28V6L24 15H22L18 6V15H15Z"/>
+</svg>

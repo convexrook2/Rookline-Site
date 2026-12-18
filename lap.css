@@ -29,7 +29,7 @@ h1, h2, p, figure { margin: 0; }
 }
 .lap-heading h2 span, #start .stop { color: var(--signal-red); }
 .product-mark { display: block; width: min(72%, 26rem); height: auto; margin: 0 0 clamp(24px, 3.5vh, 48px) -1%; }
-#force-title .product-mark { margin-left: -3%; }
+#force-title .product-mark { margin-left: 0; }
 .lap-heading .lap-primary { margin-top: 30px; }
 .lap-note { margin-top: 24px; max-width: 32ch; font-size: clamp(1.1rem, 1.6vw, 1.6rem); line-height: 1.42; letter-spacing: -.024em; text-wrap: pretty; }
 #start .banner-copy { width: auto; }
