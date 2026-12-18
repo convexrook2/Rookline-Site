@@ -27,13 +27,14 @@ function gallery(group, items, copy, apply) {
 const $ = s => document.querySelector(s);
 const showDash = gallery($('.thumbs'), document.querySelectorAll('.face'), $('#instrument-copy'), face => {
   $('.instrument').style.setProperty('--glow',face.dataset.glow);
+  $('#instrument-source').textContent = face.dataset.source || 'Drive 0.6.84 · Offline stereo surface render, sample telemetry';
   return face.dataset;
 });
 const showTrack = gallery($('.map-controls'), document.querySelectorAll('#track-examples > figure'), $('#track-copy'), (_,button) => {
   const data = button.dataset;
   $('.circuits').dataset.track = data.track;
   const link = $('#map-guide');
-  link.href = data.track === 'imola' ? '../research/' : 'tour.html#map';
+  link.href = data.track === 'imola' ? '../research/' : 'features.html#map';
   link.textContent = data.track === 'imola' ? 'Wetness research' : 'Track map guide';
   return data;
 });

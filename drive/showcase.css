@@ -344,6 +344,9 @@ html:has(.film-window[open]) { overflow:hidden; }
 .topic{border-top:1px solid #b4beb5;padding:24px 0 38px;scroll-margin-top:15px}.topic header{display:flex;align-items:center;justify-content:space-between;gap:16px}.topic header img{display:block;width:clamp(125px,15vw,215px);height:105px;object-fit:contain;background:#10191c}.topic h2{font-size:clamp(26px,2.4vw,44px)}.topic-row,.setup-lookup>div{display:grid;grid-template-columns:minmax(125px,.33fr) 1fr;gap:16px;padding:11px 0;border-top:1px solid #dadcd5}.topic dt,.setup-lookup dt{font-weight:650}.topic dd,.setup-lookup dd{margin:0;max-width:64ch}
 .guide-shots{display:grid;gap:12px;margin-top:18px}
 .guide-shots:has(figure+figure){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.guide-shots:has(figure+figure){grid-template-columns:1fr}}
+.fuel-shot{margin:14px 0 0}
+.timing-shot img{width:min(100%,420px)}
 .guide-shots figure,.setup-shot{min-width:0;margin:0}
 .guide-shots a,.setup-shot a{display:block;width:fit-content;max-width:100%}
 .guide-shots img,.setup-shot img{display:block;max-width:100%;height:auto;background:#0b1316}
