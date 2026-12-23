@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://rookline.ca/</loc></url>
+  <url><loc>https://rookline.ca/drive/</loc></url>
+  <url><loc>https://rookline.ca/drive/videos.html</loc></url>
+  <url>
+    <loc>https://rookline.ca/drive/steamvr.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://rookline.ca/drive/assets/drive-vr.jpg</video:thumbnail_loc>
+      <video:title>Watch the Le Mans Ultimate HUD in SteamVR | Rookline Drive</video:title>
+      <video:description>See Rookline Drive from the driver’s seat in the Ferrari 296, ORECA 07 and Porsche 911 RSR. Recorded in SteamVR View while driving in Le Mans Ultimate.</video:description>
+      <video:content_loc>https://rookline.ca/drive/assets/drive-vr-demo.mp4</video:content_loc>
+      <video:duration>26</video:duration>
+      <video:publication_date>2026-12-09T15:52:49-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rookline.ca/drive/cockpit.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://rookline.ca/drive/assets/one-sector-cover.jpg</video:thumbnail_loc>
+      <video:title>BMW cockpit HUD film for Le Mans Ultimate | Rookline Drive</video:title>
+      <video:description>Ride along in the BMW and see how Rookline Drive shows energy, tyre readings and nearby traffic in Le Mans Ultimate.</video:description>
+      <video:content_loc>https://rookline.ca/drive/assets/drive-hud-continuous.mp4</video:content_loc>
+      <video:duration>63</video:duration>
+      <video:publication_date>2026-11-19T17:46:53-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rookline.ca/drive/3d-speedo.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://rookline.ca/drive/assets/drive-3d-speedo.jpg</video:thumbnail_loc>
+      <video:title>Le Mans Ultimate in VR | Rookline Drive 3D Speedo</video:title>
+      <video:description>The Drive 0.6.70 showcase follows Corvette C8.R wheelspin and front lockup, then compares the Peugeot and Aston Martin pit limiters in SteamVR.</video:description>
+      <video:content_loc>https://rookline.ca/drive/assets/drive-3d-speedo.mp4</video:content_loc>
+      <video:duration>32</video:duration>
+      <video:publication_date>2026-12-05T18:30:42-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://rookline.ca/drive/watkins-glen-vr.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://rookline.ca/drive/assets/watkins-glen-vr.jpg</video:thumbnail_loc>
+      <video:title>Watkins Glen in VR | Ferrari 499P with Rookline Drive | Le Mans Ultimate</video:title>
+      <video:description>Ride along in the Ferrari 499P at Watkins Glen in Le Mans Ultimate and see Rookline Drive’s HUD from the cockpit in SteamVR.</video:description>
+      <video:content_loc>https://rookline.ca/drive/assets/watkins-glen-vr.mp4</video:content_loc>
+      <video:duration>57</video:duration>
+      <video:publication_date>2026-12-13T18:54:38-08:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://rookline.ca/drive/notices.html</loc></url>
+  <url><loc>https://rookline.ca/drive/features.html</loc></url>
+  <url><loc>https://rookline.ca/drive/tour.html</loc></url>
+  <url><loc>https://rookline.ca/rookforce/</loc></url>
+  <url>
+    <loc>https://rookline.ca/rookforce/wheel.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://rookline.ca/rookforce/assets/wheel-response-poster.jpg</video:thumbnail_loc>
+      <video:title>Asetek steering wheel in motion | RookForce</video:title>
+      <video:description>Watch the steering wheel move on a RookForce sim rig, then explore the Asetek RaceHub wheelbase profiles and Real Feel settings for Le Mans Ultimate.</video:description>
+      <video:content_loc>https://rookline.ca/rookforce/assets/wheel-response-owner.mp4</video:content_loc>
+      <video:duration>12</video:duration>
+      <video:publication_date>2026-11-08T23:24:45-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url><loc>https://rookline.ca/rookforce/guide.html</loc></url>
+  <url><loc>https://rookline.ca/rookforce/profiles.html</loc></url>
+  <url><loc>https://rookline.ca/rookforce/research.html</loc></url>
+  <url><loc>https://rookline.ca/research/</loc></url>
+  <url><loc>https://rookline.ca/help/</loc></url>
+  <url><loc>https://rookline.ca/privacy.html</loc></url>
+  <url><loc>https://rookline.ca/terms.html</loc></url>
+  <url><loc>https://rookline.ca/sources.html</loc></url>
+</urlset>

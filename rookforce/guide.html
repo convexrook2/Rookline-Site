@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f11">
+
+<title>Asetek RaceHub Profile Manager and LMU Force Feedback Guide – RookForce</title>
+<link rel="canonical" href="https://rookline.ca/rookforce/guide.html">
+<meta name="description" content="Connect RaceHub, choose profiles for your cars, adjust Le Mans Ultimate force feedback settings and get started with Real Feel and Assetto Corsa EVO.">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rookline">
+<meta property="og:url" content="https://rookline.ca/rookforce/guide.html">
+<meta property="og:title" content="Asetek RaceHub Profile Manager and LMU Force Feedback Guide – RookForce">
+<meta property="og:description" content="Connect RaceHub, choose profiles for your cars, adjust Le Mans Ultimate force feedback settings and get started with Real Feel and Assetto Corsa EVO.">
+<meta property="og:image" content="https://rookline.ca/rookforce/assets/capture-profiles-2.0.15.png">
+<meta property="og:image:alt" content="RookForce 2.0.15 showing example RaceHub profiles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asetek RaceHub Profile Manager and LMU Force Feedback Guide – RookForce">
+<meta name="twitter:description" content="Connect RaceHub, choose profiles for your cars, adjust Le Mans Ultimate force feedback settings and get started with Real Feel and Assetto Corsa EVO.">
+<meta name="twitter:image" content="https://rookline.ca/rookforce/assets/capture-profiles-2.0.15.png">
+<meta name="twitter:image:alt" content="RookForce 2.0.15 showing example RaceHub profiles">
+  <link rel="icon" href="assets/favicon-web.png?v=force1" type="image/png">
+  <link rel="stylesheet" href="styles.css?delivery=protected-1">
+  <link rel="stylesheet" href="resources.css?delivery=protected-1">
+  <link rel="stylesheet" href="guide.css?delivery=protected-1">
+  <link rel="stylesheet" href="community.css?delivery=protected-1">
+<link rel="stylesheet" href="../suite-v2.css?v=navigation2-velocity0428&delivery=protected-1">
+<link rel="stylesheet" href="dark.css?delivery=protected-1">
+<script type="module" src="../suite.js?v=appearance1&delivery=protected-1"></script><script type="module" src="guide-navigation.mjs?delivery=protected-1"></script><link rel="stylesheet" href="../footer.css?v=navigation1&delivery=protected-1"></head>
+<body class="site-reading guide-page" data-suite-page="rookforce"><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark-web.png" width="692" height="70" alt="Rookline"></a><nav aria-label="Main navigation"><a href="../">Home</a><a href="../drive/">Drive</a><a href="../rookforce/" aria-current="location">RookForce</a><a href="../research/">Research</a></nav><a class="rs-community" href="../help/">Help</a></header><div class="rs-context"><div class="rs-context-inner"><nav class="rs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li><a href="./">RookForce</a></li><li aria-current="page">Setup guide</li></ol></nav><nav class="rs-section-nav" aria-label="RookForce resources"><a href="./">Overview</a><a href="guide.html" aria-current="page">Setup guide</a><a href="profiles.html">Profiles</a><a href="research.html">Real Feel research</a><a href="wheel.html">Wheel demo</a></nav></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="wrap guide-main">
+<h1>Setup guide</h1>
+<nav class="visual-topic-nav" aria-label="Guide topics">
+  <a href="#profiles">Assign a profile</a><a href="#lmu-feel">Steering feel</a><a href="#game-settings">Game settings</a><a href="#hardware">Wheelbase</a><a href="#troubleshooting">Troubleshooting</a>
+</nav>
+<section class="guide-ready" id="quick-start"><h2>Quick start</h2><ol><li><span>01</span><strong>Open RaceHub</strong></li><li><span>02</span><strong>Open RookForce</strong></li><li><span>03</span><strong>Load your LMU car</strong></li></ol><details><summary>First-time setup</summary>
+
+          <ol>
+            <li><strong>Connect your hardware</strong> — Turn on your Asetek wheelbase and check that RaceHub can see it.</li>
+            <li><strong>Open RaceHub and RookForce</strong> — Check the connection indicators and any availability message.</li>
+            <li><strong>Load a car in LMU or AC EVO</strong> — RookForce needs a supported session to identify your car.</li>
+            <li><strong>Check the active profile</strong> — Confirm that RookForce shows the existing RaceHub profile you want.</li>
+            <li><strong>Choose your feel in LMU</strong> — Start with Real, then choose another effort if you prefer.</li>
+            <li><strong>Check Game settings</strong> — Compare current values with the targets and use Apply LMU settings when available.</li>
+          </ol>
+        </details></section>
+<div id="workspaces" class="guide-content"><section id="profiles" class="guide-section visual-guide-section"><div class="visual-guide-title"><span class="eyebrow">01 / PROFILES</span><h2>Choose your profile</h2></div><figure><a href="assets/capture-profiles-2.0.15.png" aria-label="Open the full-size profiles screen"><img width="2160" height="1008" src="assets/capture-profiles-2.0.15.png" alt="Profiles screen in RookForce 2.0.15 with example car and RaceHub profiles" loading="lazy" data-light-src="assets/capture-profiles-2.0.15-light.png"></a><figcaption>2.0.15 interface · Example data <span>Open full size</span></figcaption></figure><p class="visual-instruction">Match your car to an existing RaceHub profile.</p><details><summary>Controls &amp; details</summary>
+
+          <ul>
+            <li><strong>Single Cars</strong> — Use automatic per-car profiles.</li>
+            <li><strong>Class</strong> — Use one profile per LMU class.</li>
+            <li><strong>Single</strong> — Use one chosen profile for all LMU cars.</li>
+            <li><strong>Save choice</strong> — Save the switching mode and its selected profile where required.</li>
+            <li><strong>Needs a match</strong> — Choose an available profile when RookForce cannot confirm the intended match.</li>
+            <li><strong>Manual profile · This session</strong> — Your manual LMU choice takes priority for the current session.</li>
+          </ul>
+          <h3>Match an existing profile</h3>
+          <ol>
+            <li><strong>Open Match to cars or Manage class mappings</strong> — Use the action shown for your selected switching mode.</li>
+            <li><strong>Choose the car or class</strong> — This car follows the car model across teams; a class match covers that LMU class.</li>
+            <li><strong>Choose an existing RaceHub profile</strong> — Pick a profile currently available on your wheelbase.</li>
+            <li><strong>Press Map or Save class profile</strong> — Save the association; saving a mapping does not switch profiles immediately.</li>
+          </ol>
+          <ul>
+            <li><strong>View mappings</strong> — Review saved associations; removing one keeps the RaceHub profile.</li>
+            <li><strong>Profile editing</strong> — Create, import, rename or save wheelbase profiles in RaceHub.</li>
+            <li><strong>Need a profile?</strong> — Visit the <a href="profiles.html">profile library</a> to download an XML or a collection.</li>
+          </ul>
+        </details></section>
+<section id="lmu-feel" class="guide-section visual-guide-section"><div class="visual-guide-title"><span class="eyebrow">02 / DRIVING</span><h2>Set your steering feel</h2></div><figure><a href="assets/capture-driving-2.0.15.png" aria-label="Open the full-size driving screen"><img width="2160" height="1008" src="assets/capture-driving-2.0.15.png" alt="Driving setup screen in RookForce 2.0.15 with example data" loading="lazy" data-light-src="assets/capture-driving-2.0.15-light.png"></a><figcaption>2.0.15 interface · Example data <span>Open full size</span></figcaption></figure><p class="visual-instruction">Open Driving setup. Compare the current value with your Real target.</p><details><summary>Controls &amp; details</summary>
+
+          <ul>
+            <li><strong>Real</strong> — Uses the car's researched reference, adjusted for verified wheelbase capability and active Overall Force.</li>
+            <li><strong>Soft, Medium and Hard</strong> — Choose a different effort level to suit your preference.</li>
+            <li><strong>LMU FFB scale</strong> — Fine-tune the selected effort without editing your RaceHub profile.</li>
+            <li><strong>Use 100%</strong> — Return the scale to the full target for your selected effort.</li>
+            <li><strong>Current FFB</strong> — Shows the FFB Strength read from LMU settings.</li>
+            <li><strong>Your target</strong> — Shows the calculated target for your car, wheelbase, Overall Force, effort and scale.</li>
+            <li><strong>Matches Real Feel</strong> — Means the current FFB matches the car's Real reference.</li>
+            <li><strong>Recommendations</strong> — Are researched starting points you can adjust to your preference.</li>
+            <li><strong>Changing Overall Force</strong> — Changes the LMU target needed for your selected feel.</li>
+          </ul>
+          <p>Read the <a href="research.html">Real Feel Research</a> for the evidence behind the targets.</p>
+        </details></section>
+<section id="game-settings" class="guide-section visual-guide-section"><div class="visual-guide-title"><span class="eyebrow">03 / GAME SETTINGS</span><h2>Check game settings</h2></div><figure><a href="assets/capture-game-settings-2.0.15.png" aria-label="Open the full-size game settings screen"><img width="2160" height="632" src="assets/capture-game-settings-2.0.15.png" alt="LMU Game settings screen in RookForce 2.0.15 with example data" loading="lazy" data-light-src="assets/capture-game-settings-2.0.15-light.png"></a><figcaption>2.0.15 interface · Example data <span>Open full size</span></figcaption></figure><p class="visual-instruction">Open Game settings to review LMU’s force-feedback values.</p><details><summary>Controls &amp; details</summary>
+
+          <ul>
+            <li><strong>FFB Strength</strong> — Sets the main steering-force strength in LMU.</li>
+            <li><strong>Additional FFB</strong> — Controls the game's additional force-feedback effects.</li>
+            <li><strong>Engine effects</strong> — Controls engine-related feedback.</li>
+            <li><strong>Collision strength</strong> — Controls collision-related feedback.</li>
+            <li><strong>Current / Target</strong> — Compare the value read from the game with its recommendation or supported saved choice.</li>
+            <li><strong>Green / On target</strong> — Means the current value matches its target or accepted range.</li>
+            <li><strong>Different from target</strong> — Means the value differs; decide whether the recommendation suits you.</li>
+            <li><strong>Apply LMU settings</strong> — Applies supported targets when the game, car and profile are ready.</li>
+            <li><strong>Unavailable</strong> — Means the information needed to show or apply that value is missing.</li>
+          </ul>
+          <h3>Advanced — LMU game effects</h3>
+
+          <ul>
+            <li><strong>Automatic</strong> — Uses the researched effect target for the current LMU car.</li>
+            <li><strong>Fixed</strong> — Uses your chosen whole percentage from 0 to 100 across all LMU cars.</li>
+            <li><strong>Save overrides</strong> — Saves choices for the usual automatic apply or Apply LMU settings when ready.</li>
+            <li><strong>Use Automatic for all</strong> — Selects Automatic for every effect; press Save overrides to save that choice.</li>
+            <li><strong>Steering feel stays separate</strong> — These overrides do not change FFB Strength, Steering Effort or LMU FFB scale.</li>
+          </ul>
+        </details></section>
+<section id="hardware" class="guide-section visual-guide-section"><div class="visual-guide-title"><span class="eyebrow">04 / HARDWARE</span><h2>Check your wheelbase</h2></div><figure><a href="assets/capture-hardware-2.0.15.png" aria-label="Open the full-size hardware screen"><img width="2160" height="996" src="assets/capture-hardware-2.0.15.png" alt="Hardware screen in RookForce 2.0.15 with example Asetek Forte data" loading="lazy" data-light-src="assets/capture-hardware-2.0.15-light.png"></a><figcaption>2.0.15 interface · Example data <span>Open full size</span></figcaption></figure><p class="visual-instruction">Open Hardware. Check the connection and active profile readout.</p><details><summary>Controls &amp; details</summary>
+
+          <ul>
+            <li><strong>Device tiles</strong> — Show detected hardware and its reported connection or operating state.</li>
+            <li><strong>Overall force</strong> — Shows the active wheelbase profile's force setting in Nm.</li>
+            <li><strong>Damping, friction and inertia</strong> — Show the active profile's wheelbase effects.</li>
+            <li><strong>Torque acceleration</strong> — Shows the profile's limit on how quickly torque can change.</li>
+            <li><strong>Prediction, cornering assistance and anti-oscillation</strong> — Show the active profile's response settings.</li>
+            <li><strong>Rotation, range, bumpstop and HF limit</strong> — Show the profile's movement and limit settings.</li>
+            <li><strong>Maximum torque / Specifications</strong> — Show verified wheelbase capability and further information when available.</li>
+            <li><strong>Change settings in RaceHub</strong> — RookForce updates its readout after RaceHub's changes settle.</li>
+            <li><strong>Loading indicator</strong> — Means RookForce is waiting for a stable update before showing refreshed values.</li>
+          </ul>
+        </details></section></div>
+<section class="guide-quick-help" aria-labelledby="quick-help-title"><h2 id="quick-help-title">Troubleshooting</h2><details id="troubleshooting"><summary>Something looks wrong</summary>
+
+          <ul>
+            <li><strong>Wrong profile</strong> — Check your switching mode, saved mapping and any manual session choice.</li>
+            <li><strong>No profile switch</strong> — Check wheelbase connection, RaceHub status and profile availability.</li>
+            <li><strong>No car shown</strong> — Load into a supported game session.</li>
+            <li><strong>Waiting or loading</strong> — Let RaceHub finish its change and RookForce complete the update.</li>
+            <li><strong>Wheelbase reconnected</strong> — Refresh the profiles before relying on its newly connected values.</li>
+            <li><strong>LMU paused</strong> — The last valid presentation can remain visible without being a new reading.</li>
+            <li><strong>Disabled action</strong> — Read its status message to see what is still needed.</li>
+            <li><strong>Need support</strong> — Use Settings → Export RookForce logs, then share the export with support.</li>
+          </ul>
+        </details><details id="preferences"><summary>Settings, updates & controls</summary>
+
+          <ul>
+            <li><strong>Appearance</strong> — Choose light or dark in Settings.</li>
+            <li><strong>Start quietly with Windows</strong> — Keep RookForce available from the notification area after sign-in.</li>
+            <li><strong>Move aside while driving</strong> — Hide to the notification area while a supported game runs, then restore after it closes.</li>
+            <li><strong>Steering Effort controls</strong> — Choose a controller, press Bind and then press your chosen Lighter or Heavier button.</li>
+            <li><strong>Check for updates</strong> — Choose an update. RookForce closes automatically before installation.</li>
+          </ul>
+        </details><details id="ac-evo"><summary>Using AC EVO</summary>
+
+          <ul>
+            <li><strong>Load a car</strong> — RookForce uses AC EVO's own car information and settings.</li>
+            <li><strong>Static Real Feel wheel preset</strong> — Set it manually once using the AC EVO guidance.</li>
+            <li><strong>Car FFB Multiplier</strong> — Provides the supported saved force-feedback adjustment for each car.</li>
+            <li><strong>Close AC EVO</strong> — RookForce backs up and synchronizes supported saved multipliers only while the game is closed.</li>
+            <li><strong>Start AC EVO again</strong> — Saved multiplier changes take effect on the next launch.</li>
+            <li><strong>Car FFB details</strong> — Shows synchronization status and available recovery controls.</li>
+          </ul>
+        </details></section>
+</main>
+  <nav class="rs-return-nav" aria-label="Return to parent page"><a href="./">← Back to RookForce</a><a href="../">Home</a></nav><footer class="rookline-footer">
+  <div class="rookline-footer-inner">
+    <div class="rookline-footer-brand"><a href="../" aria-label="Rookline home"><img src="../brand/rookline-wordmark-web.png" width="692" height="70" alt="Rookline" loading="lazy"></a></div>
+    <nav aria-label="Drive links"><h2>Drive</h2><a href="../drive/">Overview</a><a href="../drive/features.html">HUD guide</a><a href="../drive/tour.html">Setup &amp; help</a><a href="../drive/videos.html">Videos</a><a href="../drive/notices.html">Artwork notices</a></nav>
+    <nav aria-label="RookForce links"><h2>RookForce</h2><a href="./">Overview</a><a href="guide.html" aria-current="page">Setup guide</a><a href="profiles.html">Profiles</a><a href="research.html">Real Feel research</a><a href="wheel.html">Wheel demo</a></nav>
+    <nav aria-label="Help and community"><h2>Help &amp; community</h2><a href="../help/">Help centre</a><a href="../research/">Research</a><a href="https://discord.gg/UPVYArKnkH">Discord</a></nav>
+    <nav aria-label="Site information"><h2>Site information</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sources.html">Sources &amp; credits</a><button type="button" data-footer-privacy data-open-privacy aria-haspopup="dialog" hidden>Privacy choices</button></nav>
+    <p class="rookline-footer-rights">© 2026 Rookline™. All rights reserved.<span>Third-party trademarks belong to their respective owners.</span></p>
+  </div>
+</footer>
+</body>
+</html>

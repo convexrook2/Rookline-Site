@@ -1,0 +1,1 @@
+function revealGuideSection(){const t=document.getElementById(location.hash.slice(1)),e=t?.closest("details");!e||e.open||(e.open=!0,t.scrollIntoView({block:"start"}))}window.addEventListener("hashchange",revealGuideSection),revealGuideSection();

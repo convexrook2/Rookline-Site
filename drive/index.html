@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en"><head><style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#131716">
+<title>Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive</title>
+<link rel="canonical" href="https://rookline.ca/drive/">
+<meta name="description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, cockpit warning lights and track maps.">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rookline">
+<meta property="og:url" content="https://rookline.ca/drive/">
+<meta property="og:title" content="Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive">
+<meta property="og:description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, cockpit warning lights and track maps.">
+<meta property="og:image" content="https://rookline.ca/drive/assets/drive-vr.jpg">
+<meta property="og:image:alt" content="Rookline Drive Speedo in a Ferrari 296 cockpit, recorded in SteamVR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Le Mans Ultimate HUD and VR Overlay – Rookline Drive">
+<meta name="twitter:description" content="Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, cockpit warning lights and track maps.">
+<meta name="twitter:image" content="https://rookline.ca/drive/assets/drive-vr.jpg">
+<meta name="twitter:image:alt" content="Rookline Drive Speedo in a Ferrari 296 cockpit, recorded in SteamVR">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Rookline Drive",
+  "url": "https://rookline.ca/drive/",
+  "description": "Bring Le Mans Ultimate telemetry into your cockpit. Drive is a free LMU dashboard for SteamVR and desktop with a 3D Speedo, tyre data, cockpit warning lights and track maps.",
+  "image": "https://rookline.ca/drive/assets/drive-vr.jpg",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows",
+  "softwareVersion": "0.6.86",
+  "releaseNotes": "https://github.com/convexrook2/Rookline-Drive-Releases/releases/tag/v0.6.86",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CAD",
+    "url": "https://rookline.ca/drive/"
+  },
+  "downloadUrl": "https://github.com/convexrook2/Rookline-Drive-Releases/releases/download/v0.6.86/Rookline-Drive-Setup.exe",
+  "subjectOf": {
+    "@type": "VideoObject",
+    "@id": "https://rookline.ca/drive/3d-speedo.html#video",
+    "name": "Le Mans Ultimate in VR | Rookline Drive 3D Speedo",
+    "description": "The Drive 0.6.70 showcase follows Corvette C8.R wheelspin and front lockup, then compares the Peugeot and Aston Martin pit limiters in SteamVR.",
+    "thumbnailUrl": [
+      "https://rookline.ca/drive/assets/drive-3d-speedo.jpg"
+    ],
+    "uploadDate": "2026-12-05T18:30:42-08:00",
+    "duration": "PT32S",
+    "contentUrl": "https://rookline.ca/drive/assets/drive-3d-speedo.mp4",
+    "url": "https://rookline.ca/drive/3d-speedo.html",
+    "sameAs": "https://youtu.be/jhCEikpnr4o",
+    "creator": {
+      "@type": "Person",
+      "name": "ConvexRook",
+      "url": "https://www.youtube.com/@ConvexRook"
+    },
+    "isAccessibleForFree": true
+  }
+}</script>
+
+<link rel="icon" href="assets/drive-icon.png"><link rel="stylesheet" href="../suite-v2.css?v=navigation2-velocity0428&delivery=protected-1"><link rel="stylesheet" href="showcase.css?delivery=protected-1"><link rel="stylesheet" href="imola-replay.css?delivery=protected-1"><link rel="stylesheet" href="race-replays.css?delivery=protected-1"><script defer src="imola-replay.js?delivery=protected-1"></script>
+<script type="module" src="../scene-motion.js?delivery=protected-1"></script><script defer src="showcase.js?delivery=protected-1"></script><link rel="stylesheet" href="../landing.css?v=marks1&delivery=protected-1"><link rel="stylesheet" href="flow.css?v=drive-0686&delivery=protected-1"><script defer src="flow.js?v=drive-nav1&delivery=protected-1"></script><script type="module" src="../suite.js?v=appearance1&delivery=protected-1"></script><link rel="stylesheet" href="../footer.css?v=navigation1&delivery=protected-1"></head>
+<body class="edition landing" data-suite-page="drive"><a class="rl-skip" href="#main">Skip to content</a><header id="rooksuite-header"><a class="rs-brand" href="../" aria-label="Rookline website home"><img src="../brand/rookline-wordmark-web.png" width="692" height="70" alt="Rookline"></a><nav aria-label="Main navigation"><a href="../">Home</a><a href="../drive/" aria-current="page">Drive</a><a href="../rookforce/">RookForce</a><a href="../research/">Research</a></nav><a class="rs-community" href="../help/">Help</a></header><div class="rs-context"><div class="rs-context-inner"><nav class="rs-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Home</a></li><li aria-current="page">Drive</li></ol></nav><nav class="rs-section-nav" aria-label="Drive resources"><a href="./" aria-current="page">Overview</a><a href="features.html">HUD guide</a><a href="tour.html">Setup &amp; help</a><a href="videos.html">Videos</a><a href="notices.html">Artwork notices</a></nav></div></div>
+<main id="main" class="drive-launch">
+<section id="overview" class="drive-opening vr-glass" aria-labelledby="drive-name" data-backdrop>
+  <video class="drive-film" id="drive-film" muted playsinline loop preload="none" aria-hidden="true" poster="assets/drive-vr.jpg" data-src="assets/drive-vr.mp4"></video>
+  <div id="download-drive" class="product-scene">
+    <div class="banner-copy">
+      <h1 id="drive-name"><span class="drive-signature"><img src="assets/drive-wordmark.png" width="1092" height="114" alt="Rookline Drive"><sup aria-hidden="true">™</sup></span></h1>
+      <p>Le Mans Ultimate HUD for SteamVR and desktop.</p>
+      <div class="product-actions">
+        <a class="cta" href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/download/v0.6.86/Rookline-Drive-Setup.exe">Download 0.6.86 · Free</a>
+        <a class="watch-link" href="steamvr.html" data-watch-demo>Watch the demo</a>
+      </div>
+    </div>
+  </div>
+  <button class="film-control" type="button" data-motion aria-controls="drive-film" hidden>Play motion</button>
+</section>
+<div id="cockpit-demo">
+  <div class="demo-player">
+    <div class="demo-screen vr-glass">
+      <video id="campaign-film" width="1024" height="720" controls playsinline muted preload="none" poster="assets/drive-vr.jpg" aria-label="Drive in SteamVR, recorded in VR View" src="assets/drive-vr-demo.mp4"></video>
+    </div>
+  </div>
+</div>
+
+<section class="flow film-feature" id="light-film" aria-labelledby="speedo-heading">
+  <div class="wrap film-layout" id="speedo-film-title">
+    <div class="film-copy">
+      <p class="make">SteamVR · 0.6.70 showcase</p>
+      <h2 id="speedo-heading">3D Speedo in motion</h2>
+      <p class="deck">See the lights change with wheelspin, front lock-up and the pit limiter.</p>
+      <p class="film-links"><a class="quiet" href="https://youtu.be/jhCEikpnr4o">Watch on YouTube</a> <a class="quiet" href="3d-speedo.html">Film details</a></p>
+    </div>
+    <video class="speedo-player" width="1280" height="720" controls playsinline preload="none" poster="assets/drive-3d-speedo.jpg" src="assets/drive-3d-speedo.mp4" aria-label="Le Mans Ultimate in VR | Rookline Drive 3D Speedo">
+      <a href="3d-speedo.html">Watch the 3D Speedo showcase</a>
+    </video>
+  </div>
+</section>
+
+<section class="flow film-feature" id="watkins-glen" aria-labelledby="watkins-glen-heading">
+  <div class="wrap film-layout">
+    <div class="film-copy">
+      <p class="make">Ferrari 499P · SteamVR</p>
+      <h2 id="watkins-glen-heading">Watkins Glen in VR</h2>
+      <p class="deck">Ride along in the Ferrari 499P and see the Drive HUD from the cockpit.</p>
+      <p class="film-links"><a class="quiet" href="https://www.youtube.com/watch?v=ywhPIbpGFFQ">Watch Watkins Glen on YouTube</a> <a class="quiet" href="watkins-glen-vr.html">Watkins Glen film details</a></p>
+    </div>
+    <video class="speedo-player" width="1920" height="1080" controls playsinline preload="none" poster="assets/watkins-glen-vr.jpg" src="assets/watkins-glen-vr.mp4" aria-labelledby="watkins-glen-heading">
+      <a href="watkins-glen-vr.html">Watch the Watkins Glen film</a>
+    </video>
+  </div>
+</section>
+
+<section class="flow instrument" id="drive-release" aria-label="Explore the 3D Speedo">
+  <div class="wrap speedo-layout">
+    <div class="pitch">
+      <div aria-live="polite" aria-atomic="true" id="instrument-copy">
+        <p class="make">Isotta Fraschini Tipo 6</p>
+        <h2>Flat or curved</h2>
+        <p class="deck">Choose the shape of your SteamVR dash. The updated housing and lamp banks follow the curve.</p>
+      </div>
+    </div>
+    <div class="exhibit" id="cockpit-lamps">
+      <div class="faces" id="faces">
+        <a class="face" href="assets/drive-0684/isotta-left.png" data-name="Isotta Fraschini Tipo 6" data-title="Flat or curved" data-copy="Choose the shape of your SteamVR dash. The updated housing and lamp banks follow the curve." data-glow="#138aff"><img data-view="left" src="assets/drive-0684/isotta-left.png" decoding="async" width="1400" height="720" alt="Isotta Fraschini 3D Speedo from the left, with blue shift lights above the raised gear numeral and purple lights on both sides"></a>
+        <a class="face" href="assets/drive-0684/isotta-right.png" data-name="Isotta Fraschini Tipo 6" data-title="Flat or curved" data-copy="Place the dash where you want it. The shift lights follow the curve." data-glow="#2489ff" hidden><img data-view="right" src="assets/drive-0684/isotta-right.png" decoding="async" width="1400" height="720" alt="The same Isotta Fraschini panel from the right, showing the shift lights and gauges following the curve together"></a>
+        <a class="face" href="assets/drive-0684/corvette-spin.png" data-name="Corvette C8.R" data-title="Wheelspin" data-copy="Turquoise lights flash when traction control steps in." data-glow="#00e2ce" hidden><img src="assets/drive-0684/corvette-spin.png" width="1400" height="720" decoding="async" alt="Corvette C8.R with five turquoise bars lit on each side and the TC indicator highlighted"></a>
+        <a class="face" href="assets/drive-0684/corvette-lock.png" data-name="Corvette C8.R" data-title="Lock-up" data-copy="Purple lights tell you which side is locking under braking." data-glow="#bf50ff" hidden><img src="assets/drive-0684/corvette-lock.png" width="1400" height="720" decoding="async" alt="Corvette C8.R with both purple side banks lit under braking"></a>
+        <a class="face" href="assets/drive-0684/peugeot-pit.png" data-name="Peugeot 9X8" data-title="Pit limiter" data-copy="Green lights pulse while the limiter is on." data-glow="#4deb8c" hidden><img src="assets/drive-0684/peugeot-pit.png" width="1400" height="720" decoding="async" alt="Peugeot 9X8 with green lamps above the speed and a yellow PIT LIMITER ACTIVE band across the bottom"></a>
+        <a class="face" href="assets/drive-0684/aston-lift.png" data-name="Aston Martin Vantage GTE" data-title="Lift and coast" data-copy="Watch the purple lights count down to your lift point." data-glow="#af6cff" hidden><img src="assets/drive-0684/aston-lift.png" width="1400" height="720" decoding="async" alt="Aston Martin Vantage GTE with purple lamps lit at both ends of each countdown strip"></a>
+        <a class="face" href="assets/drive-0684/fuel-box-this-lap.png" data-name="In Car Dash · Drive 0.6.84" data-title="Box this lap" data-copy="Fuel Low stays visible while a pit request takes over the force feedback strip." data-glow="#ffd721" data-source="Drive 0.6.84 · SteamVR left-eye render, staged pit request" hidden><img src="assets/drive-0684/fuel-box-this-lap.png" width="1280" height="624" decoding="async" alt="Drive 0.6.84 In Car Dash with Fuel Low and Box This Lap warnings visible together"></a>
+      </div>
+      <div class="thumbs" role="group" aria-label="Change Speedo view">
+        <button type="button" aria-label="Isotta Fraschini Tipo 6, Left view" title="Isotta Fraschini Tipo 6 · Left view" aria-controls="faces instrument-copy" aria-pressed="true"><span><img src="assets/drive-0684/isotta-left.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="Isotta Fraschini Tipo 6, Right view" title="Isotta Fraschini Tipo 6 · Right view" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/isotta-right.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="Corvette C8.R, Wheelspin" title="Corvette C8.R · Wheelspin" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/corvette-spin.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="Corvette C8.R, Lock-up" title="Corvette C8.R · Lock-up" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/corvette-lock.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="Peugeot 9X8, Pit limiter" title="Peugeot 9X8 · Pit limiter" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/peugeot-pit.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="Aston Martin Vantage GTE, Lift and coast" title="Aston Martin Vantage GTE · Lift and coast" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/aston-lift.png" width="1400" height="720" alt=""></span></button>
+        <button type="button" aria-label="In Car Dash, Fuel Low and Box This Lap" title="In Car Dash · Fuel and pit request" aria-controls="faces instrument-copy" aria-pressed="false"><span><img src="assets/drive-0684/fuel-box-this-lap.png" width="1280" height="624" alt=""></span></button>
+      </div>
+      <small class="source-line" id="instrument-source">Drive 0.6.84 · Offline stereo surface render, sample telemetry</small>
+    </div>
+  </div>
+</section>
+<section class="flow damage-study" id="damage">
+  <div class="wrap">
+    <div class="tyre-contact" id="tyre-forces">
+      <div class="damage-copy"><h2>Read each tyre</h2><p class="deck">See which way each tyre is pushing, how much load it carries and where it slips. The cyan ring uses valid LMU grip readings when supplied. Drive 0.6.86 refines the fallback estimate for missing grip readings using wheel data. Remaining tread is rounded to a whole percent.</p></div>
+      <div class="tyre-examples">
+        <figure><a href="assets/drive-0686/site-fallback-grip-vr.png"><img src="assets/drive-0686/site-fallback-grip-vr.png" width="1215" height="681" loading="lazy" alt="Tyres panel showing cyan estimated grip arcs and separate tread percentages with staged fallback wheel inputs"></a><figcaption>Drive 0.6.86 · Packaged fallback grip, staged inputs</figcaption></figure>
+      </div>
+      <small class="source-line">Cyan arcs indicate grip. The percentages inside the tyres indicate remaining tread.</small>
+      <p class="tyre-guide-link"><a class="quiet" href="features.html#tyres">Read the Tyres panel guide</a></p>
+    </div>
+    <div class="damage-copy"><h2>Spot the damage</h2><p class="deck">Check the tyres, suspension and bodywork before you pit.</p></div>
+    <div class="parts"><figure><img src="assets/drive-0684/suspension.png" width="216" height="306" loading="lazy" alt="The 3D damage model showing colour-coded tyres, brake discs and suspension arms"><figcaption>Suspension</figcaption></figure><figure><img src="assets/drive-0684/flat-tyre.png" width="216" height="306" loading="lazy" alt="The front-left tyre deforms as it goes flat"><figcaption>Flat tyre</figcaption></figure><figure><img src="assets/drive-0684/detached-wheel.png" width="216" height="306" loading="lazy" alt="The front-right wheel is displaced from its suspension upright"><figcaption>Detached wheel</figcaption></figure><figure><img src="assets/drive-0684/hanging-wing.png" width="216" height="306" loading="lazy" alt="The rear wing hangs at an angle from a single support"><figcaption>Hanging wing</figcaption></figure></div>
+    <small class="source-line">Drive 0.6.84 · Offline native render, sample telemetry</small>
+  </div>
+</section>
+<section class="flow film-feature" id="compact-tower-preview" aria-labelledby="compact-tower-title">
+  <div class="wrap film-layout">
+    <div class="film-copy"><p class="make">Drive 0.6.86 · Packaged HUD</p><h2 id="compact-tower-title">Compact timing tower</h2><p class="deck">Up to 15 cars in a genuine single-class field, or eight rows for your class and three each for two other classes. The fixed-height tower shows VE, mixed tyre dots, class position and timing.</p><p class="film-links"><a class="quiet" href="features.html#timing">Explore both tower layouts</a></p></div>
+    <figure class="compact-tower-main"><a href="assets/drive-0686/site-tower-multi-vr.png"><img src="assets/drive-0686/site-tower-multi-vr.png" width="1260" height="936" loading="lazy" alt="Staged multiclass SteamVR race tower with 8+3+3 rows, VE bricks, mixed tyre dots, generic driver labels and To Leader headings"></a><figcaption class="source-line">Drive 0.6.86 · Packaged offline render, staged field</figcaption></figure>
+  </div>
+</section>
+<section class="flow circuits" id="track-wetness" aria-label="Track map" data-track="compact">
+  <div class="wrap map-layout">
+    <div class="pitch">
+      <div id="track-copy" aria-live="polite" aria-atomic="true">
+        <p class="make">Watkins Glen · Drive 0.6.86</p>
+        <h2>Compact maps, more awareness</h2>
+        <p class="deck">The full map stays north-up. In GPS + full map, a Lite overview keeps the field visible beside the detailed local road.</p>
+      </div>
+      <a class="quiet" href="features.html#map" id="map-guide">Track map guide</a>
+    </div>
+    <div class="map-demonstration">
+      <div id="track-examples">
+        <figure hidden class="track-evidence">
+    <div class="track-visual imola-visual">
+      <img class="track-overview" loading="lazy" width="960" height="720" src="assets/drive-0676/imola-surface.png" alt="Full circuit view of Imola’s estimated surface wetness">
+      <div class="road-comparison">
+        <div><a class="road-crop" href="assets/drive-0676/imola-early.png"><img loading="lazy" width="960" height="720" src="assets/drive-0676/imola-early.png" alt="Open the earlier Imola checkpoint with an evenly damp strip of road"></a><p class="road-label">Damp road</p></div>
+        <div><a class="road-crop" href="assets/drive-0676/imola-late.png"><img loading="lazy" width="960" height="720" src="assets/drive-0676/imola-late.png" alt="Open the later Imola checkpoint with a drier line inside the damp road edges"></a><p class="road-label">Drier line</p></div>
+      </div>
+    </div>
+    <figcaption>Historical Imola comparison · Recorded session · Drive 0.6.76 wetness estimate</figcaption>
+  </figure>
+        <figure class="track-evidence compact-map-gallery">
+          <div class="compact-map-pair">
+            <div><a href="assets/drive-0686/map-watkins-all-vr.png"><img src="assets/drive-0686/map-watkins-all-vr.png" width="336" height="720" loading="lazy" alt="Watkins Glen compact Full map, north-up, with numbered sample car markers"></a><p class="road-label">Full map</p></div>
+            <div><a href="assets/drive-0686/incident-visible-hybrid-vr.png"><img src="assets/drive-0686/incident-visible-hybrid-vr.png" width="912" height="720" loading="lazy" alt="Watkins Glen GPS + full map with Lite overview, detailed local road and staged yellow incident"></a><p class="road-label">GPS + full map · Local incident</p></div>
+          </div><figcaption>Drive 0.6.86 · Packaged offline renders, recorded geometry and staged markers</figcaption>
+        </figure>
+        <figure hidden class="track-evidence compact-warning-gallery">
+          <div class="compact-warning-pair">
+            <div><a href="assets/drive-0686/incident-remote-all-vr.png"><img src="assets/drive-0686/incident-remote-all-vr.png" width="336" height="720" loading="lazy" alt="Packaged full map showing remote hazard rings without a driver-local yellow warning"></a><p class="road-label">Full map · Remote hazards</p></div>
+            <div><a href="features.html#signals"><img src="assets/drive-0686/spotter-stopped-vr.png" width="528" height="312" loading="lazy" alt="Static Stopped Car Ahead warning and right arrow marking staged hazard bearing"></a><p class="road-label">Static cockpit light · Stopped car ahead</p></div>
+          </div><figcaption>Drive 0.6.86 · Separate staged map and spotter examples from the package</figcaption>
+        </figure>
+      </div>
+      <div class="map-controls" role="group" aria-label="Track examples">
+        <button type="button" aria-controls="track-copy track-examples" aria-pressed="false" data-track="imola" data-name="Imola · Drive 0.6.76" data-title="The drying line" data-copy="See where Drive estimated a drier line between the wet edges in an earlier recording.">Drying line</button>
+        <button type="button" aria-controls="track-copy track-examples" aria-pressed="true" data-track="compact" data-name="Watkins Glen · Drive 0.6.86" data-title="Compact maps, more awareness" data-copy="The full map stays north-up. In GPS + full map, a Lite overview keeps the field visible beside the detailed local road.">Compact maps</button>
+        <button type="button" aria-controls="track-copy track-examples" aria-pressed="false" data-track="compact-warning" data-name="Drive 0.6.86 · Staged incidents" data-title="See the hazard" data-copy="Map rings mark hazards around the circuit. Driver-local static warning lights identify nearby incidents and show an observed bearing when available.">Hazard warnings</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="flow street" id="road-car-speedos">
+  <div class="wrap">
+    <div class="amg-feature" id="amg-cockpit">
+      <div>
+        <p class="make">Mercedes-AMG LMGT3 · Earlier Desktop capture</p>
+        <h2>Road Car Speedos</h2>
+        <p class="deck">Bring your favourite road car dial into GT3. In the AMG, the rev counter wraps around your gear and speed, with fuel and energy just below.</p>
+        <a class="quiet amg-open" href="assets/amg-lmgt3-anonymous.webp">View the full cockpit</a>
+      </div>
+      <div class="amg-detail"><img src="assets/amg-lmgt3-anonymous.webp" width="3840" height="2160" loading="lazy" alt="The AMG Road Car Speedo in Desktop mode during practice"></div>
+    </div>
+    <dialog class="amg-viewer" aria-labelledby="amg-title">
+      <div class="amg-bar">
+        <strong id="amg-title">Mercedes-AMG LMGT3</strong>
+        <button type="button" autofocus>Close</button>
+      </div>
+      <img src="assets/amg-lmgt3-anonymous.webp" width="3840" height="2160" loading="lazy" alt="Drive in Desktop mode in the AMG cockpit with standings, weather, track map, tyre readings and Road Car Speedo">
+      <div class="amg-bar"><span>Earlier Desktop capture · Driver names replaced</span><a class="quiet" href="assets/amg-lmgt3-anonymous.webp">Full resolution</a></div>
+    </dialog>
+    <div class="road-speedos-grid">
+    <figure>
+      <img src="assets/drive-0684/ferrari-296.png" width="855" height="580" loading="lazy" alt="Ferrari 296 with a yellow tachometer and digital gear and speed">
+      <figcaption>Ferrari 296</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/drive-0684/lamborghini-huracan.png" width="855" height="580" loading="lazy" alt="An angular RPM scale around a large yellow gear number">
+      <figcaption>Lamborghini Huracán</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/drive-0684/mclaren-720s.png" width="855" height="580" loading="lazy" alt="A wide orange RPM band above the digital gear and speed readouts">
+      <figcaption>McLaren 720S</figcaption>
+    </figure>
+  </div>
+  <small>Drive 0.6.84 · Offline native render, sample telemetry</small>
+
+  </div>
+</section>
+<section class="flow get-drive" id="first-lap">
+  <div class="wrap">
+    <h2>Get Drive</h2>
+    <div class="product-actions"><a class="cta" href="https://github.com/convexrook2/Rookline-Drive-Releases/releases/download/v0.6.86/Rookline-Drive-Setup.exe">Free download for Windows</a><a class="quiet" href="tour.html" id="help">Setup &amp; help</a></div>
+    <a class="version" href="tour.html#release-notes">What’s new in 0.6.86</a>
+
+  </div>
+</section>
+<div class="archive" hidden><details class="drive-replay-browser" id="historical-weather-replays"><summary>Historical weather replays</summary><div class="wetness-story">
+<div class="wetness-layout">
+<p class="wetness-copy">Imola, Daytona and Interlagos · Recorded conditions and estimated surface wetness.</p>
+<div class="wetness-example">
+<figure class="imola-replay" id="imola-after-fix-v1" aria-label="Imola wetness replay">
+<img data-poster src="assets/imola-wetness-poster-web.png?v=imola-1" alt="Imola with separate stretches drying from blue to teal and white." width="680" height="350" loading="lazy">
+<svg class="imola-map" viewBox="0 0 680 350" role="img" aria-labelledby="imola-map-title imola-map-desc" hidden>
+<title id="imola-map-title">Imola, through the rain</title><desc id="imola-map-desc">White is dry, teal damp and blue wet. Play or scrub the recorded session to see different stretches change.</desc>
+<defs data-gradients></defs><path data-outline fill="none" stroke="#68717b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".65"></path><g data-segments fill="none" stroke-width="5" stroke-linecap="round"></g>
+</svg>
+<div class="imola-legend" aria-label="Wetness colour scale"><span><i style="--wet-colour:#ffffff" aria-hidden="true"></i>Dry</span><span><i style="--wet-colour:#73ecd9" aria-hidden="true"></i>Damp</span><span><i style="--wet-colour:#59d4ed" aria-hidden="true"></i>Slightly wet</span><span><i style="--wet-colour:#48acf5" aria-hidden="true"></i>Wet</span><span><i style="--wet-colour:#2789ef" aria-hidden="true"></i>Very wet</span><span><i style="--wet-colour:#3478e6" aria-hidden="true"></i>Extremely wet</span></div>
+<div class="imola-controls" hidden><button type="button" data-play aria-label="Play wetness replay">Play</button><div class="imola-time"><label for="imola-wetness-time">Session time <output data-time for="imola-wetness-time">0:07</output></label><input id="imola-wetness-time" type="range" min="7" max="1787" step=".2" value="7"></div><div class="imola-speed"><label for="imola-wetness-speed">Speed</label><select id="imola-wetness-speed"><option value="20">20×</option><option value="40" selected>40×</option><option value="80">80×</option></select></div><button type="button" data-start>Start</button></div>
+<span class="visually-hidden" role="status" aria-live="polite" data-status>Replay paused at the beginning.</span>
+</figure>
+</div>
+<div class="daytona-example" id="daytona-race-replay">
+<iframe src="previews/daytona-race.html?v=frame-clean-20261118" title="Daytona wetness replay — race time 25:00 to the finish" loading="lazy" referrerpolicy="no-referrer" height="620"></iframe>
+</div>
+<div class="interlagos-example" id="interlagos-road-replay">
+<span class="micro">INTERLAGOS / AFTER THE STORM</span>
+<iframe src="previews/interlagos-road.html?v=frame-clean-20261118" title="Interlagos road evolution preview" loading="lazy" referrerpolicy="no-referrer" height="460"></iframe>
+<p class="replay-caption">Recorded weather. Estimated surface.</p>
+</div></div>
+</div></details>
+</div>
+</main>
+<nav class="rs-return-nav" aria-label="Return to parent page"><a href="../">← Back to Home</a></nav><footer class="rookline-footer">
+  <div class="rookline-footer-inner">
+    <div class="rookline-footer-brand"><a href="../" aria-label="Rookline home"><img src="../brand/rookline-wordmark-web.png" width="692" height="70" alt="Rookline" loading="lazy"></a></div>
+    <nav aria-label="Drive links"><h2>Drive</h2><a href="./" aria-current="page">Overview</a><a href="features.html">HUD guide</a><a href="tour.html">Setup &amp; help</a><a href="videos.html">Videos</a><a href="notices.html">Artwork notices</a></nav>
+    <nav aria-label="RookForce links"><h2>RookForce</h2><a href="../rookforce/">Overview</a><a href="../rookforce/guide.html">Setup guide</a><a href="../rookforce/profiles.html">Profiles</a><a href="../rookforce/research.html">Real Feel research</a><a href="../rookforce/wheel.html">Wheel demo</a></nav>
+    <nav aria-label="Help and community"><h2>Help &amp; community</h2><a href="../help/">Help centre</a><a href="../research/">Research</a><a href="https://discord.gg/UPVYArKnkH">Discord</a></nav>
+    <nav aria-label="Site information"><h2>Site information</h2><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="../sources.html">Sources &amp; credits</a><button type="button" data-footer-privacy data-open-privacy aria-haspopup="dialog" hidden>Privacy choices</button></nav>
+    <p class="rookline-footer-rights">© 2026 Rookline™. All rights reserved.<span>Third-party trademarks belong to their respective owners.</span></p>
+  </div>
+</footer></body></html>
