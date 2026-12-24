@@ -18,7 +18,7 @@ import{choiceKey as k,readChoice as y,saveChoice as R,syncStorage as w}from"./pr
       </div>
       <div class="rl-choice-row">
         <label>Functional <input type="checkbox" role="switch" name="functional" aria-describedby="rl-functional"></label>
-        <p id="rl-functional">Remembers your theme preference.</p>
+        <p id="rl-functional">Remembers your theme and motion preferences.</p>
       </div>
       <div class="rl-choice-row">
         <label>Analytics <input type="checkbox" role="switch" name="analytics" aria-describedby="rl-analytics"></label>
